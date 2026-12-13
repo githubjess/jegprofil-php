@@ -1,25 +1,32 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
-import { readFileSync, readdirSync, unlinkSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { guideFiles, guideMiddleware } from "./guide-pages.js";
 import { deploymentFiles } from "./deployment-files.js";
 
-function removeFinderMetadata(directory) {
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    const path = join(directory, entry.name);
-    if (entry.isDirectory()) removeFinderMetadata(path);
-    else if (entry.name === ".DS_Store") unlinkSync(path);
+const publicRoot = new URL("./public/", import.meta.url);
+
+function* productionAssets(directory = publicRoot, prefix = "") {
+  for (const entry of readdirSync(directory, { withFileTypes: true })
+    .sort((left, right) => left.name.localeCompare(right.name))) {
+    const path = prefix + entry.name;
+    if (entry.name.startsWith(".") || path === "jm-authenticator/testflight" ||
+        path === "jm-authenticator/guide/shared/catalogs" ||
+        ["jm-authenticator/guide/shared/header.html", "jm-authenticator/guide/shared/app-terms.json"].includes(path) ||
+        /^jm-authenticator\/(?:support|guide(?:\/v[\d.]+)?)\/index\.html$/.test(path)) continue;
+    if (entry.isDirectory()) yield* productionAssets(new URL(entry.name + "/", directory), path + "/");
+    else if (entry.isFile()) yield { path, bytes: readFileSync(new URL(entry.name, directory)) };
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  publicDir: command === "build" ? false : "public",
   base: "/",
   appType: "mpa",
   build: {
-    // Releases are merged into the existing package. Never discard unpublished
-    // or server-managed files that are already staged in dist.
-    emptyOutDir: false,
+    // This is a local scratch output. Production uploads must merge on the host.
+    emptyOutDir: true,
     rollupOptions: {
       input: {
         home: fileURLToPath(new URL("./index.html", import.meta.url)),
@@ -40,6 +47,12 @@ export default defineConfig({
       name: "jegprofil-release-package",
       apply: "build",
       generateBundle() {
+        for (const { path, bytes } of productionAssets()) {
+          this.emitFile({ type: "asset", fileName: path, source: bytes });
+        }
+        for (const { path, html } of guideFiles()) {
+          this.emitFile({ type: "asset", fileName: path, source: html });
+        }
         for (const file of deploymentFiles) {
           this.emitFile({
             type: "asset",
@@ -48,14 +61,12 @@ export default defineConfig({
           });
         }
       },
-      writeBundle(output) {
-        if (output.dir) removeFinderMetadata(output.dir);
-      },
     },
     {
       name: "jm-authenticator-privacy-local-preview",
       apply: "serve",
       configureServer(server) {
+        server.middlewares.use(guideMiddleware);
         // Vite's public-file middleware does not resolve directory index pages.
         server.middlewares.use((req, _res, next) => {
           if (req.url?.split("?")[0] === "/jm-authenticator/navigation.js") {
@@ -95,4 +106,4 @@ export default defineConfig({
       "/health": "http://localhost:8080"
     }
   }
-});
+}));

@@ -143,3 +143,15 @@
 /* Longer translations wrap within the approved layout instead of widening it. */
 .jm-hero-copy, .jm-nav, .jm-feature { min-width: 0; }
 .jm-feature h3, .jm-feature p, .jm-tagline, .jm-preview figcaption { overflow-wrap: anywhere; }
+
+.jm-guide-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: .5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .55rem;
+  color: #245e67;
+  font-weight: 650;
+}
