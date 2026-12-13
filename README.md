@@ -53,9 +53,13 @@ npm run dev
 - PHP must support HTTPS requests (either `ext-curl` or OpenSSL-enabled stream wrapper)
 - Node.js 18+ for the React frontend
 
-## Deploy To one.com (Step-by-step)
+## jegprofil.info production package
 
-This section is for deploying THIS repo to one.com.
+Run `npm run build` in `web/` to generate the complete `web/dist/` package, including the allowlisted PHP files. For an approved release, use the `JEGPROFIL-ONE-COM-PUBLICATION.md` runbook under MASTER-PROJECT. Merge the contents of `web/dist/` into the existing document root. Preserve the existing `.htaccess`, server files, and older assets used by cached pages.
+
+## Historical Share Monitor hosting setup
+
+The steps below document the original Share Monitor-only setup for an empty hosting root. Use the complete production package above for releases of the current website.
 
 ### 1) Build frontend
 
@@ -139,7 +143,7 @@ What each upload does:
 
 Tip after frontend changes:
 - If you change anything in `web/src/App.jsx` or `web/src/styles.css`, run `npm run build` again.
-- Then replace `public_html/index.html` and the whole `public_html/assets/` folder with the new files from `web/dist/`.
+- Merge the contents of `web/dist/` into the existing document root, keeping previously deployed hashed assets.
 - Do not upload `web/src/`, `node_modules/`, or `package.json` to one.com.
 
 ### 5) Configure `.htaccess`
@@ -215,11 +219,11 @@ Expected result:
 If you still see old colors or old layout:
 - Hard-refresh the browser.
 - Replace `public_html/index.html` again.
-- Delete the old `public_html/assets/` files and upload the new `web/dist/assets/` files again.
+- Check that the current `web/dist/assets/` files were merged into the existing assets directory.
 
 ## Where `php-api` Comes From
 
-`php-api` is part of this repo (local path: `php-stock-monitor/php-api`).
+`php-api/` is part of this repo and is located at the repository root.
 
 - Backend entry point: `php-api/public/index.php`
 - Backend logic: `php-api/src/MarketData.php`
