@@ -503,6 +503,27 @@
 }
 #explore-index-title, #settings-index-title { width: fit-content; }
 
+/* Frame the relevant rows in the guide. Each link opens the original capture. */
+.folder-guide .documentation-crop img {
+  aspect-ratio: 1290 / var(--slice-height);
+  object-fit: cover;
+  object-position: center var(--slice-position);
+}
+.folder-row { --slice-height: 204; --slice-position: 88.77%; margin-block: 1rem; }
+.folder-dialog { --slice-height: 1044; --slice-position: 25.3%; }
+.folder-menu { --slice-height: 602; --slice-position: 29.7%; }
+.folder-guide .documentation-gallery { --gallery-image-width: var(--guide-phone-width); }
+.folder-actions { margin: 0; line-height: 1.55; max-width: var(--documentation-prose); }
+.folder-actions div + div { margin-top: .75rem; }
+.folder-actions dt { font-weight: 650; color: var(--ink); }
+.folder-actions dd { margin: 0; }
+.folder-tree { line-height: 1.5; }
+.folder-tree ul { margin-block: 0; }
+.folder-guide a[href^="#"] { display: inline-block; padding-block: .25rem; }
+@media (min-width: 720px) {
+  .folder-guide .folder-editor { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+}
+
 .counter-guide { --documentation-visual-width: var(--guide-phone-width); }
 .counter-guide .documentation-figure { container-type: inline-size; }
 .counter-guide .search-guide-highlight { border-width: 1.5px; border-radius: .25rem; }

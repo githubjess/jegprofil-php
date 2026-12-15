@@ -11,6 +11,7 @@ import { notebookDocumentation } from "./guide-notebook.js";
 import { standardDocumentation } from "./guide-standard.js";
 import { categoryInformation } from "./guide-category-information.js";
 import { categoryCounters } from "./guide-category-counters.js";
+import { folderDocumentation } from "./guide-folder.js";
 
 // Marker centers are measured in pixels on the original, unmarked capture.
 const homeScreenIllustration = {
@@ -52,7 +53,7 @@ const controls = [
   ["standard", "home_standard_list.png", "illustrated", standardDocumentation],
   ["info", "info.png", "illustrated", categoryInformation],
   ["toggle", "expand.png", "illustrated", categoryCounters],
-  ["folder", "folder.png"],
+  ["folder", "folder.png", "illustrated", folderDocumentation],
   ["add", "add.png"],
 ];
 const categories = ["authenticator", "esim", "wifi", "travel", "personal"];
