@@ -1,0 +1,42 @@
+function controlNumber(number) {
+  return String(number).padStart(2, "0");
+}
+
+export function documentationControl({ id, number, title, icon, intro, instruction, back, layout = "simple", body = "" }) {
+  return `<section class="documentation-panel" data-layout="${layout}" id="${id}" aria-labelledby="${id}-title">
+    <h3 class="documentation-heading" id="${id}-title" tabindex="-1">
+      <span class="documentation-number">${controlNumber(number)}</span>
+      ${icon ? `<img src="${icon}" alt="" width="24" height="24">` : ""}
+      <span>${title}</span>
+    </h3>
+    <div class="documentation-prose">
+      <p>${intro}</p>
+      <p>${instruction}</p>
+    </div>
+    ${body}
+    <a class="documentation-return" href="#explore-index">← ${back}</a>
+  </section>`;
+}
+
+export function documentationNavigation({ back, index, entries }) {
+  return `<nav class="documentation-nav" aria-label="${index}" hidden>
+    <a class="documentation-back" href="#explore-index">← ${back}</a>
+    <details class="documentation-picker">
+      <summary><span class="explore-sr-only">${index} </span><span class="documentation-selection-number"></span><span class="documentation-selection-title"></span></summary>
+      <ol>${entries.map(({ id, number, title }) => `<li><a href="#${id}">
+        <span class="documentation-number">${controlNumber(number)}</span><span>${title}</span>
+      </a></li>`).join("")}</ol>
+    </details>
+  </nav>`;
+}
+
+export function documentationImage({ url, alt, width, height }) {
+  return `<img class="documentation-image" src="${url}" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
+}
+
+export function documentationFigure({ caption, ...image }) {
+  return `<figure class="documentation-figure">
+    <a href="${image.url}">${documentationImage(image)}</a>
+    <figcaption>${caption}</figcaption>
+  </figure>`;
+}

@@ -1,3 +1,4 @@
+import { documentationControl, documentationNavigation } from "./guide-documentation.js";
 import { sortAccountsDocumentation } from "./guide-sort-accounts.js";
 import { settingsDocumentation } from "./guide-settings.js";
 
@@ -27,8 +28,8 @@ const homeScreenIllustration = {
 };
 
 const controls = [
-  ["sort", "sort.png"],
-  ["settings", "settings.png"],
+  ["sort", "sort.png", "illustrated", sortAccountsDocumentation],
+  ["settings", "settings.png", "interactive", settingsDocumentation],
   ["count"],
   ["search", "home_search.png"],
   ["background", "home_card_background.png"],
@@ -61,20 +62,18 @@ function illustration(t, guideUrl, { image, width, height, positions }) {
   </figure>`;
 }
 
-function explanation(t, guideUrl, [id, icon, images = []], index) {
-  const target = controlId(id);
-  return `<section class="explore-explanation" id="${target}" aria-labelledby="${target}-title" tabindex="-1">
-    <h3 id="${target}-title">
-      ${badge(index)}
-      <span class="explore-sr-only">${index + 1}. </span>
-      ${controlName(t, id)}
-      ${icon ? `<img class="explore-icon" src="${guideUrl}images/v1.5/icons/${icon}" alt="" width="24" height="24">` : ""}
-    </h3>
-    <p>${t(`explore.${id}.purpose`)}</p>
-    <p>${t(`explore.${id}.use`)}</p>${id === "sort" ? sortAccountsDocumentation(t, guideUrl) : ""}${id === "settings" ? settingsDocumentation(t, guideUrl, badge) : ""}
-    ${images.map(({ name, width, height, alt }) => `<img class="explore-extra-image" loading="lazy"
-      src="${guideUrl}images/v1.5/${name}" alt="${t(alt)}" width="${width}" height="${height}">`).join("")}
-  </section>`;
+function explanation(t, guideUrl, [id, icon, layout, renderBody], index) {
+  return documentationControl({
+    id: controlId(id),
+    number: index + 1,
+    title: controlName(t, id),
+    icon: icon ? `${guideUrl}images/v1.5/icons/${icon}` : "",
+    intro: t(`explore.${id}.purpose`),
+    instruction: t(`explore.${id}.use`),
+    back: t("explore.settings.back-home"),
+    layout,
+    body: renderBody?.(t, guideUrl, badge),
+  });
 }
 
 export function exploreHomeScreen({ t, number, guideUrl }) {
@@ -83,25 +82,31 @@ export function exploreHomeScreen({ t, number, guideUrl }) {
   const categoryList = categories.map((id) =>
     `<div><dt>${controlName(t, id)}</dt><dd>${t(`explore.${id}.purpose`)}</dd></div>`).join("");
   return `<section class="explore-chapter" id="explore-home-screen" aria-labelledby="explore-home-title">
-    <header>
-      <h2 id="explore-home-title">${number} — ${t("explore.title")}</h2>
-      <p class="intro">${t("explore.intro")}</p>
-      <a class="explore-index-jump" href="#explore-index">${t("explore.index")} ↓</a>
-    </header>
-    <div class="explore-controls">
-      ${illustration(t, guideUrl, homeScreenIllustration)}
-      <nav class="explore-index" id="explore-index" aria-labelledby="explore-index-title" tabindex="-1">
-        <h3 id="explore-index-title">${t("explore.index")}</h3>
-        <ol>${index}</ol>
-      </nav>
+    <div class="explore-overview">
+      <header>
+        <h2 id="explore-home-title">${number} — ${t("explore.title")}</h2>
+        <p class="intro">${t("explore.intro")}</p>
+        <a class="explore-index-jump" href="#explore-index">${t("explore.index")} ↓</a>
+      </header>
+      <div class="explore-controls">
+        ${illustration(t, guideUrl, homeScreenIllustration)}
+        <nav class="explore-index" id="explore-index" aria-labelledby="explore-index-title">
+          <h3 id="explore-index-title" tabindex="-1">${t("explore.index")}</h3>
+          <ol>${index}</ol>
+        </nav>
+      </div>
+      <section class="explore-categories" aria-labelledby="explore-categories-title">
+        <h3 id="explore-categories-title">${t("explore.categories")}</h3>
+        <dl>${categoryList}</dl>
+      </section>
     </div>
-    <div class="explore-explanations">
+    ${documentationNavigation({
+      back: t("explore.settings.back-home"),
+      index: t("explore.index"),
+      entries: controls.map(([id], index) => ({ id: controlId(id), number: index + 1, title: controlName(t, id) })),
+    })}
+    <div class="documentation-content">
       ${controls.map((control, index) => explanation(t, guideUrl, control, index)).join("")}
-      <a class="explore-back" href="#explore-index" hidden>${t("explore.back")}</a>
     </div>
-    <section class="explore-categories" aria-labelledby="explore-categories-title">
-      <h3 id="explore-categories-title">${t("explore.categories")}</h3>
-      <dl>${categoryList}</dl>
-    </section>
   </section>`;
 }

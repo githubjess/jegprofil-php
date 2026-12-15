@@ -1,69 +1,95 @@
 const chapter = document.querySelector(".explore-chapter");
+const overview = chapter.querySelector(".explore-overview");
+const content = chapter.querySelector(".documentation-content");
+const navigation = chapter.querySelector(".documentation-nav");
+const picker = navigation?.querySelector(".documentation-picker");
+const pickerNumber = picker?.querySelector(".documentation-selection-number");
+const pickerTitle = picker?.querySelector(".documentation-selection-title");
+const pickerLinks = [...(picker?.querySelectorAll("ol a") ?? [])];
 const settings = chapter.querySelector(".settings-guide");
-const explorer = (root, panels) => ({
-  controls: [...root.querySelectorAll(":scope > .explore-controls :is(.explore-marker, .explore-index a)")],
-  panels: [...root.querySelectorAll(panels)],
-});
-const homeExplorer = explorer(chapter, ":scope > .explore-explanations > .explore-explanation");
-const explorers = settings ? [homeExplorer, explorer(settings, ".settings-detail")] : [homeExplorer];
 
-function select({ panels, controls }, panel) {
-  for (const explanation of panels) explanation.hidden = explanation !== panel;
-  for (const control of controls) {
-    if (control.hash === `#${panel.id}`) control.setAttribute("aria-current", "true");
-    else control.removeAttribute("aria-current");
+function explorer(root, panels) {
+  return {
+    controls: [...root.querySelectorAll(":scope > .explore-controls :is(.explore-marker, .explore-index a)")],
+    panels: [...panels],
+  };
+}
+
+const home = explorer(overview ?? chapter,
+  chapter.querySelectorAll(".documentation-panel, .explore-explanation"));
+const settingsExplorer = settings ? explorer(settings, settings.querySelectorAll(".settings-detail")) : null;
+
+function select(group, panel) {
+  for (const explanation of group.panels) explanation.hidden = explanation !== panel;
+  for (const link of group.controls) {
+    if (link.hash === `#${panel.id}`) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
   }
 }
 
-function targetFor(hash) {
-  return document.getElementById(hash.slice(1));
-}
-
-function reveal(target) {
-  for (const group of explorers) {
-    const panel = group.panels.find((item) => item.contains(target));
-    if (panel) select(group, panel);
+function showReadingView(panel) {
+  if (!navigation) return;
+  const reading = Boolean(panel);
+  chapter.classList.toggle("documentation-reading", reading);
+  overview.hidden = reading;
+  content.hidden = !reading;
+  navigation.hidden = !reading;
+  picker.open = false;
+  for (const link of pickerLinks) {
+    if (panel && link.hash === `#${panel.id}`) {
+      link.setAttribute("aria-current", "page");
+      pickerNumber.textContent = link.firstElementChild.textContent;
+      pickerTitle.textContent = link.lastElementChild.textContent;
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 }
 
-function showSettingsIndexSelection() {
-  const index = settings.querySelector(".settings-index");
-  if (index.scrollHeight <= index.clientHeight) return;
-  const choice = index.querySelector("a[aria-current]").getBoundingClientRect();
-  const bounds = index.getBoundingClientRect();
-  if (choice.top < bounds.top) index.scrollTop += choice.top - bounds.top;
-  if (choice.bottom > bounds.bottom) index.scrollTop += choice.bottom - bounds.bottom;
+function reveal(hash) {
+  const target = document.getElementById(hash.slice(1));
+  const panel = home.panels.find((item) => item.contains(target));
+  showReadingView(panel);
+  if (panel) select(home, panel);
+  const entry = settingsExplorer?.panels.find((item) => item.contains(target));
+  if (entry) select(settingsExplorer, entry);
+  return { target, panel, entry };
 }
 
 function followLocation() {
-  if (!location.hash) {
-    select(homeExplorer, homeExplorer.panels[0]);
-    return;
-  }
-  const target = targetFor(location.hash);
+  const { target, panel, entry } = reveal(location.hash);
   if (!target || !chapter.contains(target)) return;
-  reveal(target);
-  if (target.matches(".settings-detail")) showSettingsIndexSelection();
-  if (target.matches(".explore-explanation, .settings-detail, .explore-index")) {
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "nearest" });
-  }
+  if (target !== panel && target !== entry && !target.matches(".explore-index")) return;
+  // Put focus on the title, so a keyboard focus ring does not outline the whole panel.
+  const heading = target.querySelector(":scope > :is(h3, h4, h5)") ?? target;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  if (navigation && target === panel) window.scrollTo(0, 0);
+  else heading.scrollIntoView({ block: "nearest" });
 }
 
 chapter.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link?.getAttribute("href")?.startsWith("#") || event.defaultPrevented ||
       event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  // Reveal both the entry and its Home panel before the browser follows the fragment.
-  reveal(targetFor(link.hash));
-  if (location.hash === link.hash) followLocation();
+  if (location.hash === link.hash) {
+    event.preventDefault();
+    followLocation();
+    return;
+  }
+  // Reveal the destination before the browser follows the fragment.
+  reveal(link.hash);
 });
 
-for (const group of explorers) select(group, group.panels[0]);
-settings?.classList.add("is-interactive");
+picker?.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !picker.open) return;
+  picker.open = false;
+  picker.querySelector("summary").focus();
+});
+
+select(home, home.panels[0]);
+if (settingsExplorer) select(settingsExplorer, settingsExplorer.panels[0]);
 for (const back of chapter.querySelectorAll(".explore-back")) back.hidden = false;
-if (location.hash) {
-  reveal(targetFor(location.hash));
-  requestAnimationFrame(followLocation);
-}
+reveal(location.hash);
+if (location.hash) requestAnimationFrame(followLocation);
 window.addEventListener("hashchange", followLocation);

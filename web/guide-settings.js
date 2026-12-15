@@ -1,3 +1,5 @@
+import { documentationImage } from "./guide-documentation.js";
+
 // Coordinates in the published composite, beside the original row icons.
 const groups = [
   ["general", [["language", 517], ["appearance", 767], ["autofill", 1016], ["organisation", 1265]]],
@@ -31,37 +33,32 @@ export function settingsDocumentation(t, guideUrl, badge) {
     </div>`;
   }).join("");
   const details = entries.map(({ id, number }) => `<section class="settings-detail" id="${target(id)}"
-    aria-labelledby="${target(id)}-title" tabindex="-1">
-    <h5 id="${target(id)}-title">${badge(number - 1)}
+    aria-labelledby="${target(id)}-title">
+    <h5 id="${target(id)}-title" tabindex="-1">${badge(number - 1)}
       <span><span class="explore-sr-only">${number}. </span>${name(id)}</span>
       <img src="${imageBase}icons/${id}.png" alt="" width="34" height="34">
     </h5>
     <p>${text(`entry.${id}.description`)}</p>
-    ${id === "erase" ? `<p class="settings-warning">${text("erase.warning")}</p>` : ""}
+    ${id === "erase" ? `<p class="documentation-note documentation-warning">${text("erase.warning")}</p>` : ""}
   </section>`).join("");
-  return `<div class="settings-guide">
+  return `<div class="documentation-body settings-guide">
     <h4>${text("title")}</h4>
     <p>${text("intro")}</p>
-    <div class="settings-links">
-      <a href="#explore-index">← ${text("back-home")}</a>
-      <a class="explore-index-jump" href="#settings-index">${text("index")}</a>
-    </div>
-    <div class="explore-controls">
-      <figure class="explore-figure">
-        <img src="${imageBase}overview.png" width="1290" height="${height}" loading="lazy"
-          alt="${text("overview.alt")}">
-        ${markers}
-      </figure>
+    <div class="explore-controls documentation-layout">
       <div class="settings-guide-side">
-        <nav class="explore-index settings-index" id="settings-index" aria-labelledby="settings-index-title" tabindex="-1">
-          <h4 id="settings-index-title">${text("index")}</h4>
-          ${index}
-        </nav>
-        <div class="explore-explanations settings-details">
+        <div class="settings-details">
           ${details}
           <a class="explore-back" href="#settings-index" hidden>${text("back-settings")}</a>
         </div>
+        <nav class="explore-index settings-index" id="settings-index" aria-labelledby="settings-index-title">
+          <h4 id="settings-index-title" tabindex="-1">${text("index")}</h4>
+          ${index}
+        </nav>
       </div>
+      <figure class="explore-figure documentation-figure">
+        ${documentationImage({ url: `${imageBase}overview.png`, width: 1290, height, alt: text("overview.alt") })}
+        ${markers}
+      </figure>
     </div>
   </div>`;
 }
