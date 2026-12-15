@@ -1,6 +1,7 @@
 import { documentationControl, documentationNavigation } from "./guide-documentation.js";
 import { sortAccountsDocumentation } from "./guide-sort-accounts.js";
 import { settingsDocumentation } from "./guide-settings.js";
+import { searchDocumentation } from "./guide-search.js";
 
 // Marker centers are measured in pixels on the original, unmarked capture.
 const homeScreenIllustration = {
@@ -31,7 +32,7 @@ const controls = [
   ["sort", "sort.png", "illustrated", sortAccountsDocumentation],
   ["settings", "settings.png", "interactive", settingsDocumentation],
   ["count"],
-  ["search", "home_search.png"],
+  ["search", "home_search.png", "illustrated", searchDocumentation],
   ["background", "home_card_background.png"],
   ["show-codes", "home_hide_codes.png"],
   ["show-personal", "home_hide_personal.png"],

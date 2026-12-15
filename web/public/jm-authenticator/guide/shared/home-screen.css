@@ -323,6 +323,21 @@
 .documentation-warning { background: #faeddf; color: #682b1c; }
 .documentation-body :is(ul, ol) { padding-inline-start: 1.3rem; }
 
+.search-guide-results li + li { margin-top: .25rem; }
+.search-guide-results ul { margin-block: .2rem .55rem; }
+.search-guide-gallery figcaption { margin: 0 0 .45rem; color: var(--ink); }
+.search-guide-screenshot { position: relative; }
+.search-guide-highlight {
+  position: absolute;
+  border: 2px solid #006475;
+  border-radius: .4rem;
+  pointer-events: none;
+}
+.search-guide-views { max-width: var(--documentation-prose); }
+.search-guide-views > div { margin-block: .65rem; }
+.search-guide-views dt { font-weight: 650; }
+.search-guide-views dd { margin: .15rem 0 0; line-height: 1.65; }
+
 .sort-guide-options { margin: 0; }
 .sort-guide-options > div { padding: .75rem 0; border-top: 1px solid var(--line); }
 .sort-guide-options dt, .sort-guide-filter-heading {
