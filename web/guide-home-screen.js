@@ -1,4 +1,5 @@
 import { sortAccountsDocumentation } from "./guide-sort-accounts.js";
+import { settingsDocumentation } from "./guide-settings.js";
 
 // Marker centers are measured in pixels on the original, unmarked capture.
 const homeScreenIllustration = {
@@ -70,7 +71,7 @@ function explanation(t, guideUrl, [id, icon, images = []], index) {
       ${icon ? `<img class="explore-icon" src="${guideUrl}images/v1.5/icons/${icon}" alt="" width="24" height="24">` : ""}
     </h3>
     <p>${t(`explore.${id}.purpose`)}</p>
-    <p>${t(`explore.${id}.use`)}</p>${id === "sort" ? sortAccountsDocumentation(t, guideUrl) : ""}
+    <p>${t(`explore.${id}.use`)}</p>${id === "sort" ? sortAccountsDocumentation(t, guideUrl) : ""}${id === "settings" ? settingsDocumentation(t, guideUrl, badge) : ""}
     ${images.map(({ name, width, height, alt }) => `<img class="explore-extra-image" loading="lazy"
       src="${guideUrl}images/v1.5/${name}" alt="${t(alt)}" width="${width}" height="${height}">`).join("")}
   </section>`;
