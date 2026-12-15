@@ -504,7 +504,7 @@
 #explore-index-title, #settings-index-title { width: fit-content; }
 
 /* Frame the relevant rows in the guide. Each link opens the original capture. */
-.folder-guide .documentation-crop img {
+:is(.folder-guide, .add-guide) .documentation-crop img {
   aspect-ratio: 1290 / var(--slice-height);
   object-fit: cover;
   object-position: center var(--slice-position);
@@ -512,7 +512,7 @@
 .folder-row { --slice-height: 204; --slice-position: 88.77%; margin-block: 1rem; }
 .folder-dialog { --slice-height: 1044; --slice-position: 25.3%; }
 .folder-menu { --slice-height: 602; --slice-position: 29.7%; }
-.folder-guide .documentation-gallery { --gallery-image-width: var(--guide-phone-width); }
+:is(.folder-guide, .add-guide) .documentation-gallery { --gallery-image-width: var(--guide-phone-width); }
 .folder-actions { margin: 0; line-height: 1.55; max-width: var(--documentation-prose); }
 .folder-actions div + div { margin-top: .75rem; }
 .folder-actions dt { font-weight: 650; color: var(--ink); }
@@ -523,6 +523,19 @@
 @media (min-width: 720px) {
   .folder-guide .folder-editor { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
 }
+
+.add-guide { --documentation-visual-width: var(--guide-phone-width); }
+.add-menu {
+  --documentation-visual-width: var(--guide-crop-width);
+  --slice-height: 1572;
+  --slice-position: bottom;
+}
+.add-button { --slice-height: 198; --slice-position: 96.2%; }
+.add-guide h4 { display: flex; align-items: center; gap: .6rem; }
+.add-guide h4 span { flex: 0 0 44px; height: 44px; border-radius: .65rem; }
+.add-guide ol { line-height: 1.65; }
+.add-guide ol li + li { margin-top: .65rem; }
+.add-guide a[href^="#"] { display: inline-block; padding-block: .4rem; }
 
 .counter-guide { --documentation-visual-width: var(--guide-phone-width); }
 .counter-guide .documentation-figure { container-type: inline-size; }
@@ -583,7 +596,7 @@
 }
 .category-methods, .category-documents { max-width: var(--documentation-prose); line-height: 1.5; }
 .category-methods div + div { margin-top: .8rem; }
-.info-guide dt { font-weight: 650; }
+:is(.info-guide, .add-guide) dt { font-weight: 650; }
 .category-methods dt span { color: var(--muted); font-weight: 400; }
 .category-methods dd, .category-documents dd { margin: 0; }
 .category-documents > div {

@@ -63,7 +63,7 @@ The retained [development verification report](../.vscode/development-verificati
 | Item | Location |
 | --- | --- |
 | Authoritative source | [web/public/jm-authenticator/privacy/index.html](../web/public/jm-authenticator/privacy/index.html) |
-| Generated release copy | `web/dist/jm-authenticator/privacy/index.html` (produced by `npm run build`; not tracked by Git) |
+| Complete build copy | `web/build/jm-authenticator/privacy/index.html` (produced by `npm run build`, outside Git) |
 | Reference mirror | [deploy/jm-authenticator/privacy/index.html](../deploy/jm-authenticator/privacy/index.html) |
 | Page and upload guide | [deploy/jm-authenticator/README.md](../deploy/jm-authenticator/README.md) |
 | Local preview | `http://localhost:5173/jm-authenticator/privacy/` |
@@ -105,7 +105,7 @@ Vite served the explicit `/jm-authenticator/privacy/index.html` path, but the tr
 
 The plugin uses `apply: "serve"` and `configureServer`; it does not change production build configuration or one.com routing. The existing server on port 5173 was reused, and the requested URL was opened and verified in Edge. Share Monitor’s root homepage remained available.
 
-There is no automatic synchronization between the source and the `deploy/` mirror. For future policy edits, edit the `web/public/` source, run the website build to regenerate `web/dist`, and copy the source byte-for-byte to the `deploy/` mirror. The email update intentionally changed both copies; the earlier instruction to preserve the original applied to the local-access copy operation.
+There is no automatic synchronization between the source and the `deploy/` mirror. For future policy edits, follow [the release rules](../AGENTS.md), edit the `web/public/` source, regenerate `web/build/`, and copy the source byte-for-byte to the `deploy/` mirror. Reserve `web/dist/` for the incremental publication. The email update intentionally changed both copies. The earlier instruction to preserve the original applied to the local-access copy operation.
 
 ### Corrections of 1 November 2026
 

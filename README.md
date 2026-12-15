@@ -55,13 +55,29 @@ npm run dev
 - PHP must support HTTPS requests (either `ext-curl` or OpenSSL-enabled stream wrapper)
 - Node.js 18+ for the React frontend
 
-## jegprofil.info production package
+## Website builds and ONE.COM publication
 
-Run `npm run build` in `web/` to generate the complete `web/dist/` package, including the allowlisted PHP files. For an approved release, use the `JEGPROFIL-ONE-COM-PUBLICATION.md` runbook under MASTER-PROJECT. Merge the contents of `web/dist/` into the existing document root. Preserve the existing `.htaccess`, server files, and older assets used by cached pages.
+Follow [the repository release rules](AGENTS.md). Before editing, inventory
+`web/dist/` by path and hash. Preserve unconfirmed files. Only the Supreme
+Captain can confirm publication and authorize clearing the directory.
+
+1. In `web/`, run `npm run build` to generate the complete site, including
+   allowlisted PHP files, in `web/build/`. Use `npm run preview` to review it.
+2. Compare the release with the confirmed published baseline. If the baseline
+   is uncertain, report the discrepancy. Merge only new or changed files and
+   required new or changed dependencies into `web/dist/` at server-relative
+   paths. Replace superseded files with verified versions and keep other
+   pending changes. Never copy the full build into the publication directory.
+3. Verify files directly in `web/dist/` against the build and preserved pending
+   versions. List the exact relative paths to upload directly from `web/dist/`.
+4. Only the Supreme Captain publishes. Merge the verified increment into the
+   corresponding directories under `public_html/`, replacing matching files
+   only. Keep destination deletion disabled. Preserve unrelated files, existing
+   routing, Share Monitor backends and older assets used by cached pages.
 
 ## Historical Share Monitor hosting setup
 
-The steps below document the original Share Monitor-only setup for an empty hosting root. Use the complete production package above for releases of the current website.
+The steps below document the original Share Monitor-only setup for an empty hosting root. They are historical reference only. Use the incremental procedure above for the existing website.
 
 ### 1) Build frontend
 
@@ -71,9 +87,7 @@ npm install
 npm run build
 ```
 
-Build output:
-- `web/dist/index.html`
-- `web/dist/assets/`
+The frontend build outputs include `web/build/index.html` and `web/build/assets/`.
 
 ### 2) Log in to one.com and open File Manager
 
@@ -121,19 +135,9 @@ public_html/
     src/
 ```
 
-### 4) Copy exact files from local repo to one.com
+### 4) Original server layout
 
-Copy these files/folders:
-- `web/dist/index.html` -> `public_html/index.html`
-- `web/dist/assets/` -> `public_html/assets/`
-- `web/public/favicon.ico` -> `public_html/favicon.ico`
-- `php-api/public/index.php` -> `public_html/php-api/public/index.php`
-- `php-api/src/MarketData.php` -> `public_html/php-api/src/MarketData.php`
-- `php-api/src/ResponseCache.php` -> `public_html/php-api/src/ResponseCache.php`
-- `php-api/src/RateLimiter.php` -> `public_html/php-api/src/RateLimiter.php`
-- create `public_html/.htaccess` with the content below
-
-What each upload does:
+The original installation used the following files under `public_html/`.
 - `index.html` loads the React frontend.
 - `assets/` contains the built JavaScript and CSS from `web/src/App.jsx` and `web/src/styles.css`.
 - `favicon.ico` is the browser tab icon.
@@ -145,7 +149,7 @@ What each upload does:
 
 Tip after frontend changes:
 - If you change anything in `web/src/App.jsx` or `web/src/styles.css`, run `npm run build` again.
-- Merge the contents of `web/dist/` into the existing document root, keeping previously deployed hashed assets.
+- Follow the incremental publication procedure above, including the comparison of hashed assets.
 - Do not upload `web/src/`, `node_modules/`, or `package.json` to one.com.
 
 ### 5) Configure `.htaccess`
@@ -220,8 +224,7 @@ Expected result:
 
 If you still see old colors or old layout:
 - Hard-refresh the browser.
-- Replace `public_html/index.html` again.
-- Check that the current `web/dist/assets/` files were merged into the existing assets directory.
+- Compare the live HTML and referenced assets with the verified publication inventory before preparing any correction.
 
 ## Where `php-api` Comes From
 
@@ -231,7 +234,7 @@ If you still see old colors or old layout:
 - Backend logic: `php-api/src/MarketData.php`
 - Local dev router: `php-api/router.php`
 
-On one.com, API requests work only if you upload `php-api/public/index.php` and `php-api/src/MarketData.php` to `public_html/php-api/...`.
+The API requires its entry point and helpers under `public_html/php-api/`. Preserve them during unrelated releases.
 
 ## one.com Troubleshooting
 
@@ -240,7 +243,7 @@ On one.com, API requests work only if you upload `php-api/public/index.php` and 
   - Verify root `.htaccess` has `RewriteRule ^api(/.*)?$ /php-api/public/index.php [QSA,L]`.
 
 - Blank page or missing JS/CSS
-  - Verify `public_html/assets/` was uploaded from `web/dist/assets/`.
+  - Verify each asset referenced by the live page exists at the expected server path.
   - Hard-refresh browser cache.
 
 - Homepage shows rewrite text (`RewriteEngine On ...`)

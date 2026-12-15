@@ -12,6 +12,7 @@ import { standardDocumentation } from "./guide-standard.js";
 import { categoryInformation } from "./guide-category-information.js";
 import { categoryCounters } from "./guide-category-counters.js";
 import { folderDocumentation } from "./guide-folder.js";
+import { addAccountDocumentation } from "./guide-add-account.js";
 
 // Marker centers are measured in pixels on the original, unmarked capture.
 const homeScreenIllustration = {
@@ -54,7 +55,7 @@ const controls = [
   ["info", "info.png", "illustrated", categoryInformation],
   ["toggle", "expand.png", "illustrated", categoryCounters],
   ["folder", "folder.png", "illustrated", folderDocumentation],
-  ["add", "add.png"],
+  ["add", "add.png", "illustrated", addAccountDocumentation],
 ];
 const categories = ["authenticator", "esim", "wifi", "travel", "personal"];
 const controlId = (id) => `home-control-${id}`;

@@ -1,11 +1,32 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
-import { readFileSync, readdirSync } from "node:fs";
+import { resolve, sep } from "node:path";
+import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { guideFiles, guideMiddleware, interactiveGuideStylesheet } from "./guide-pages.js";
 import { deploymentFiles } from "./deployment-files.js";
 
 const publicRoot = new URL("./public/", import.meta.url);
+const publicationRoot = fileURLToPath(new URL("./dist", import.meta.url));
+
+// Vite empties its output directory before writing. Protect pending uploads
+// even if a command-line override targets dist, a parent or a subdirectory.
+function protectPublicationDirectory({ root, build }) {
+  const directory = (path) => {
+    const absolute = resolve(root, path);
+    const canonical = (existsSync(absolute) ? realpathSync(absolute) : absolute).toLowerCase();
+    return canonical.endsWith(sep) ? canonical : canonical + sep;
+  };
+  const pending = directory(publicationRoot);
+  const outputs = [build.rollupOptions.output].flat().map(output => output?.dir);
+  for (const path of [build.outDir, ...outputs]) {
+    if (path == null) continue;
+    const target = directory(path);
+    if (target.startsWith(pending) || pending.startsWith(target)) {
+      throw new Error("Build output overlaps web/dist. Use web/build or a separate staging directory.");
+    }
+  }
+}
 
 function* productionAssets(directory = publicRoot, prefix = "") {
   for (const entry of readdirSync(directory, { withFileTypes: true })
@@ -25,7 +46,7 @@ export default defineConfig(({ command }) => ({
   base: "/",
   appType: "mpa",
   build: {
-    // This is a local scratch output. Production uploads must merge on the host.
+    outDir: "build",
     emptyOutDir: true,
     rollupOptions: {
       input: {
@@ -47,6 +68,7 @@ export default defineConfig(({ command }) => ({
     {
       name: "jegprofil-release-package",
       apply: "build",
+      configResolved: protectPublicationDirectory,
       generateBundle() {
         for (const { path, bytes } of productionAssets()) {
           this.emitFile({ type: "asset", fileName: path, source: bytes });

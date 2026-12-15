@@ -15,12 +15,22 @@ const methods = [
   ["steam", "Steam Guard"], ["motp", "mOTP"], ["yandex", "Yandex OTP"],
 ];
 
+function categoryIcon(guideUrl, file, x, y) {
+  return `<span class="category-symbol" aria-hidden="true"
+    style="background-image:url('${guideUrl}images/v1.5/${file}.png');background-position:${15 - x / 3}px ${15 - y / 3}px"></span>`;
+}
+
+export function travelDocuments(t, guideUrl) {
+  return `<dl class="category-documents">${documents.map(([key, label], index) =>
+        `<div><dt>${categoryIcon(guideUrl, "info/documents", 220, 1092 + index * 180)}${t(`explore.info.${key}`)}</dt>
+          <dd lang="en">${label}</dd></div>`).join("")}</dl>`;
+}
+
 export function categoryInformation(t, guideUrl) {
   const text = (key) => t(`explore.info.${key}`);
   const name = (id) => t(`explore.${id}.name`);
   const image = (file) => `${guideUrl}images/v1.5/${file}.png`;
-  const icon = (file, x, y) => `<span class="category-symbol" aria-hidden="true"
-    style="background-image:url('${image(file)}');background-position:${15 - x / 3}px ${15 - y / 3}px"></span>`;
+  const icon = (file, x, y) => categoryIcon(guideUrl, file, x, y);
   const symbol = (id) => icon(`info/${id}`, 220, categoryY[id]);
   const heading = (id) => `<h4>${symbol(id)}${name(id)}</h4>`;
   const figure = (file, id = file) => documentationFigure({
@@ -67,9 +77,7 @@ export function categoryInformation(t, guideUrl) {
       <ol>${["register", "receive", "import", "display"].map(key => `<li>${text(key)}</li>`).join("")}</ol>
       <h5>${text("supported")}</h5>
       <p>${text("scope")}</p>
-      <dl class="category-documents">${documents.map(([key, label], index) =>
-        `<div><dt>${icon("info/documents", 220, 1092 + index * 180)}${text(key)}</dt>
-          <dd lang="en">${label}</dd></div>`).join("")}</dl>
+      ${travelDocuments(t, guideUrl)}
       <p class="documentation-note documentation-warning">${text("limits")} ${text("responsibility")}</p>
       ${pair("travel", "documents")}
     </section>

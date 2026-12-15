@@ -53,10 +53,16 @@ corrupt, sending fails closed with a generic service-unavailable response.
 
 ## Build and one.com upload
 
-Run the existing `npm run build` in `web`. Merge the contents of `web/dist/` into
-the domain document root, retaining old hashed assets for cached pages. Include
-the new `/contact/index.html`, the refreshed `/impressum/index.html`, and the
-complete current `/assets/` folder: translation code is shared across pages.
+Follow [the release rules](../../AGENTS.md). Inventory pending files before
+editing. In `web/`, run `npm run build` to generate `web/build/`. Compare
+the contact and Impressum pages, shared translation assets and PHP dependencies
+against the published baseline. Merge only required new or changed files into
+`web/dist/` and preserve unpublished changes. Verify the files in place and
+list the exact relative paths to upload directly from `web/dist/`.
+
+Only the Supreme Captain publishes. Merge the approved increment into the
+corresponding server directories, replacing matching files only. Preserve
+unrelated files and older hashed assets. Keep destination deletion disabled.
 
 The production build automatically packages these PHP files beside the built contact HTML:
 
@@ -65,7 +71,7 @@ The production build automatically packages these PHP files beside the built con
 | `php-api/contact/send.php` | `contact/send.php` |
 | `php-api/contact/rate-limit.php` | `contact/rate-limit.php` |
 
-Both PHP files are included automatically in `web/dist/contact/`, using the
+Both PHP files are included automatically in `web/build/contact/`, using the
 release allowlist in `web/deployment-files.js`. No separate source-file upload
 is required. Do not upload
 this README, source catalogs, development scripts or node_modules. The two PHP
