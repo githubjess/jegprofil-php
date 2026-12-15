@@ -96,11 +96,10 @@ export default defineConfig(({ command }) => ({
           if (req.url?.split("?")[0] === "/jm-authenticator/navigation.js") {
             req.url = req.url.replace("/jm-authenticator/navigation.js", "/i18n/navigation.js");
           }
-          if (req.url?.split("?")[0] === "/jm-authenticator/privacy/") {
-            req.url = req.url.replace(
-              "/jm-authenticator/privacy/",
-              "/jm-authenticator/privacy/index.html",
-            );
+          const policyPath = req.url?.split("?")[0];
+          if (policyPath === "/jm-authenticator/privacy/" ||
+              policyPath === "/jm-authenticator/privacy/zh-Hans/") {
+            req.url = req.url.replace(policyPath, policyPath + "index.html");
           }
           if (req.url?.split("?")[0] === "/jm-authenticator/support/") {
             req.url = req.url.replace(

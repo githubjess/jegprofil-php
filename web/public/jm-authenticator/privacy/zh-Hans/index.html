@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JM Authenticator 简体中文隐私政策，说明设备端凭据处理、权限、安全传输、备份与数据删除。">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://jegprofil.info/jm-authenticator/privacy/zh-Hans/">
+  <link rel="alternate" hreflang="en" href="https://jegprofil.info/jm-authenticator/privacy/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://jegprofil.info/jm-authenticator/privacy/zh-Hans/">
+  <title>隐私政策 | JM Authenticator</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f7f6;
+      --surface: #fff;
+      --ink: #172d38;
+      --muted: #4c616b;
+      --accent: #245e67;
+      --line: #d7e2df;
+      --wash: #eaf2ef;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: .15em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
+    .skip-link { position: absolute; top: -8rem; left: 1rem; padding: .7rem 1rem; background: white; z-index: 2; }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+    .masthead { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: .85rem; font-weight: 700; letter-spacing: -.02em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 2.8rem; height: 3.1rem;
+      background: var(--accent); color: white; font-size: .85rem; letter-spacing: .04em;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+      padding-bottom: .35rem;
+    }
+    .hero .language-help + h2 { margin-top: 1.5rem; }
+    .hero { padding-block: clamp(2.5rem, 7vw, 5rem) 2rem; }
+    .eyebrow { margin: 0 0 .7rem; color: var(--accent); text-transform: uppercase; font-size: .75rem; font-weight: 750; letter-spacing: .16em; }
+    h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.1; letter-spacing: -.055em; }
+    .intro { max-width: 44rem; margin: 1.4rem 0; font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); }
+    .status { padding: .8rem 1rem; border-left: 3px solid var(--accent); background: var(--wash); font-size: .9rem; }
+    .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.8rem 3.5rem; }
+    .fact { padding: 1.3rem; background: var(--surface); border: 1px solid var(--line); border-radius: .7rem; }
+    .fact strong { display: block; font-size: 1rem; margin-bottom: .3rem; }
+    .fact p { color: var(--muted); margin: 0; font-size: .92rem; }
+    .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-bottom: 4rem; }
+    .toc { position: sticky; top: 1.5rem; padding-block: .4rem; }
+    .toc h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 1rem; }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc a { display: block; padding: .4rem 0; font-size: .9rem; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    article { min-width: 0; }
+    article section { padding-block: 1.8rem; border-top: 1px solid var(--line); }
+    article section:first-child { padding-top: 0; border-top: 0; }
+    h2 { font-size: 1.45rem; line-height: 1.35; letter-spacing: -.025em; margin: 0 0 1rem; }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+    ul { padding-left: 1.3rem; }
+    li + li { margin-top: .45rem; }
+    dl { margin: 1.2rem 0; }
+    dt { font-weight: 650; margin-top: 1rem; }
+    dd { margin: .25rem 0 0; color: var(--muted); }
+    .note { background: var(--wash); padding: 1.2rem; border-radius: .5rem; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.6rem; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 2rem); }
+      .facts { grid-template-columns: 1fr; gap: .65rem; margin-bottom: 2rem; }
+      .fact { padding: 1rem; }
+      .layout { grid-template-columns: 1fr; gap: 2rem; }
+      .toc { position: static; border-block: 1px solid var(--line); padding-block: 1.2rem; }
+      .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1rem; }
+    }
+    @media (max-width: 380px) { .toc ol { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: white; color: black; font-size: 11pt; }
+      .wrap { width: 100%; }
+      .toc, .skip-link, .back-top { display: none; }
+      .layout { display: block; }
+      .hero { padding-top: 1.5rem; }
+      .facts { margin-bottom: 2rem; }
+      h2, h3 { break-after: avoid; }
+      a { color: inherit; }
+    }
+
+    /* Shared website navigation; the policy article retains its approved styles. */
+    .jm-policy-navigation { width: min(1184px, calc(100% - 48px)); margin-inline: auto; display: flex; flex-direction: column; align-items: stretch; padding-block: 20px 6px; color: #172f50; line-height: 1.6; }
+    .jm-policy-navigation a { color: inherit; text-decoration: none; }
+    .jm-policy-navigation a:hover { color: #7053c6; }
+    .jm-policy-navigation :focus-visible { outline: 3px solid #7053c6; outline-offset: 5px; }
+    .jm-policy-navigation .jm-brand { align-self: flex-start; padding-bottom: 14px; display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 650; letter-spacing: -.6px; }
+    .jm-policy-navigation img { display: block; object-fit: contain; }
+    .jm-policy-navigation .jm-nav-icon { flex: none; width: 16px; height: 16px; margin-right: 1px; color: #3474d4; }
+    /* The link keeps its 44px hit area; the visible highlight is a centred 32px layer behind it. */
+    .jm-policy-navigation .jm-nav a[aria-current] { position: relative; isolation: isolate; padding-inline: 10px; color: #2059ad; }
+    .jm-policy-navigation .jm-nav a[aria-current]::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 50%; height: 32px; transform: translateY(-50%); box-sizing: border-box; border: 1px solid #d5dae2; border-radius: 7px; background: #f0f5fc; }
+    .jm-policy-navigation .jm-nav a[aria-current] .jm-nav-icon { color: #2059ad; }
+    .jm-policy-navigation .jm-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px clamp(16px, 1.4vw, 28px); padding-top: 6px; border-top: 1px solid #e3e7ef; font-size: 14px; font-weight: 550; min-width: 0; }
+    .jm-policy-navigation .jm-nav a { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; }
+    h1, h2 { letter-spacing: normal; }
+    .language-help { margin-top: 1.4rem; padding: 1.15rem; border-left: 4px solid var(--accent); border-radius: .4rem; background: var(--wash); }
+    .language-help h2 { font-size: 1.15rem; margin-bottom: .35rem; color: var(--accent); }
+    .toc { max-height: calc(100vh - 3rem); overflow-y: auto; }
+    @media (max-width: 760px), print { .toc { max-height: none; } }
+    @media (max-width: 760px) { .jm-policy-navigation .jm-nav { gap: 4px 18px; font-size: 13px; } .jm-policy-navigation .jm-brand { font-size: 19px; } }
+    @media print { .jm-policy-navigation .jm-nav { display: none; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#policy">跳转到隐私政策正文</a>
+  <header class="jm-header jm-container jm-policy-navigation">
+      <a class="jm-brand" href="/" aria-label="JM Authenticator 首页">
+        <img src="/jm-authenticator/branding/jm-shield.png" alt="" width="52" height="52" />
+        <span>JM Authenticator</span>
+      </a>
+      <nav class="jm-nav" aria-label="主导航">
+        <a href="/"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>首页</a>
+        <a href="/#features"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4.5Q11.8 11.2 18.5 12Q11.8 12.8 11 19.5Q10.2 12.8 3.5 12Q10.2 11.2 11 4.5z"/><circle cx="18.5" cy="5.5" r="1.5"/></svg>功能</a>
+        <a href="/jm-authenticator/privacy/zh-Hans/" aria-current="page"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2c2.2 1.5 4.6 2.3 7 2.5v5.6c0 4.6-2.9 8-7 9.5-4.1-1.5-7-4.9-7-9.5V5.7c2.4-.2 4.8-1 7-2.5z"/><path d="m9 12 2 2 4-4"/></svg>应用隐私</a>
+        <a href="/privacy/"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9s1.2-6.4 3.6-9z"/></svg>网站隐私</a>
+        <a href="/jm-authenticator/support/zh-Hans/"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13" width="4" height="6.5" rx="1.5"/><path d="M18.5 19.5c0 1.3-1.5 2-3.5 2h-2"/></svg>支持</a>
+        <a href="/jm-authenticator/guide/zh-Hans/"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.5v12"/><path d="M3.5 5.5c3-.8 5.8-.3 8.5 2 2.7-2.3 5.5-2.8 8.5-2v13c-3-.8-5.8-.3-8.5 2-2.7-2.3-5.5-2.8-8.5-2z"/></svg>用户指南</a>
+        <a href="/impressum/?lang=zh-Hans"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>法律声明</a>
+        <a href="/share-monitor/"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>Share Monitor<span aria-hidden="true">↗</span></a>
+        <a href="/jm-authenticator/privacy/" lang="en" hreflang="en">English</a>
+      </nav>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <h1>隐私政策</h1>
+      <aside class="language-help" aria-labelledby="language-help">
+        <h2 id="language-help">应用程序语言设置</h2>
+        <p>JM Authenticator 支持简体中文和繁体中文。如需使用中文版应用程序，请前往“设置”中的语言设置页面，选择“简体中文”或“繁體中文”。</p>
+      </aside>
+      <aside class="language-help" aria-labelledby="website-language">
+        <h2 id="website-language">网站语言设置</h2>
+        <p>jegprofil.info 也提供简体中文和繁体中文。请在 JM Authenticator 网站首页顶部的导航栏中，点击显示当前语言的按钮（例如“English”），然后选择“简体中文”或“繁體中文”。网站和应用程序的语言设置相互独立，更改其中一项不会影响另一项。</p>
+        <p><a href="https://jegprofil.info/?lang=zh-Hans" hreflang="zh-Hans">打开 JM Authenticator 简体中文网站</a></p>
+      </aside>
+      <h2>关于账户注册和登录</h2>
+      <p>JM Authenticator 无需注册账户或登录即可使用。本应用不包含账户注册或登录页面。</p>
+      <p class="intro">JM Authenticator 在您的设备上生成验证码，无需注册 JM 账户。本政策说明应用保存哪些信息、可选功能如何处理您的数据，以及您可以如何管理这些数据。</p>
+    </div>
+    <div class="layout">
+      <nav class="toc" aria-label="隐私政策目录">
+        <h2>目录</h2>
+        <ol>
+          <li><a href="#scope">01. 适用范围与发布者</a></li>
+          <li><a href="#local-data">02. 本地身份验证数据</a></li>
+          <li><a href="#storage">03. 安全存储</a></li>
+          <li><a href="#camera-photos">04. 相机与照片</a></li>
+          <li><a href="#device-auth">05. 应用锁、面容 ID、触控 ID 与隐私保护</a></li>
+          <li><a href="#backups">06. 加密备份</a></li>
+          <li><a href="#transfers">07. 导入、恢复、安全传输与二维码导出</a></li>
+          <li><a href="#clipboard">08. 剪贴板</a></li>
+          <li><a href="#retention">09. 保留与删除</a></li>
+          <li><a href="#providers">10. 操作系统、应用市场与网站服务</a></li>
+          <li><a href="#contact">11. 联系方式与政策变更</a></li>
+        </ol>
+      </nav>
+      <article id="policy" aria-label="JM Authenticator 隐私政策" tabindex="-1">
+        <section id="scope" aria-labelledby="scope-title">
+          <h2 id="scope-title">01. 适用范围与发布者</h2>
+          <p>本政策适用于 iPhone、iPad 和安卓设备上的 JM Authenticator，涵盖身份验证账户、JM 安全笔记本、安全识别、eSIM、无线局域网（Wi-Fi）及旅行二维码记录、设备身份验证、自动填充、备份、导入和传输。文件服务提供商、操作系统服务和应用市场各有其隐私政策。</p>
+          <p>发布者法定姓名：Jesus Gerardo Macias De La Rosa</p>
+          <p>隐私联系邮箱：<a href="mailto:privacy@jegprofil.info">privacy@jegprofil.info</a></p>
+          <p>生效日期：2026 年 12 月 1 日</p>
+          <p>您无需注册或登录 JM 账户。验证码在本机生成，无需连接互联网。可选的 JM 安全传输功能通过蓝牙或本地 Wi-Fi 在设备间直接传输数据。打开网站链接时，应用会调用外部浏览器。</p>
+          <p>JM Authenticator 不会为开发者收集您的身份验证账户、密钥或生成的验证码，也不会将这些信息传送给开发者。应用不含数据分析、广告、跟踪、遥测或崩溃报告服务，也不会跨应用或网站跟踪您。</p>
+          <p>操作系统或应用市场可能根据各自的设置和隐私条款另行处理设备、诊断、购买或下载信息。JM Authenticator 无法控制这些服务。</p>
+        </section>
+        <section id="local-data" aria-labelledby="local-data-title">
+          <h2 id="local-data-title">02. 本地身份验证数据</h2>
+          <p><strong>为了在设备上生成 TOTP、HOTP、Steam Guard、Yandex OTP 和 mOTP 验证码，应用会在本机处理一次性密码密钥、计数器、个人识别码（PIN）及相关账户信息。账户信息可能包括名称、类别、标签、收藏状态、排序、图标和个人图片。</strong></p>
+          <p><strong>JM 安全笔记本可保存您输入的凭据分区、自定义字段、带格式的说明、电话号码、电子邮箱、个人卡片及与账户关联的安全卡片。这些记录可能包含支付卡号、有效期、安全码、PIN、国际银行账号（IBAN）、银行识别码（BIC）、账户和银行路由信息，以及您选择输入的其他敏感信息。</strong></p>
+          <p><strong>eSIM 记录可能包含运营商提供的激活凭据。Wi-Fi 记录可能包含网络名称、认证类型、密码和隐藏网络设置。旅行记录可保存原始二维码内容、所属系统、旅行者姓名和抵达日期，以便您日后出示。请将这些信息作为敏感凭据妥善保管。</strong></p>
+          <p>如您使用网站关联功能，应用会根据内置目录在本机提供建议，供您确认或手动输入。启用 Apple 自动填充后，应用可将网站域名和记录标识符登记到系统凭据服务。自动填充扩展程序可在本机读取符合条件的账户，生成验证码并将其提供给系统以完成填充。</p>
+          <p>应用偏好、账户分类和排列方式、笔记本排序及备份历史记录均保存在本机。应用不会保存备份密码。</p>
+        </section>
+        <section id="storage" aria-labelledby="storage-title">
+          <h2 id="storage-title">03. 安全存储</h2>
+          <p>身份验证密钥、账户和笔记本信息、eSIM、Wi-Fi 和旅行凭据、处理后的个人图标、受保护的偏好设置及备份历史记录均保存在本机的安全保管库中。</p>
+          <p>iPhone 和 iPad：保管库数据受 Apple 钥匙串保护，仅限本设备使用，只能在设备解锁时访问，不会通过 iCloud 钥匙串同步。</p>
+          <p>安卓设备：应用使用加密的本地存储，密钥材料由安卓密钥库保护。并非所有设备都能提供硬件级密钥保护。</p>
+          <p>少量非敏感的显示或欢迎引导偏好（包括您是否已确认隐私政策提示）可保存在应用的普通偏好设置中。删除当前记录不会自动删除所有旧快照、已导出的二维码图片或备份，详见第 9 节。</p>
+          <p>启动时，应用在本机读取版本、显示和引导设置以及保存的语言偏好，以显示相应界面。应用不会在后台为开发者收集个人信息。转入后台时，应用会保护屏幕内容并按下文所述处理剪贴板。</p>
+        </section>
+        <section id="camera-photos" aria-labelledby="camera-photos-title">
+          <h2 id="camera-photos-title">04. 相机与照片</h2>
+          <p>您可以选择已有图片或拍照制作账户图标。处理后的图标保存在安全保管库中，也可包含在加密的 JM 备份中。</p>
+          <p>应用可使用相机扫描账户设置和迁移二维码、eSIM 激活码、Wi-Fi 接入码、旅行二维码及设备配对码。应用会在本机解析您从“照片”或“文件”中选择的二维码图片，提取支持的凭据。</p>
+          <p><strong>JM 安全识别功能利用相机和设备端文字识别技术，从图像中提取支付卡和银行信息，供您核对和修改。苹果设备使用 Apple Vision，安卓设备使用随应用提供的 Tesseract。卡片照片和识别出的文字不会发送到云端文字识别服务。只有您选择保存后，识别结果才会作为记录存储。</strong></p>
+          <p>应用仅在需要使用相机的操作中请求相机权限。图片和文件通过系统选择器选取，无需授予广泛的存储访问权限。只有您主动选择保存，生成的 eSIM 或 Wi-Fi 二维码图片才会写入相册。此时图片位于加密保管库之外。</p>
+          <p>拍照制作账户图标时会生成临时图片文件。应用会尝试清理，但崩溃、操作中断或删除失败可能导致文件残留，无法保证立即删除或一定能删除。</p>
+          <p>应用不会删除您选取的原始照片。删除账户或处理后的图标也不会删除原始照片。</p>
+        </section>
+        <section id="device-auth" aria-labelledby="device-auth-title">
+          <h2 id="device-auth-title">05. 应用锁、面容 ID、触控 ID 与隐私保护</h2>
+          <p>您可以选择启用应用锁。启用后，应用会请求操作系统使用设备支持的方式验证您的身份，例如面容 ID、触控 ID、安卓生物识别、PIN、图案或设备密码。身份验证由操作系统完成。JM Authenticator 只接收验证结果，无法访问或存储您的生物识别模板。</p>
+          <p>启用应用锁后，您返回应用时，应用可重新锁定。即使应用一直打开，在您设定的无操作时长过后，也可以自动锁定。</p>
+          <p>您可以隐藏验证码，直到主动将其显示。应用失去活动状态或进入后台时会遮盖内容，避免账户和验证码出现在应用切换界面中。</p>
+          <p>导出与 Google 兼容的二维码前必须重新进行设备身份验证。单独显示一条记录的二维码时，可以沿用当前的应用锁状态，无需再次验证。在安卓设备上，应用还会请求系统防止截屏并遮挡最近任务中的预览。实际效果取决于操作系统。</p>
+        </section>
+        <section id="backups" aria-labelledby="backups-title">
+          <h2 id="backups-title">06. 加密备份</h2>
+          <p>JM 备份文件使用密码和 AES-256-GCM 加密。应用不保存备份密码，请妥善保管密码。创建备份时，您可以选择以下保存位置。</p>
+          <p>内部备份：加密备份保存在本设备的应用专用存储空间中，不参与受支持的系统备份或设备迁移。删除应用时，内部备份通常会随应用的专用文件一起删除。由于备份与原始数据在同一设备上，设备丢失、被盗或损毁时，内部备份无法保护您的数据。</p>
+          <p>外部备份：您可以通过系统文件界面选择保存位置。JM Authenticator 无法控制该位置。如果您选择提供云存储的文件服务，该服务可能根据自身设置和隐私政策上传文件。</p>
+          <p>同时保存：应用创建一份内部备份，并让您另存一份外部备份。</p>
+          <p><strong>根据您选择的范围，加密的 JM 备份可以包含指定账户、安全笔记本记录、分类和显示信息、处理后的个人图标、eSIM、Wi-Fi 和旅行记录，或完整的可迁移环境。内部备份和备份历史记录不会自动过期。</strong></p>
+          <p>备份历史记录保存在本机，可能包括导出时间、账户数量、文件名、目标位置信息、文件指纹，以及在文件服务提供商允许时用于重新打开备份的文件引用。同时保存内部和外部备份时，会分别创建历史记录。</p>
+        </section>
+        <section id="transfers" aria-labelledby="transfers-title">
+          <h2 id="transfers-title">07. 导入、恢复、安全传输与二维码导出</h2>
+          <p>专用导入和自动导入功能支持来自 Google Authenticator、2FAS、Ente Auth、Aegis、Bitwarden、Keya、OTP Auth、Proton Authenticator 和 Stratum 的兼容导出数据。只有能识别的记录和格式版本才可导入。超出大小或安全限制的文件会被拒绝。</p>
+          <p>导入在本机进行。应用使用相机或您选取的图片读取迁移二维码，并从您在“文件”中选择的位置读取导入文件。应用不会将所选图片或文件另存为长期副本，也不会将导入文件记入备份历史。原文件仍留在原位置。</p>
+          <p>恢复时，您需要选择加密的 JM 备份并输入密码。您可以在预览中选择支持的记录。恢复以合并为主，会保护现有本地数据，并根据记录类型跳过或报告重复项与冲突。</p>
+          <p><strong>使用 JM 安全传输时，您可以通过配对二维码连接两台设备，并在两端核对安全码。您选择的账户、安全卡片及相关数据通过低功耗蓝牙或本地 Wi-Fi 加密传输到接收设备。请只向您信任的设备发送数据。</strong></p>
+          <p>为发现附近的设备并建立连接，应用会使用蓝牙扫描、广播和连接功能，或读取网络状态并使用本地网络地址。系统可能会请求附近设备、蓝牙或本地网络权限。安卓 11 及更早版本可能还要求位置权限才能扫描蓝牙设备。该功能不使用这些权限确定您的地理位置。</p>
+          <p><strong>导出的二维码可能包含身份验证密钥。任何收到或截取密钥的人都可能为相关账户生成验证码。请将导出的二维码作为敏感凭据妥善保管。</strong></p>
+          <p>二维码导出与使用密码加密的 JM 备份是不同的传输格式。与 Google 兼容的二维码导出和单个账户设置二维码的身份验证规则见第 5 节。</p>
+        </section>
+        <section id="clipboard" aria-labelledby="clipboard-title">
+          <h2 id="clipboard-title">08. 剪贴板</h2>
+          <p>当您复制验证码时，应用会将其放入系统剪贴板以供粘贴。计划保留时间最长为 30 秒，若验证码更早失效，则以失效时间为准。在苹果设备上，内容仅限本机使用。在支持的安卓版本上，内容会标记为敏感信息。</p>
+          <p>手动锁定应用或因长时间无操作等安全原因锁定时，应用会尝试清除仍在剪贴板中的验证码。苹果设备上，应用转入后台时不会立即清除验证码，以便您将其粘贴到其他应用。安卓设备上，应用会在转入后台时尝试清除，若系统限制访问，则可在返回应用时重试。应用只清除自己复制的验证码，不会删除其他应用复制的内容。</p>
+          <p>部分笔记本字段也可以由您主动复制，并受到时限保护。应用会尽力清理剪贴板，但结果取决于操作系统。其他应用可能在内容可用时或粘贴后读取并保留这些值。到期清除无法删除已保存在其他位置的副本。</p>
+        </section>
+        <section id="retention" aria-labelledby="retention-title">
+          <h2 id="retention-title">09. 保留与删除</h2>
+          <p><strong>删除账户会将其从当前账户列表中移除。以前的加密快照和备份中仍可能保留账户信息。</strong></p>
+          <p>内部加密备份和备份历史记录不会自动过期。外部导出文件、已保存的二维码图片、原始照片及其他应用或文件服务保留的副本各有其保留期限。</p>
+          <p>在 iPhone 和 iPad 上删除 JM Authenticator 会移除其专用文件和内部备份。Apple 钥匙串数据可能仍保留在设备上。请勿依赖删除应用来清除钥匙串数据，也不要指望通过重新安装恢复数据。</p>
+          <p>在安卓设备上，卸载通常会移除应用沙盒内的专用文件和安全存储条目。设备制造商、操作系统和备份机制的行为可能不同。卸载不能保证彻底清除所有可恢复的痕迹，也不是数据恢复方法。</p>
+          <p>删除应用或更换设备前，请保存并验证一份加密的外部备份。不再需要的外部备份、导出图片和服务提供商保留的副本，需在各自的存储位置另行删除。</p>
+          <p>JM Authenticator 不会接收或保管您存储在本机的身份验证账户副本。您可以在应用中查看、更正或删除本机记录，使用加密备份保留副本，并在系统设置中撤销权限。撤销权限不会删除已保存的数据。如有隐私问题，请联系 <a href="mailto:privacy@jegprofil.info">privacy@jegprofil.info</a>。</p>
+          <p>应用会尽力清理临时文件，但中断、崩溃或删除失败可能导致文件残留。删除账户或文件不能证明所有相关数据已被安全擦除，本政策也不作此保证。</p>
+        </section>
+        <section id="providers" aria-labelledby="providers-title">
+          <h2 id="providers-title">10. 操作系统、应用市场与网站服务</h2>
+          <p>提供云存储的文件服务可能根据自身设置和隐私政策上传导出的文件。保存或分享导出内容时，请核对您选择的服务提供商和目标位置。</p>
+          <p>Apple App Store 和华为应用市场根据各自的条款和隐私政策处理下载和市场内的购买。JM Authenticator 未集成华为支付、订阅、免费试用或应用内购买。应用市场可能向发布者提供管理上架产品所需的交易、财务、税务、诊断或汇总信息。应用不会为此传送保管库内容。</p>
+          <p>正式版应用不含数据分析、广告、跟踪、遥测或由开发者运营的云同步服务。安卓正式版移除了广告标识符权限，保留互联网权限（INTERNET）和查看网络状态权限（ACCESS_NETWORK_STATE），用于通过本地 Wi-Fi 选择网络并建立设备间连接。</p>
+          <p>Flutter 在设备上显示界面。flutter_secure_storage 保护本机记录，local_auth 调用系统进行身份验证。camera 读取您启动的相机画面，zxing_lib 在本机解析二维码，Tesseract 在安卓设备上识别卡片文字。使用本机处理功能时，这些组件不会向各自的提供商发送记录或图像。</p>
+          <p>cryptography、Pointy Castle 和 libsodium 在本机执行加密或密钥派生。OpenSSL 保护安全传输连接，bluetooth_low_energy 用于发现和连接附近设备并传送加密数据。文件、相册和剪贴板操作由操作系统提供。</p>
+          <p>本隐私政策网页不使用数据分析、跟踪脚本、Cookie、外部字体或第三方内容。网站可在浏览器本地保存语言偏好。在线访问时，托管服务提供商可能处理 IP 地址等请求信息并记录访问日志和错误日志。其日志设置及保留期限独立于应用的离线运行。</p>
+        </section>
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">11. 联系方式与政策变更</h2>
+          <p>如有隐私问题，或需要就您曾发送给发布者的信息提出请求，请联系 <a href="mailto:privacy@jegprofil.info">privacy@jegprofil.info</a>。请勿在来信中包含身份验证密钥、支付卡信息、备份文件或密码、恢复码、eSIM 或 Wi-Fi 凭据，也不要附上含有凭据的二维码。</p>
+          <p>JM Authenticator 不提供账户托管服务，无法访问、恢复、更正或删除仅存储在您设备上的保管库数据。请使用应用、设备或文件服务提供商的功能管理本地记录和导出文件。支持往来邮件由发布者单独处理，以便答复并按照网站隐私声明的规定保留相关通信。</p>
+          <p>应用处理数据的方式发生变化时，本政策可能随之更新。上文列出的生效日期表明所发布政策的生效时间。</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>JM Authenticator · 隐私政策</span><a href="/jm-authenticator/privacy/" lang="en" hreflang="en">English</a><a href="/privacy/">网站隐私</a><a href="/impressum/?lang=zh-Hans">法律声明</a><a class="back-top" href="#top">返回顶部 ↑</a></div></footer>
+</body>
+</html>
