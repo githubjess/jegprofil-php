@@ -333,7 +333,7 @@
 
 .search-guide-results li + li { margin-top: .25rem; }
 .search-guide-results ul { margin-block: .2rem .55rem; }
-.search-guide-gallery, .card-background-gallery, :is(.visibility-guide, .perspective-guide) .documentation-gallery {
+.search-guide-gallery, .card-background-gallery, :is(.visibility-guide, .perspective-guide, .stack-guide) .documentation-gallery {
   --gallery-image-width: var(--guide-phone-width);
 }
 .search-guide-gallery figcaption { margin: 0 0 .45rem; color: var(--ink); }
@@ -354,7 +354,7 @@
   [data-layout="visibility"]:not([hidden]) ~ .visibility-guide { display: block; }
 }
 .visibility-guide { margin-top: 0; --documentation-visual-width: var(--guide-phone-width); }
-:is(.visibility-guide, .perspective-guide) h5 { font-size: 1.05rem; margin: 1.5rem 0 0; }
+:is(.visibility-guide, .perspective-guide, .stack-guide) h5 { font-size: 1.05rem; margin: 1.5rem 0 0; }
 .visibility-guide .visibility-states {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -410,7 +410,8 @@
 .perspective-guide ol { margin-top: 0; line-height: 1.65; }
 .perspective-guide ol li + li { margin-top: .85rem; }
 .perspective-guide ol li::marker { color: var(--accent); font-weight: 650; }
-.perspective-guide, .card-background-guide { --documentation-visual-width: var(--guide-phone-width); }
+.stack-guide .documentation-gallery > section { padding-bottom: 0; }
+.stack-guide, .perspective-guide, .card-background-guide { --documentation-visual-width: var(--guide-phone-width); }
 .card-background-guide .card-background-presets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
@@ -491,6 +492,15 @@
 
 @media (min-width: 720px) {
   .documentation-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Align both phone images even when translated captions wrap differently. */
+  .stack-guide .documentation-gallery > section {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
 }
 @media (min-width: 761px) {
   .documentation-nav { position: sticky; top: 0; }

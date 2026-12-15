@@ -1,4 +1,4 @@
-import { documentationFigure } from "./guide-documentation.js";
+import { documentationCardActions, documentationFigure } from "./guide-documentation.js";
 
 // Icon centres on the 1290 × 2796 publication copies. Use the actual toolbar
 // pixels, including the linked-card count, at half their native size.
@@ -19,12 +19,6 @@ export function perspectiveDocumentation(t, guideUrl) {
     url: image(name), width: 1290, height: 2796,
     alt: text(`${name}.alt`), caption: text(`${name}.caption`),
   });
-  const actions = (source, icons) => `<dl class="perspective-actions">
-    ${icons.map(([key, x, y, width = 40]) => `<div>
-      <dt><span aria-hidden="true" style="width:${width}px;background-image:url('${image(source)}');background-position:${(width - x) / 2}px ${20 - y / 2}px"></span>${text(`${key}.label`)}</dt>
-      <dd>${text(key)}</dd>
-    </div>`).join("")}
-  </dl>`;
   return `<div class="documentation-body perspective-guide">
     <h4>${text("navigate")}</h4>
     <p>${text("wheel")}</p>
@@ -36,7 +30,7 @@ export function perspectiveDocumentation(t, guideUrl) {
     <section class="documentation-section">
       <h4>${text("account")}</h4>
       <p>${text("header")}</p>
-      ${actions("github", accountIcons)}
+      ${documentationCardActions(image("github"), accountIcons, text)}
     </section>
     <section class="documentation-section">
       <h4>${text("create")}</h4>
@@ -58,7 +52,7 @@ export function perspectiveDocumentation(t, guideUrl) {
       </div>
       <p>${text("sections")}</p>
       <h5>${text("toolbar")}</h5>
-      ${actions("expanded", cardIcons)}
+      ${documentationCardActions(image("expanded"), cardIcons, text)}
       <p class="documentation-note documentation-warning">${text("warning")}</p>
     </section>
     <section class="documentation-section">

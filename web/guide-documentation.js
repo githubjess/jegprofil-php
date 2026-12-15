@@ -44,3 +44,13 @@ export function documentationFigure({ caption, cropped = false, ...image }) {
     <figcaption>${caption}</figcaption>
   </figure>`;
 }
+
+// Show each icon at half size around its centre on a 1290 px phone capture.
+export function documentationCardActions(source, icons, text) {
+  return `<dl class="perspective-actions">
+    ${icons.map(([key, x, y, width = 40]) => `<div>
+      <dt><span aria-hidden="true" style="width:${width}px;background-image:url('${source}');background-position:${(width - x) / 2}px ${20 - y / 2}px"></span>${text(`${key}.label`)}</dt>
+      <dd>${text(key)}</dd>
+    </div>`).join("")}
+  </dl>`;
+}
