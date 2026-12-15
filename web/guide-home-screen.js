@@ -6,6 +6,7 @@ import { cardBackgroundDocumentation } from "./guide-card-background.js";
 import { visibilityDocumentation } from "./guide-visibility.js";
 import { perspectiveDocumentation } from "./guide-perspective.js";
 import { stackDocumentation } from "./guide-stack.js";
+import { groupedDocumentation } from "./guide-grouped.js";
 
 // Marker centers are measured in pixels on the original, unmarked capture.
 const homeScreenIllustration = {
@@ -42,7 +43,7 @@ const controls = [
   ["show-personal", "home_hide_personal.png", "visibility"],
   ["perspective", "home_perspective.png", "illustrated", perspectiveDocumentation],
   ["stack", "home_classic_stack.png", "illustrated", stackDocumentation],
-  ["grouped", "home_grouped_list.png"],
+  ["grouped", "home_grouped_list.png", "illustrated", groupedDocumentation],
   ["notebook", "home_secure_notes.png"],
   ["standard", "home_standard_list.png"],
   ["info", "info.png"],
