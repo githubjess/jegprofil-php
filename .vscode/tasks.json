@@ -100,6 +100,22 @@
           "cwd": "${workspaceFolder}/web"
         }
       }
+    },
+    {
+      "label": "Share Monitor: Install Development Controls",
+      "type": "process",
+      "command": "/bin/bash",
+      "args": ["${workspaceFolder}/install-vscode-macos.sh"],
+      "windows": {
+        "command": "${env:SystemRoot}/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "args": ["-NoProfile", "-File", "${workspaceFolder}/install-vscode-windows.ps1"],
+        "options": {
+          "env": {
+            "PATH": "C:\\WORK\\TOOLS\\nodejs;${env:PATH}"
+          }
+        }
+      },
+      "problemMatcher": []
     }
   ]
 }

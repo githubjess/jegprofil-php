@@ -8,10 +8,12 @@ Share Monitor is a stock dashboard with:
 
 ## VS Code development controls (macOS and Windows)
 
-Install the repository's private [Development Controls extension](tools/vscode-dev-controls/README.md)
-once on each computer. From the repository root, run
-`node tools/vscode-dev-controls/package.cjs`, then use **Extensions: Install from
-VSIX...** with the printed path. Open and trust this repository in VS Code.
+Open the repository root in VS Code and trust the folder. If all four buttons
+are visible, setup is complete. Otherwise, with Node.js installed, choose
+**Terminal → Run Task… → Share Monitor: Install Development Controls**.
+Reload the window if prompted. This task works before the private extension
+is installed. See the [installation guide](tools/vscode-dev-controls/README.md)
+for the Windows and macOS terminal commands.
 
 The four existing Backend / Stop Backend / Frontend / Stop Frontend buttons
 automatically use the task-executing host's OS. No OS configuration switching is
@@ -20,8 +22,8 @@ macOS uses PHP/npm from PATH. Stops target only the corresponding workspace task
 No Apache or PHP-FPM service is required.
 
 On a fresh Mac checkout, install the existing frontend dependencies with
-`npm ci` inside `web` before starting Frontend. After extension source updates,
-repackage and reinstall the VSIX. The private extension is not on the Marketplace.
+`npm ci` inside `web` before starting Frontend. Repeat the installation task after
+extension source updates. Ordinary website updates need no reinstall.
 
 ## Run Locally
 

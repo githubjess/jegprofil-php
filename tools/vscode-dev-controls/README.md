@@ -7,17 +7,31 @@ Other operating systems and unrelated folders receive no status-bar controls.
 
 ## Install on either computer
 
-From the repository root, run:
+The Windows and macOS installers were added in `RN1.5DN000139106`.
+Open the repository root in a trusted VS Code window. If the four buttons
+are already present, no installation is needed for a new checkout.
+
+With Node.js on PATH, choose **Terminal → Run Task… → Share Monitor: Install
+Development Controls**. This built-in workspace task runs the matching script
+only when selected. Both scripts package the local extension in the temporary
+directory and install it using the VS Code CLI. Reload the window if needed.
+
+Alternatively, run one command from the repository root.
+
+| Platform | Command |
+| --- | --- |
+| Windows PowerShell | `.\install-vscode-windows.ps1` |
+| macOS Terminal | `/bin/bash ./install-vscode-macos.sh` |
+
+If the CLI is unavailable, use **Extensions: Install from VSIX...** with the
+path printed by the script. To create the VSIX manually, run
 
 ```text
 node tools/vscode-dev-controls/package.cjs
 ```
 
-This prints the generated VSIX path in the system temporary directory. In VS
-Code, run **Extensions: Install from VSIX...**, select that file, then reload the
-window if prompted. Alternatively use `code --install-extension "<printed path>"`.
-The recommendation refers to this private extension; it is not published on the
-Marketplace. Repeat packaging/installing after pulling extension source updates.
+The private extension is not published on the Marketplace. Repeat the installation
+task after pulling extension source updates. Routine website pulls need no action.
 No npm installation or packaging dependencies are needed.
 
 Open and trust the repository folder in VS Code. Activation is automatic when
