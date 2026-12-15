@@ -503,7 +503,77 @@
 }
 #explore-index-title, #settings-index-title { width: fit-content; }
 
+.info-guide {
+  --documentation-visual-width: var(--guide-phone-width);
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+.info-guide .documentation-gallery { --gallery-image-width: var(--guide-phone-width); }
+.info-guide > p .category-symbol { display: inline-block; vertical-align: middle; }
+.category-networks > section { padding-bottom: 0; }
+.category-networks > section > div { margin-block: 1rem; }
+.category-flow li + li { margin-top: 0; }
+.info-guide h4, .category-documents dt { display: flex; align-items: center; gap: .65rem; }
+.info-guide h5 { font-size: 1.05rem; margin: 1.5rem 0 0; }
+.info-guide a[href^="#"] { display: inline-block; padding-block: .3rem; }
+.info-guide ol { line-height: 1.65; }
+.info-guide ol li::marker { color: var(--accent); font-weight: 650; }
+.category-symbol {
+  flex: none;
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background-size: 430px auto;
+  background-repeat: no-repeat;
+  print-color-adjust: exact;
+}
+.category-methods, .category-documents { max-width: var(--documentation-prose); line-height: 1.5; }
+.category-methods div + div { margin-top: .8rem; }
+.info-guide dt { font-weight: 650; }
+.category-methods dt span { color: var(--muted); font-weight: 400; }
+.category-methods dd, .category-documents dd { margin: 0; }
+.category-documents > div {
+  padding-block: .5rem;
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.category-documents dd { padding-inline-start: calc(30px + .65rem); }
+.info-guide .category-flow {
+  display: grid;
+  gap: .45rem;
+  list-style: none;
+  padding: 0;
+  max-width: 100%;
+  line-height: 1.4;
+  text-align: center;
+}
+.category-flow li { display: grid; justify-items: center; gap: .35rem; align-content: center; }
+.category-flow li:nth-child(odd) {
+  padding: .65rem;
+  border-radius: .6rem;
+  background: var(--wash);
+  font-weight: 650;
+}
+.category-flow li:nth-child(even) { color: var(--accent); font-size: .9rem; }
+.category-flow li:nth-child(even)::after { content: "↓"; font-size: 1.25rem; line-height: 1; }
+
 @media (min-width: 720px) {
+  .category-networks > section {
+    border-top: 0;
+    padding-top: 0;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .category-networks .documentation-figure { grid-row: 2; }
+  .category-documents > div { grid-template-columns: 42% 1fr; gap: 1rem; }
+  .category-documents dd { padding-inline-start: 0; }
+  .info-guide .category-flow { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .category-flow li:nth-child(even)::after { content: "→"; }
   .documentation-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Align both phone images even when translated captions wrap differently. */
   .stack-guide .documentation-gallery > section {
