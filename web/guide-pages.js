@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { exploreHomeScreen } from "./guide-home-screen.js";
 
 const guideUrl = "/jm-authenticator/guide/";
 const supportUrl = "/jm-authenticator/support/";
@@ -27,7 +28,8 @@ const v13Chapters = [
 const versions = [
   { path: "v1.3", version: "1.3", chapters: v13Chapters },
   { path: "v1.4", version: "1.4" },
-  { path: "v1.5", version: "1.5" },
+  { path: "v1.5", version: "1.5", catalogs: "shared/catalogs/v1.5",
+    interactiveChapters: [exploreHomeScreen] },
 ];
 
 const legacySections = {
@@ -121,7 +123,8 @@ ${alternates}
 <link rel="icon" href="/favicon.ico?v=2">
 <link rel="stylesheet" href="${guideUrl}shared/guide.css">
 <script type="module" src="/jm-authenticator/navigation.js"></script>
-${page === "chapter" ? `<script type="module" src="${guideUrl}shared/guide.js"></script>` : ""}
+${page === "chapter" ? `<script type="module" src="${guideUrl}shared/guide.js"></script>` : ""}${page === "interactive" ? `<link rel="stylesheet" href="${guideUrl}shared/home-screen.css">
+<script type="module" src="${guideUrl}shared/home-screen.js"></script>` : ""}
 </head>
 <body id="top" data-guide-page="${page}" data-localized-path="${path}">
 <a class="skip-link" href="#guide">${t("a11y.skip")}</a>
@@ -139,10 +142,13 @@ ${header}
 }
 
 function versionCard(edition, t, language) {
-  const icon = edition.chapters ? heroIcons.complete : heroIcons.pending;
+  const icon = edition.chapters || edition.interactiveChapters ? heroIcons.complete : heroIcons.pending;
+  const status = edition.interactiveChapters
+    ? readCatalog(language, edition)("explore.title")
+    : t(edition.chapters ? "available" : "pending");
   return `<a class="version-card" href="${editionsUrl(`${guideUrl}${edition.path}/`, language)}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
-    <h2>${t("version")} ${edition.version}</h2><p>${t(edition.chapters ? "available" : "pending")}</p>
+    <h2>${t("version")} ${edition.version}</h2><p>${status}</p>
     <span class="card-arrow" aria-hidden="true">→</span>
   </a>`;
 }
@@ -214,6 +220,17 @@ function guidePage(t, language, edition) {
   </div>`;
 }
 
+function interactiveGuidePage(t, language, edition) {
+  return `<header class="hero">
+    <a class="back-link" href="${editionsUrl(guideUrl, language)}">← ${t("versions")}</a>
+    <h1>JM Authenticator — ${t("nav.guide")}</h1>
+    <p class="eyebrow">${t("version")} ${edition.version}</p>
+  </header>
+  <article class="interactive-guide">${edition.interactiveChapters.map((chapter, index) => chapter({
+    t, number: String(index + 1).padStart(2, "0"), guideUrl,
+  })).join("")}</article>`;
+}
+
 function supportPage(t, language) {
   const documentUrl = editionsUrl(`${guideUrl}v1.3/`, language);
   return `<header class="hero"><h1>${t("nav.support")}</h1><p class="intro">${t("supportIntro")}</p>
@@ -236,9 +253,10 @@ const routes = new Map([
   [guideUrl, { page: "versions", title: "nav.guide", description: "versionsIntro", render: versionsPage }],
   [supportUrl, { page: "support", title: "nav.support", description: "supportIntro", render: supportPage }],
   ...versions.map((edition) => [`${guideUrl}${edition.path}/`, {
-    edition, page: edition.chapters ? "chapter" : "pending", title: "nav.guide",
-    description: edition.chapters ? "guideIntro" : "pendingDescription",
-    render: edition.chapters ? guidePage : (t, language) => `<header class="hero">
+    edition, page: edition.interactiveChapters ? "interactive" : edition.chapters ? "chapter" : "pending",
+    title: "nav.guide",
+    description: edition.interactiveChapters ? "explore.intro" : edition.chapters ? "guideIntro" : "pendingDescription",
+    render: edition.interactiveChapters ? interactiveGuidePage : edition.chapters ? guidePage : (t, language) => `<header class="hero">
       <a class="back-link" href="${editionsUrl(guideUrl, language)}">← ${t("versions")}</a>
       <h1>${t("version")} ${edition.version}</h1></header>
       <section class="pending-panel"><h2>${t("pending")}</h2><p>${t("pendingDescription")}</p></section>`,
