@@ -333,7 +333,7 @@
 
 .search-guide-results li + li { margin-top: .25rem; }
 .search-guide-results ul { margin-block: .2rem .55rem; }
-.search-guide-gallery { --gallery-image-width: var(--guide-phone-width); }
+.search-guide-gallery, .card-background-gallery { --gallery-image-width: var(--guide-phone-width); }
 .search-guide-gallery figcaption { margin: 0 0 .45rem; color: var(--ink); }
 .search-guide-highlight {
   position: absolute;
@@ -345,6 +345,28 @@
 .search-guide-views > div { margin-block: .65rem; }
 .search-guide-views dt { font-weight: 650; }
 .search-guide-views dd { margin: .15rem 0 0; line-height: 1.65; }
+
+.card-background-guide { --documentation-visual-width: var(--guide-phone-width); }
+.card-background-guide .card-background-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .85rem;
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card-background-presets li { margin: 0; font-size: .9rem; }
+.card-background-presets li span {
+  display: block;
+  height: 1.65rem;
+  margin-bottom: .2rem;
+  border-radius: .35rem;
+}
+.card-background-details { max-width: var(--documentation-prose); }
+.card-background-details > div + div { margin-block-start: .65rem; }
+.card-background-details dt { font-weight: 650; }
+.card-background-details dd { margin: .15rem 0 0; line-height: 1.65; }
 
 .sort-guide-options { margin: 0; }
 .sort-guide-options > div { padding: .75rem 0; border-top: 1px solid var(--line); }
@@ -409,7 +431,9 @@
 @media (min-width: 761px) {
   .documentation-nav { position: sticky; top: 0; }
   .documentation-picker ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .3rem; }
-  [data-layout="illustrated"] .documentation-layout { grid-template-columns: minmax(0, 1fr) minmax(0, min(43%, var(--guide-crop-width))); }
+  [data-layout="illustrated"] .documentation-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(43%, var(--documentation-visual-width, var(--guide-crop-width))));
+  }
   [data-layout="illustrated"] .documentation-layout > .documentation-figure { grid-column: 2; grid-row: 1; }
   [data-layout="illustrated"] .documentation-layout > div { grid-column: 1; grid-row: 1; }
   [data-layout="interactive"] .documentation-layout { grid-template-columns: minmax(0, var(--guide-phone-width)) minmax(0, 1fr); }
