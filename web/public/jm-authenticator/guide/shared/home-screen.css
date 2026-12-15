@@ -503,6 +503,37 @@
 }
 #explore-index-title, #settings-index-title { width: fit-content; }
 
+.counter-guide { --documentation-visual-width: var(--guide-phone-width); }
+.counter-guide .documentation-figure { container-type: inline-size; }
+.counter-guide .search-guide-highlight { border-width: 1.5px; border-radius: .25rem; }
+.counter-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  pointer-events: none;
+}
+.counter-marker .explore-number {
+  width: 5.5cqw;
+  font-size: 3.4cqw;
+  box-shadow: 0 0 0 1px white;
+}
+.counter-guide h4 { display: flex; align-items: center; gap: .55rem; }
+.counter-guide h4:not(:first-child) { margin-top: 1.3rem; }
+.counter-guide h4 .explore-number { width: 1.5rem; font-size: .82rem; }
+.counter-list { max-width: var(--documentation-prose); margin: 0 0 .65rem; }
+.counter-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  padding-block: .2rem;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--line);
+}
+.counter-list dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.counter-guide ul { max-width: var(--documentation-prose); line-height: 1.65; }
+.counter-guide a[href^="#"] { display: inline-block; max-width: 100%; padding-block: .25rem; }
+
 .info-guide {
   --documentation-visual-width: var(--guide-phone-width);
   border-top: 0;

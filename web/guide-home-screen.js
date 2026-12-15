@@ -10,6 +10,7 @@ import { groupedDocumentation } from "./guide-grouped.js";
 import { notebookDocumentation } from "./guide-notebook.js";
 import { standardDocumentation } from "./guide-standard.js";
 import { categoryInformation } from "./guide-category-information.js";
+import { categoryCounters } from "./guide-category-counters.js";
 
 // Marker centers are measured in pixels on the original, unmarked capture.
 const homeScreenIllustration = {
@@ -50,7 +51,7 @@ const controls = [
   ["notebook", "home_secure_notes.png", "illustrated", notebookDocumentation],
   ["standard", "home_standard_list.png", "illustrated", standardDocumentation],
   ["info", "info.png", "illustrated", categoryInformation],
-  ["toggle", "expand.png"],
+  ["toggle", "expand.png", "illustrated", categoryCounters],
   ["folder", "folder.png"],
   ["add", "add.png"],
 ];
