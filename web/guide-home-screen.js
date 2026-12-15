@@ -3,6 +3,7 @@ import { sortAccountsDocumentation } from "./guide-sort-accounts.js";
 import { settingsDocumentation } from "./guide-settings.js";
 import { searchDocumentation } from "./guide-search.js";
 import { cardBackgroundDocumentation } from "./guide-card-background.js";
+import { visibilityDocumentation } from "./guide-visibility.js";
 
 // Marker centers are measured in pixels on the original, unmarked capture.
 const homeScreenIllustration = {
@@ -35,8 +36,8 @@ const controls = [
   ["count"],
   ["search", "home_search.png", "illustrated", searchDocumentation],
   ["background", "home_card_background.png", "illustrated", cardBackgroundDocumentation],
-  ["show-codes", "home_hide_codes.png"],
-  ["show-personal", "home_hide_personal.png"],
+  ["show-codes", "home_hide_codes.png", "visibility"],
+  ["show-personal", "home_hide_personal.png", "visibility"],
   ["perspective", "home_perspective.png"],
   ["stack", "home_classic_stack.png"],
   ["grouped", "home_grouped_list.png"],
@@ -67,17 +68,19 @@ function illustration(t, guideUrl, { image, width, height, positions }) {
 }
 
 function explanation(t, guideUrl, [id, icon, layout, renderBody], index) {
-  return documentationControl({
+  const panel = documentationControl({
     id: controlId(id),
     number: index + 1,
     title: controlName(t, id),
     icon: icon ? `${guideUrl}images/v1.5/icons/${icon}` : "",
     intro: t(`explore.${id}.purpose`),
     instruction: t(`explore.${id}.use`),
-    back: t("explore.settings.back-home"),
+    back: layout === "visibility" ? null : t("explore.settings.back-home"),
     layout,
     body: renderBody?.(t, guideUrl, badge),
   });
+  // Both introductions share one comparison and return link, including in print.
+  return id === "show-personal" ? panel + visibilityDocumentation(t, guideUrl) : panel;
 }
 
 export function exploreHomeScreen({ t, number, guideUrl }) {

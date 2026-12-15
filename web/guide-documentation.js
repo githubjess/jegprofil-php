@@ -14,8 +14,12 @@ export function documentationControl({ id, number, title, icon, intro, instructi
       <p>${instruction}</p>
     </div>
     ${body}
-    <a class="documentation-return" href="#explore-index">← ${back}</a>
+    ${back ? documentationReturn(back) : ""}
   </section>`;
+}
+
+export function documentationReturn(back) {
+  return `<a class="documentation-return" href="#explore-index">← ${back}</a>`;
 }
 
 export function documentationNavigation({ back, index, entries }) {
