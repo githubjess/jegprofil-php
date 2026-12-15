@@ -30,13 +30,13 @@ export function documentationNavigation({ back, index, entries }) {
   </nav>`;
 }
 
-export function documentationImage({ url, alt, width, height }) {
-  return `<img class="documentation-image" src="${url}" alt="${alt}" width="${width}" height="${height}" loading="lazy">`;
+export function documentationImageLink({ url, alt, width, height, lazy = true }, overlay = "") {
+  return `<a href="${url}"><img class="documentation-image" src="${url}" alt="${alt}" width="${width}" height="${height}"${lazy ? ' loading="lazy"' : ""}>${overlay}</a>`;
 }
 
-export function documentationFigure({ caption, ...image }) {
-  return `<figure class="documentation-figure">
-    <a href="${image.url}">${documentationImage(image)}</a>
+export function documentationFigure({ caption, cropped = false, ...image }) {
+  return `<figure class="documentation-figure${cropped ? " documentation-crop" : ""}">
+    ${documentationImageLink(image)}
     <figcaption>${caption}</figcaption>
   </figure>`;
 }

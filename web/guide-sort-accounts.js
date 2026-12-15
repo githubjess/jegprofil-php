@@ -14,7 +14,7 @@ export function sortAccountsDocumentation(t, guideUrl) {
   const text = (key) => t(`explore.sort.${key}`);
   const icon = (name) => `<img class="sort-guide-icon" src="${assetUrl}${name}.png" alt="" width="24" height="24">`;
   const screenshot = (name, width, height) => documentationFigure({
-    url: `${assetUrl}${name}.png`, width, height,
+    url: `${assetUrl}${name}.png`, width, height, cropped: true,
     alt: text(`${name}.alt`), caption: text(`${name}.caption`),
   });
   const examples = options.map(([key, direction, values]) => `<div>

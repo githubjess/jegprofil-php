@@ -1,4 +1,4 @@
-import { documentationImage } from "./guide-documentation.js";
+import { documentationImageLink } from "./guide-documentation.js";
 
 // Coordinates in the published composite, beside the original row icons.
 const groups = [
@@ -56,7 +56,7 @@ export function settingsDocumentation(t, guideUrl, badge) {
         </nav>
       </div>
       <figure class="explore-figure documentation-figure">
-        ${documentationImage({ url: `${imageBase}overview.png`, width: 1290, height, alt: text("overview.alt") })}
+        ${documentationImageLink({ url: `${imageBase}overview.png`, width: 1290, height, alt: text("overview.alt") })}
         ${markers}
       </figure>
     </div>

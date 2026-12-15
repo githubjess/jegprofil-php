@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { exploreHomeScreen } from "./guide-home-screen.js";
 
@@ -5,6 +6,13 @@ const guideUrl = "/jm-authenticator/guide/";
 const supportUrl = "/jm-authenticator/support/";
 const source = new URL("./public/jm-authenticator/guide/", import.meta.url);
 const read = (name, root = source) => readFileSync(new URL(name, root), "utf8");
+const homeStylesheet = "shared/home-screen.css";
+const homeStyles = read(homeStylesheet);
+const homeStylesHash = createHash("sha256").update(homeStyles).digest("hex").slice(0, 12);
+export const interactiveGuideStylesheet = {
+  path: `${guideUrl.slice(1)}shared/home-screen.${homeStylesHash}.css`,
+  css: homeStyles,
+};
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
 
@@ -94,7 +102,7 @@ function editionsUrl(path, language) {
   return `${path}${language === "en" ? "" : `${language}/`}`;
 }
 
-function layout({ page, path, language, title, description, body, t, pending }) {
+function layout({ page, path, language, title, description, body, t, pending, homeStylesUrl }) {
   const header = read("shared/header.html")
     .replace(/(<(a|span|label)\b[^>]*\sdata-i18n(-text)?="([^"]+)"[^>]*>)(.*?)(<\/\2>)/gs,
       (_, open, tag, mode, key, label, close) =>
@@ -123,7 +131,7 @@ ${alternates}
 <link rel="icon" href="/favicon.ico?v=2">
 <link rel="stylesheet" href="${guideUrl}shared/guide.css">
 <script type="module" src="/jm-authenticator/navigation.js"></script>
-${page === "chapter" ? `<script type="module" src="${guideUrl}shared/guide.js"></script>` : ""}${page === "interactive" ? `<link rel="stylesheet" href="${guideUrl}shared/home-screen.css">
+${page === "chapter" ? `<script type="module" src="${guideUrl}shared/guide.js"></script>` : ""}${page === "interactive" ? `<link rel="stylesheet" href="${homeStylesUrl}">
 <script type="module" src="${guideUrl}shared/home-screen.js"></script>` : ""}
 </head>
 <body id="top" data-guide-page="${page}" data-localized-path="${path}">
@@ -263,13 +271,13 @@ const routes = new Map([
   }]),
 ]);
 
-function render(path, language, route) {
+function render(path, language, route, homeStylesUrl) {
   const template = read(path.slice("/jm-authenticator/".length) + "index.html", templates);
   const marker = route.edition?.path ?? route.page;
   if (!template.includes(`<!-- guide:${marker} -->`)) throw new Error(`Invalid guide page template: ${path}`);
   const t = readCatalog(language, route.edition);
   const version = route.edition ? ` · ${t("version")} ${route.edition.version}` : "";
-  return layout({ path, language, t, page: route.page,
+  return layout({ path, language, t, page: route.page, homeStylesUrl,
     pending: route.page === "pending", title: `${t(route.title)}${version}`,
     description: t(route.description), body: route.render(t, language, route.edition) });
 }
@@ -277,7 +285,10 @@ function render(path, language, route) {
 export function* guideFiles() {
   for (const [path, route] of routes) {
     for (const language of Object.keys(languages)) {
-      yield { path: `${editionsUrl(path, language).slice(1)}index.html`, html: render(path, language, route) };
+      yield {
+        path: `${editionsUrl(path, language).slice(1)}index.html`,
+        html: render(path, language, route, `/${interactiveGuideStylesheet.path}`),
+      };
     }
   }
 }
@@ -288,7 +299,7 @@ export function guideMiddleware(req, res, next) {
     const language = Object.keys(languages).find((code) => editionsUrl(path, code) === pathname);
     if (language) {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
-      res.end(render(path, language, route));
+      res.end(render(path, language, route, `${guideUrl}${homeStylesheet}`));
       return;
     }
   }

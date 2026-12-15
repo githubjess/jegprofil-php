@@ -2,6 +2,8 @@
 .interactive-guide {
   --marker-blue: #1762ad;
   --marker-orange: #a74b05;
+  --guide-phone-width: 320px;
+  --guide-crop-width: 400px;
   padding-bottom: 3rem;
 }
 .explore-overview > header h2 {
@@ -25,16 +27,26 @@
 .explore-figure {
   position: relative;
   container-type: inline-size;
-  width: min(100%, 24rem);
   margin: 0 auto;
 }
-.explore-figure > img {
+.explore-figure, .documentation-figure {
+  width: 100%;
+  max-width: var(--guide-phone-width);
+}
+.explore-figure > img, .documentation-image {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 1rem;
+  border-radius: .6rem;
   box-shadow: 0 0 0 1px var(--line);
 }
+.explore-overview .explore-figure img { border-radius: 1rem; }
+.explore-figure > a:not(.explore-marker), .documentation-figure > a:not(.explore-marker) {
+  display: block;
+  position: relative;
+  border-radius: .6rem;
+}
+.documentation-crop { max-width: var(--guide-crop-width); }
 .explore-overview .explore-index {
   min-width: 0;
   padding: clamp(.85rem, 2.5vw, 1.5rem);
@@ -117,7 +129,7 @@
   white-space: nowrap;
 }
 @media (min-width: 761px) {
-  .explore-overview > .explore-controls { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); }
+  .explore-overview > .explore-controls { grid-template-columns: minmax(0, var(--guide-phone-width)) minmax(0, 1fr); }
   .explore-index-jump { display: none; }
 }
 @media (min-width: 980px) {
@@ -299,22 +311,18 @@
   align-items: start;
 }
 .documentation-layout + h4 { margin-top: var(--documentation-gap); }
-.documentation-figure { width: min(100%, 29rem); margin: 0; }
-.documentation-figure a { display: block; border-radius: .6rem; }
-.documentation-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: .6rem;
-  box-shadow: 0 0 0 1px var(--line);
-}
+.documentation-figure { margin: 0; }
 .documentation-figure figcaption {
   margin-top: .65rem;
   color: var(--muted);
   font-size: .88rem;
   line-height: 1.45;
 }
-.documentation-gallery { max-width: 58rem; margin-block: 1.2rem; }
+.documentation-gallery {
+  --gallery-image-width: var(--guide-crop-width);
+  max-width: calc(2 * var(--gallery-image-width) + var(--documentation-gap));
+  margin-block: 1.2rem;
+}
 .documentation-note {
   padding: .65rem .85rem;
   background: var(--wash);
@@ -325,8 +333,8 @@
 
 .search-guide-results li + li { margin-top: .25rem; }
 .search-guide-results ul { margin-block: .2rem .55rem; }
+.search-guide-gallery { --gallery-image-width: var(--guide-phone-width); }
 .search-guide-gallery figcaption { margin: 0 0 .45rem; color: var(--ink); }
-.search-guide-screenshot { position: relative; }
 .search-guide-highlight {
   position: absolute;
   border: 2px solid #006475;
@@ -364,8 +372,6 @@
 .sort-guide-example li + li::before { content: "→"; margin-inline-end: .45rem; }
 
 .settings-guide .documentation-layout { margin-top: 1.15rem; }
-.settings-guide .documentation-figure { width: min(100%, 24rem); }
-.settings-guide .explore-figure > img { border-radius: .6rem; }
 .settings-marker { top: var(--marker-y); left: 3.75%; }
 .settings-index ol { padding: 0; }
 .settings-index { border-top: 1px solid var(--line); padding-top: .95rem; }
@@ -397,14 +403,16 @@
 }
 #explore-index-title, #settings-index-title { width: fit-content; }
 
+@media (min-width: 720px) {
+  .documentation-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 761px) {
   .documentation-nav { position: sticky; top: 0; }
   .documentation-picker ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .3rem; }
-  [data-layout="illustrated"] .documentation-layout { grid-template-columns: minmax(0, 1.13fr) minmax(0, .9fr); }
+  [data-layout="illustrated"] .documentation-layout { grid-template-columns: minmax(0, 1fr) minmax(0, min(43%, var(--guide-crop-width))); }
   [data-layout="illustrated"] .documentation-layout > .documentation-figure { grid-column: 2; grid-row: 1; }
   [data-layout="illustrated"] .documentation-layout > div { grid-column: 1; grid-row: 1; }
-  .documentation-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  [data-layout="interactive"] .documentation-layout { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
+  [data-layout="interactive"] .documentation-layout { grid-template-columns: minmax(0, var(--guide-phone-width)) minmax(0, 1fr); }
   .settings-guide .documentation-figure { grid-column: 1; grid-row: 1; }
   .settings-guide-side { grid-column: 2; grid-row: 1; }
   .settings-detail h5, #settings-index-title { scroll-margin-block-start: 3.45rem; }

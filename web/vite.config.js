@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { readFileSync, readdirSync } from "node:fs";
-import { guideFiles, guideMiddleware } from "./guide-pages.js";
+import { guideFiles, guideMiddleware, interactiveGuideStylesheet } from "./guide-pages.js";
 import { deploymentFiles } from "./deployment-files.js";
 
 const publicRoot = new URL("./public/", import.meta.url);
@@ -53,6 +53,7 @@ export default defineConfig(({ command }) => ({
         for (const { path, html } of guideFiles()) {
           this.emitFile({ type: "asset", fileName: path, source: html });
         }
+        this.emitFile({ type: "asset", fileName: interactiveGuideStylesheet.path, source: interactiveGuideStylesheet.css });
         for (const file of deploymentFiles) {
           this.emitFile({
             type: "asset",

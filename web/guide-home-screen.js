@@ -1,4 +1,4 @@
-import { documentationControl, documentationNavigation } from "./guide-documentation.js";
+import { documentationControl, documentationImageLink, documentationNavigation } from "./guide-documentation.js";
 import { sortAccountsDocumentation } from "./guide-sort-accounts.js";
 import { settingsDocumentation } from "./guide-settings.js";
 import { searchDocumentation } from "./guide-search.js";
@@ -58,7 +58,9 @@ function illustration(t, guideUrl, { image, width, height, positions }) {
       style="--marker-x:${x / width * 100}%;--marker-y:${y / height * 100}%">${badge(index)}</a>`;
   }).join("");
   return `<figure class="explore-figure">
-    <img src="${guideUrl}images/v1.5/${image}" alt="${t("explore.alt")}" width="${width}" height="${height}">
+    ${documentationImageLink({
+      url: `${guideUrl}images/v1.5/${image}`, alt: t("explore.alt"), width, height, lazy: false,
+    })}
     ${markers}
   </figure>`;
 }

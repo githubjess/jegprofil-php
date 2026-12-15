@@ -1,4 +1,4 @@
-import { documentationImage } from "./guide-documentation.js";
+import { documentationImageLink } from "./guide-documentation.js";
 
 const screenshotWidth = 1290;
 const screenshotHeight = 2796;
@@ -17,15 +17,14 @@ const highlights = {
 
 function screenshot(t, guideUrl, name) {
   const url = `${guideUrl}images/v1.5/search/${name}.png`;
-  const image = documentationImage({
-    url, alt: t(`${name}.alt`), width: screenshotWidth, height: screenshotHeight,
-  });
   const outlines = highlights[name].map(([x, y, width, height]) =>
     `<span class="search-guide-highlight" aria-hidden="true" style="left:${x / screenshotWidth * 100}%;top:${y / screenshotHeight * 100}%;width:${width / screenshotWidth * 100}%;height:${height / screenshotHeight * 100}%"></span>`,
   ).join("");
   return `<figure class="documentation-figure">
     <figcaption><strong>${t(`${name}.caption`)}</strong></figcaption>
-    <a class="search-guide-screenshot" href="${url}">${image}${outlines}</a>
+    ${documentationImageLink({
+      url, alt: t(`${name}.alt`), width: screenshotWidth, height: screenshotHeight,
+    }, outlines)}
   </figure>`;
 }
 
