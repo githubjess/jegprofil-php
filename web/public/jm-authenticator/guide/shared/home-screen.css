@@ -137,9 +137,70 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.sort-guide {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.sort-guide h4 { margin: 0 0 .65rem; font-size: 1.05rem; }
+.sort-guide-layout {
+  display: grid;
+  align-items: start;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.sort-guide-options { display: grid; gap: .75rem; margin: 0; }
+.sort-guide-options > div {
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+.sort-guide-options dt, .sort-guide-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.sort-guide-icon { flex: none; border-radius: .25rem; }
+.sort-guide-options dd { margin: .25rem 0 0; }
+.sort-guide-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .88rem;
+  color: var(--muted);
+}
+.sort-guide-example li { margin: 0; }
+.sort-guide-example li + li::before { content: "→"; margin-inline-end: .45rem; }
+.sort-guide-shot { width: min(100%, 28rem); margin: 0; }
+.sort-guide-shot a { display: block; border-radius: .55rem; }
+.sort-guide-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+.sort-guide-shot figcaption { margin-top: .45rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.sort-guide-behavior, .sort-guide-steps { padding-inline-start: 1.35rem; max-width: 70ch; }
+.sort-guide-behavior { margin-bottom: 1.5rem; }
+.sort-guide .note { max-width: 70ch; }
+.sort-guide-shots {
+  display: grid;
+  gap: 1rem 1.5rem;
+  margin-block: 0 1.25rem;
+}
 @media (min-width: 761px) {
   .explore-controls { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); }
   .explore-index-jump { display: none; }
+  .sort-guide-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+  .sort-guide-layout > figure { grid-column: 2; grid-row: 1; }
+  .sort-guide-layout > div { grid-column: 1; grid-row: 1; }
+  .sort-guide-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 980px) {
   .explore-categories dl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
