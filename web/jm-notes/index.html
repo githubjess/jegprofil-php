@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>JM Notes — Private notes, PDFs and QR codes offline</title>
+    <meta name="description" data-i18n-content="hero.description" content="Keep notes, PDFs and QR codes together on your device. Open a booking confirmation or find your Wi-Fi code even when you’re offline." />
+    <link rel="canonical" href="https://jegprofil.info/jm-notes/" />
+    <link rel="icon" type="image/png" href="/jm-notes/branding/jm-notes-launcher.png" />
+    <link rel="stylesheet" href="/homepage.css" />
+    <link rel="stylesheet" href="./notes.css" />
+  </head>
+  <body class="jm-home jm-notes">
+    <a class="jm-skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+    <header class="jm-header jm-container">
+      <div class="jm-products">
+        <a class="jm-brand" href="/jm-notes/" data-i18n-aria-label="a11y.home" aria-label="JM Notes home">
+          <img class="jm-notes-launcher" src="/jm-notes/branding/jm-notes-launcher.png" alt="" width="52" height="52" />
+          JM Notes
+        </a>
+        <a class="jm-product-link" href="/">
+          <img src="/jm-authenticator/branding/jm-shield.png" alt="" width="30" height="30" />
+          JM Authenticator <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <nav class="jm-nav" data-i18n-aria-label="a11y.mainNav" aria-label="Main navigation">
+        <a href="/jm-notes/" aria-current="page" data-i18n-text="nav.overview"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M10 20v-6h4v6"/></svg>Overview</a>
+        <a href="#features" data-i18n-text="nav.features"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Features</a>
+        <a href="#security" data-i18n-text="nav.security"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.2 1.5 4.6 2.3 7 2.5v5.6c0 4.6-2.9 8-7 9.5-4.1-1.5-7-4.9-7-9.5V5.5C7.4 5.3 9.8 4.5 12 3Z"/><path d="m9 12 2 2 4-4"/></svg>Security &amp; Privacy</a>
+        <a href="#backups" data-i18n-text="nav.backups"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.7 7.5M3 5.5V11h5.5M12 7v5l3 2"/></svg>Backups &amp; Restores</a>
+        <span class="notes-language" lang="en"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>English</span>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="jm-hero" aria-labelledby="hero-title">
+        <div class="jm-hero-inner jm-container">
+          <div class="jm-hero-copy">
+            <p class="jm-eyebrow" data-i18n-text="hero.platform"><span aria-hidden="true"></span> For iPhone, iPad and Android</p>
+            <h1 id="hero-title">JM Notes</h1>
+            <p class="jm-tagline" data-i18n="hero.tagline">Your private notebook.</p>
+            <p class="jm-description" data-i18n="hero.description">Keep notes, PDFs and QR codes together on your device. Open a booking confirmation or find your Wi-Fi code even when you’re offline.</p>
+            <div class="notes-actions">
+              <a class="jm-guide-action" href="#features" data-i18n-text="hero.action">Explore features<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+              <a href="#backups" data-i18n-text="hero.migration">Moving from JM Authenticator?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="jm-preview" aria-hidden="true">
+            <div class="jm-preview-orbit"></div>
+            <img src="/jm-notes/branding/jm-notes-symbol.png" width="1024" height="1024" alt="" />
+            <span class="notes-wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0m-9.5 4a4.7 4.7 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".7"/></svg></span>
+            <span class="notes-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1.5 1.5 0 0 1 1.5-1.5h5L11 6h9.5A1.5 1.5 0 0 1 22 7.5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 2.5h20"/></svg></span>
+            <span class="notes-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v3H14v4m7-7v3m-3 4h3"/></svg></span>
+            <span class="notes-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2.5 5.5-2.5 8h17C20.5 14.5 18 14 18 9ZM10 20a2.5 2.5 0 0 0 4 0M12 3V2"/></svg></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="jm-features jm-container" id="features" aria-labelledby="features-title">
+        <div class="jm-section-heading">
+          <p class="jm-eyebrow" data-i18n="nav.features">Features</p>
+          <h2 id="features-title" data-i18n="features.heading">Cards, codes and reminders</h2>
+        </div>
+        <div class="jm-feature-grid">
+          <article class="jm-feature">
+            <div class="jm-feature-icon notes-cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M4.8 16a3.6 3.6 0 0 1 6.4 0M14 10h5m-5 4h3"/></svg></div>
+            <h3 data-i18n="cards.title">Personal Cards</h3>
+            <p data-i18n="cards.copy">Write a note, add contact details and attach a PDF. Keep a hotel confirmation with the address and check-in instructions.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon notes-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v3H14v4m7-7v3m-3 4h3"/></svg></div>
+            <h3 data-i18n="qr.title">QR codes</h3>
+            <p data-i18n="qr.copy">Save Wi-Fi, eSIM and Border Entry QR codes. Open the code you need without searching through screenshots.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon notes-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1.5 1.5 0 0 1 1.5-1.5h5L11 6h9.5A1.5 1.5 0 0 1 22 7.5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 2.5h20"/></svg></div>
+            <h3 data-i18n="folder.title">Folders and views</h3>
+            <p data-i18n="folder.copy">Organize cards in folders and subfolders. Switch between five Home views — Carousel, Stack, Grouped List, Secure Notebook and Standard List.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon notes-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2.5 5.5-2.5 8h17C20.5 14.5 18 14 18 9ZM10 20a2.5 2.5 0 0 0 4 0M12 3V2"/></svg></div>
+            <h3 data-i18n="bell.title">Quick Reminders</h3>
+            <p data-i18n="bell.copy">Set a date and time, then schedule earlier alerts. For a morning appointment, get alerts the night before and an hour in advance.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="notes-protection">
+        <div class="jm-container">
+          <section id="security" aria-labelledby="security-title">
+            <h2 id="security-title" data-i18n-text="nav.security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.2 1.5 4.6 2.3 7 2.5v5.6c0 4.6-2.9 8-7 9.5-4.1-1.5-7-4.9-7-9.5V5.5C7.4 5.3 9.8 4.5 12 3Z"/><path d="m9 12 2 2 4-4"/></svg>Security &amp; Privacy</h2>
+            <p data-i18n="security.copy">JM Notes stores your information locally. Turn on App Lock to require device authentication when you open the app. You can use JM Notes without creating an account.</p>
+          </section>
+          <section id="backups" aria-labelledby="backups-title">
+            <h2 id="backups-title" data-i18n-text="nav.backups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.7 7.5M3 5.5V11h5.5M12 7v5l3 2"/></svg>Backups &amp; Restores</h2>
+            <p data-i18n="backups.copy">Create a password-protected, encrypted backup and restore it in JM Notes. Choose a full vault backup to include Personal Cards, PDF attachments and folders alongside your QR records.</p>
+          </section>
+          <section class="notes-migration" aria-labelledby="migration-title">
+            <img src="/jm-authenticator/branding/jm-shield.png" alt="" width="56" height="56" />
+            <div>
+              <h2 id="migration-title" data-i18n="migration.title">Moving from JM Authenticator V1.5?</h2>
+              <p data-i18n="migration.copy">Restore a compatible .jmvault backup to bring your cards and supported QR records into JM Notes. JM Notes doesn’t import authentication codes or their secrets.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="jm-footer">
+      <div class="jm-footer-inner jm-container">
+        <a class="jm-brand jm-footer-brand" href="/jm-notes/">
+          <img class="jm-notes-launcher" src="/jm-notes/branding/jm-notes-launcher.png" alt="" width="36" height="36" />
+          JM Notes
+        </a>
+        <nav class="jm-nav" data-i18n-aria-label="a11y.footerNav" aria-label="Footer navigation">
+          <a href="/">JM Authenticator</a>
+          <a href="/privacy/" data-i18n="nav.websitePrivacy">Website Privacy</a>
+          <a href="/impressum/?lang=en" data-legal-page="impressum" data-i18n="nav.impressum">Impressum</a>
+          <a href="/share-monitor/" data-i18n="nav.shareMonitor">Share Monitor</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="module" src="/i18n/jm-notes.js"></script>
+  </body>
+</html>

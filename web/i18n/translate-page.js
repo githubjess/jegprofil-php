@@ -4,7 +4,7 @@ import { resolveLegalPage } from "./legal-pages.js";
 export function initTranslations(catalogs, { titleKey = "page.title", queryLanguage = false, root = document, updateDocument = true } = {}) {
   const preferenceKey = "jm-authenticator:website-language";
   const selector = root.querySelector("#jm-language");
-  const languageMenu = enhanceLanguageMenu(selector);
+  const languageMenu = selector && enhanceLanguageMenu(selector);
 
   function supported(language) {
     return Object.hasOwn(catalogs, language) ? language : "en";
@@ -39,8 +39,10 @@ export function initTranslations(catalogs, { titleKey = "page.title", queryLangu
         link.setAttribute("hreflang", target.language);
       }
     });
-    selector.value = language;
-    languageMenu.sync();
+    if (selector) {
+      selector.value = language;
+      languageMenu.sync();
+    }
   }
 
   let initialLanguage = "en";
@@ -52,6 +54,8 @@ export function initTranslations(catalogs, { titleKey = "page.title", queryLangu
   }
   applyLanguage(initialLanguage);
 
+  // A product with only one reviewed language has no picker.
+  if (!selector) return;
   selector.addEventListener("change", () => {
     const language = supported(selector.value);
     applyLanguage(language);

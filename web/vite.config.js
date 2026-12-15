@@ -30,6 +30,7 @@ export default defineConfig(({ command }) => ({
     rollupOptions: {
       input: {
         home: fileURLToPath(new URL("./index.html", import.meta.url)),
+        notes: fileURLToPath(new URL("./jm-notes/index.html", import.meta.url)),
         contact: fileURLToPath(new URL("./contact/index.html", import.meta.url)),
         navigation: fileURLToPath(new URL("./i18n/navigation.js", import.meta.url)),
         impressum: fileURLToPath(new URL("./impressum/index.html", import.meta.url)),

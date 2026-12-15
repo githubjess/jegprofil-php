@@ -23,6 +23,19 @@
 /* Two-row header: branding on row 1, then a divider and the navigation on row 2 at every width. */
 .jm-header { display: flex; flex-direction: column; align-items: stretch; padding-block: 20px 6px; }
 .jm-header .jm-brand { align-self: flex-start; padding-bottom: 14px; }
+.jm-products { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding-bottom: 14px; }
+.jm-products .jm-brand { padding-bottom: 0; }
+.jm-product-link { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 14px; font-weight: 600; }
+.jm-product-link small { color: var(--jm-copy); font-size: 11px; }
+.jm-product-link span { font-size: 19px; color: #2059ad; }
+.jm-notes-launcher { border-radius: 22%; box-shadow: 0 0 0 1px #172f5012; }
+@media (max-width: 480px) {
+  .jm-products { gap: 0 8px; }
+  .jm-header .jm-products .jm-brand { font-size: 16px; gap: 6px; }
+  .jm-products .jm-brand img { width: 38px; height: 38px; }
+  .jm-product-link { font-size: 13px; gap: 5px; }
+  .jm-product-link img { width: 24px; height: 24px; }
+}
 .jm-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 650; letter-spacing: -.6px; flex-shrink: 0; }
 .jm-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; font-weight: 550; }
 .jm-nav a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
