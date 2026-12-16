@@ -22,16 +22,21 @@ export function stackDocumentation(t, guideUrl) {
     alt: text(`${name}.alt`), caption: text(`${name}.caption`),
   });
   const example = (name, paragraphs) => `<section>
-    <div>
-      <h4>${text(name)}</h4>
-      ${paragraphs.map((key) => `<p>${text(key)}</p>`).join("")}
-    </div>
-    ${screenshot(name)}
+    <h4>${text(name)}</h4>
+    ${paragraphs.map((key) => `<p>${text(key)}</p>`).join("")}
   </section>`;
+  const composite = (file, height, first, last) => documentationFigure({
+    url: image(file), width: 1290, height,
+    alt: `${text(first + ".alt")} ${text(last + ".alt")}`,
+    caption: `${text(first + ".caption")} ${text(last + ".caption")}`,
+  });
   return `<div class="documentation-body stack-guide">
-    <div class="documentation-gallery">
-      ${example("accounts", ["browse", "toggle"])}
-      ${example("records", ["types", "qr"])}
+    <div class="documentation-layout">
+      <div>
+        ${example("accounts", ["browse", "toggle"])}
+        ${example("records", ["types", "qr"])}
+      </div>
+      ${composite("record-list", 4749, "accounts", "records")}
     </div>
     <section class="documentation-section">
       <h4>${text("linked")}</h4>
@@ -46,12 +51,15 @@ export function stackDocumentation(t, guideUrl) {
       <p class="documentation-note">${text("return")}</p>
     </section>
     <div class="documentation-section">
-      <div class="documentation-gallery">
-        ${example("personal", ["section", "details"])}
-        ${example("info", ["count", "item"])}
+      <div class="documentation-layout">
+        <div>
+          ${example("personal", ["section", "details"])}
+          ${example("info", ["count", "item"])}
+        </div>
+        ${composite("club-details", 3368, "personal", "info")}
       </div>
       <h5>${shared("toolbar")}</h5>
-      ${documentationCardActions(image("personal"), cardIcons, shared)}
+      ${documentationCardActions(image("club-details"), cardIcons, shared)}
       <p class="documentation-note documentation-warning">${shared("warning")}</p>
       <h5>${shared("related")}</h5>
       <p>${text("preferences")}</p>

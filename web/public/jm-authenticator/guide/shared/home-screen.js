@@ -2,11 +2,14 @@ const chapter = document.querySelector(".explore-chapter");
 const overview = chapter.querySelector(".explore-overview");
 const content = chapter.querySelector(".documentation-content");
 const navigation = chapter.querySelector(".documentation-nav");
+const backLink = navigation?.querySelector(".documentation-back");
+const homeBackLabel = backLink?.textContent;
 const picker = navigation?.querySelector(".documentation-picker");
 const pickerNumber = picker?.querySelector(".documentation-selection-number");
 const pickerTitle = picker?.querySelector(".documentation-selection-title");
 const pickerLinks = [...(picker?.querySelectorAll("ol a") ?? [])];
 const settings = chapter.querySelector(".settings-guide");
+const settingsBack = settings?.querySelector(".explore-back");
 
 function explorer(root, panels) {
   return {
@@ -22,7 +25,7 @@ const settingsExplorer = settings ? explorer(settings, settings.querySelectorAll
 function select(group, panel) {
   for (const explanation of group.panels) explanation.hidden = explanation !== panel;
   for (const link of group.controls) {
-    if (link.hash === `#${panel.id}`) link.setAttribute("aria-current", "true");
+    if (panel && link.hash === `#${panel.id}`) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   }
 }
@@ -49,11 +52,22 @@ function showReadingView(panel) {
 function reveal(hash) {
   const target = document.getElementById(hash.slice(1));
   const panel = home.panels.find((item) => item.contains(target));
+  const entry = settingsExplorer?.panels.find((item) => item.contains(target));
+  // The Appearance shortcut and Home open the same card background panel.
+  const shortcut = target?.id === "settings-card-background";
   showReadingView(panel);
   if (panel) select(home, panel);
-  const entry = settingsExplorer?.panels.find((item) => item.contains(target));
-  if (entry) select(settingsExplorer, entry);
-  return { target, panel, entry };
+  if (settingsExplorer) select(settingsExplorer, entry);
+  // Wait for the browser to follow the clicked link before changing its href.
+  if (hash === location.hash && panel) {
+    const fromSettings = entry || shortcut;
+    for (const link of [backLink, panel.querySelector(".documentation-return")]) {
+      if (!link) continue;
+      link.href = fromSettings ? settingsBack.hash : "#explore-index";
+      link.textContent = fromSettings ? `← ${settingsBack.textContent}` : homeBackLabel;
+    }
+  }
+  return { target: shortcut ? panel : target, panel, entry };
 }
 
 function followLocation() {
@@ -88,7 +102,6 @@ picker?.addEventListener("keydown", (event) => {
 });
 
 select(home, home.panels[0]);
-if (settingsExplorer) select(settingsExplorer, settingsExplorer.panels[0]);
 for (const back of chapter.querySelectorAll(".explore-back")) back.hidden = false;
 reveal(location.hash);
 if (location.hash) requestAnimationFrame(followLocation);

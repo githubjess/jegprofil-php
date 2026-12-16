@@ -29,7 +29,7 @@ export function cardBackgroundDocumentation(t, guideUrl) {
   const definitionList = (keys) => `<dl class="card-background-details">${keys.map((key) =>
     `<div><dt>${text(`${key}.label`)}</dt><dd>${text(`${key}.description`)}</dd></div>`,
   ).join("")}</dl>`;
-  return `<div class="documentation-body card-background-guide">
+  return `<div class="documentation-body card-background-guide" id="settings-card-background">
     <h4>${text("choose.heading")}</h4>
     <p>${text("choose.views")}</p>
     <p>${text("choose.targets")}</p>

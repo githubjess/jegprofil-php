@@ -16,7 +16,8 @@ const highlights = {
 };
 
 function screenshot(t, guideUrl, name) {
-  const url = `${guideUrl}images/v1.5/search/${name}.png`;
+  const file = name === "before-search" ? "toggle/counters" : `search/${name}`;
+  const url = `${guideUrl}images/v1.5/${file}.png`;
   const outlines = highlights[name].map(([x, y, width, height]) =>
     `<span class="search-guide-highlight" aria-hidden="true" style="left:${x / screenshotWidth * 100}%;top:${y / screenshotHeight * 100}%;width:${width / screenshotWidth * 100}%;height:${height / screenshotHeight * 100}%"></span>`,
   ).join("");

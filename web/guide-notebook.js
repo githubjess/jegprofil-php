@@ -2,12 +2,12 @@ import { documentationCardActions, documentationFigure } from "./guide-documenta
 
 // Use the original selected tiles where captured. Personal Cards is visible on the overview.
 const filters = [
-  ["every", "all", 183], ["linkedOnly", "with-cards", 491],
-  ["emptyOnly", "empty", 799], ["personalOnly", "all", 1107],
+  ["every", "account-cards", 183], ["linkedOnly", "with-cards", 491],
+  ["emptyOnly", "empty", 799], ["personalOnly", "account-cards", 1107],
 ];
 const toolbar = [
-  ["view", 369, 1656], ["edit", 501, 1656], ["duplicate", 632, 1656],
-  ["labels", 766, 1656], ["delete", 897, 1656],
+  ["view", 369, 2207], ["edit", 501, 2207], ["duplicate", 632, 2207],
+  ["labels", 766, 2207], ["delete", 897, 2207],
 ];
 
 export function notebookDocumentation(t, guideUrl) {
@@ -22,18 +22,22 @@ export function notebookDocumentation(t, guideUrl) {
   });
   const pair = (first, second) =>
     `<div class="documentation-gallery">${figure(first)}${figure(second)}</div>`;
-  const beside = (name, body) =>
-    `<div class="documentation-layout"><div>${body}</div>${figure(name)}</div>`;
+  const cards = (file, height, keys) => documentationFigure({
+    url: image(file), width: 1290, height,
+    alt: keys.map(key => text(key + ".alt")).join(" "),
+    caption: keys.map(key => text(key + ".caption")).join(" "),
+  });
   return `<div class="documentation-body notebook-guide">
     <h4>${text("intro")}</h4>
-    ${beside("all", `
+    <div>
       <p>${text("focus")}</p>
       <p>${link("perspective","08")} · ${link("stack","09")} · ${link("grouped","10")}</p>
       <h5>${shared("related")}</h5>
       <p>${link("show-personal","07")} · ${link("show-codes","06")}</p>
       <p>${t("explore.visibility.notebook")} ${text("visibility")}</p>
       <p>${link("background","05")}<br>${text("colors")}</p>
-      <p>${link("sort","01")}<br>${t("explore.sort.scope")}</p>`)}
+      <p>${link("sort","01")}<br>${t("explore.sort.scope")}</p>
+    </div>
     <section class="documentation-section">
       <h4>${text("filters")}</h4>
       <p>${text("selection")}</p>
@@ -46,29 +50,36 @@ export function notebookDocumentation(t, guideUrl) {
       <p>${text("results")}</p>
     </section>
     <section class="documentation-section">
-      <h4>${text("access")}</h4>
-      <p>${text("row")}</p>
-      <p>${text("expand")}</p>
-      ${pair("single", "double")}
-      <p>${text("linkedOrder")}</p>
-      <h5>${shared("toolbar")}</h5>
-      ${documentationCardActions(image("single"), toolbar, shared)}
-      <p class="documentation-note documentation-warning">${shared("warning")}</p>
+      <div class="documentation-layout">
+        <div>
+          <h4>${text("access")}</h4>
+          <p>${text("row")}</p>
+          <p>${text("expand")}</p>
+          <p>${text("linkedOrder")}</p>
+          <h5>${shared("toolbar")}</h5>
+          ${documentationCardActions(image("account-cards"), toolbar, shared)}
+          <p class="documentation-note documentation-warning">${shared("warning")}</p>
+        </div>
+        ${cards("account-cards", 4488, ["all", "single", "double"])}
+      </div>
     </section>
     <section class="documentation-section">
       <h4>${shared("create")}</h4>
-      ${documentationCardActions(image("all"), [["add", 1170, 1329], ["floating", 581, 2562]], text)}
+      ${documentationCardActions(image("account-cards"), [["add", 1170, 1329], ["floating", 581, 4254]], text)}
       <p>${text("save")} ${link("perspective","08")}</p>
     </section>
     <section class="documentation-section">
-      <h4>${text("manage")}</h4>
-      ${beside("personal", `
-        <p>${text("open")}</p>
-        <p>${text("preview")}</p>
-        <p class="documentation-note">${shared("password")}</p>
-        <p>${text("info")}</p>
-        <p>${shared("sections")}</p>`)}
-      ${pair("three", "seven")}
+      <div class="documentation-layout">
+        <div>
+          <h4>${text("manage")}</h4>
+          <p>${text("open")}</p>
+          <p>${text("preview")}</p>
+          <p class="documentation-note">${shared("password")}</p>
+          <p>${text("info")}</p>
+          <p>${shared("sections")}</p>
+        </div>
+        ${cards("personal-cards", 4380, ["personal", "three", "seven"])}
+      </div>
     </section>
     <section class="documentation-section">
       <h4>${text("reorder")}</h4>

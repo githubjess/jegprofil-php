@@ -5,7 +5,8 @@ export function addAccountDocumentation(t, guideUrl) {
   const text = (key) => t(`explore.add.${key}`);
   const image = (id) => `${guideUrl}images/v1.5/add/${id}.png`;
   const figure = (id, cropped = false) => documentationFigure({
-    url: image(id), width: 1290, height: 2796, cropped,
+    url: id === "home" ? `${guideUrl}images/v1.5/grouped/main.png` : image(id),
+    width: 1290, height: 2796, cropped,
     alt: text(`${id}.alt`), caption: text(`${id}.caption`),
   });
   const definitions = (keys) => `<dl class="category-methods">${keys.map(key =>

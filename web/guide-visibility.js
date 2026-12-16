@@ -16,7 +16,8 @@ export function visibilityDocumentation(t, guideUrl) {
   </span>`;
   const state = (enabled) => text(enabled ? "on" : "off");
   const example = (view, result) => documentationFigure({
-    url: `${assets}visibility/${view}-${result}.png`,
+    url: view === "grouped" && result === "both"
+      ? `${assets}grouped/main.png` : `${assets}visibility/${view}-${result}.png`,
     width: 1290,
     height: 2796,
     alt: `${name(view)} · ${text(result)}`,
