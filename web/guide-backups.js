@@ -1,6 +1,17 @@
 import { documentationFigure } from "./guide-documentation.js";
 
-const topics = ["overview", "full", "storage", "password", "accounts", "file", "qr", "notes"];
+const topics = [
+  "overview", "full", "storage", "password", "accounts", "file", "qr", "notes",
+  "restore", "unlock", "contents", "filters", "arrows", "all", "individual",
+  "folders", "linked", "selection", "confirmation", "result", "present",
+];
+const restoreImages = {
+  picker: [1125, 1040], unlock: [1125, 2150], contents: [1125, 2190],
+  available: [1125, 2190], branch: [1125, 2056], cleared: [1125, 2160],
+  partial: [1125, 2190], account: [1125, 1915], card: [1125, 1957],
+  folders: [860, 711], parent: [780, 500], review: [1125, 1934],
+  confirmation: [885, 996, true], result: [1125, 2150], present: [945, 2047],
+};
 const illustrations = {
   overview: [1290, 3382], full: [1290, 2280], confirm: [1050, 1585, true],
   saved: [1050, 1483, true], history: [1194, 1350, true], storage: [1146, 1186, true],
@@ -17,9 +28,10 @@ export function backupDocumentation(t, imageBase) {
   const warning = k => `<p class="documentation-note documentation-warning"><strong>${text(k)}</strong></p>`;
   const steps = (...keys) => `<ol>${keys.map(k => `<li>${text(k)}</li>`).join("")}</ol>`;
   const figure = key => {
-    const [width, height, cropped] = illustrations[key];
+    const [width, height, cropped] = restoreImages[key] ?? illustrations[key];
+    const directory = restoreImages[key] ? "restore" : "backups";
     return documentationFigure({
-      url: `${imageBase}backups/${key}.png`, width, height, cropped,
+      url: `${imageBase}${directory}/${key}.png`, width, height, cropped,
       alt: text(`${key}.alt`), caption: text(`${key}.caption`),
     });
   };
@@ -31,6 +43,9 @@ export function backupDocumentation(t, imageBase) {
       `<td><b aria-hidden="true">${text(headers[i + 1])}</b>${k.startsWith(".") ? k : text(k)}</td>`).join("")}</tr>`).join("")}</tbody>
   </table>`;
   const back = `<a class="explore-back" href="#settings-entry-backups">↑ ${text("name")}</a>`;
+  const legend = (start, keys, counts = []) => `<ul class="restore-legend">${keys.map((key, i) =>
+    `<li><span aria-hidden="true" style="--symbol:${start + i}"></span>${text(key)}${counts.length ? `<strong>${counts[i]}</strong>` : ""}</li>`
+  ).join("")}</ul>`;
   return `<div class="security-guide backup-guide">
     <nav aria-label="${text("name")}"><ol>${topics.map(k =>
       `<li><a href="#backup-${k}">${title(k)}</a></li>`).join("")}</ol></nav>
@@ -85,6 +100,54 @@ export function backupDocumentation(t, imageBase) {
     ${beside("notes",paragraphs("notebook","relations") + steps("noteopen","notename","notepass","notesave") + paragraphs("difference"))}
     <p><strong>${text("when")}</strong></p>
     ${paragraphs("routine","versions")}
+    ${back}
+    ${heading("restore")}
+    ${beside("picker", paragraphs("recover") + steps("open","findFile","places") + paragraphs("formats","exports","notesFile"))}
+    ${back}
+    ${heading("unlock")}
+    ${beside("unlock", steps("checkFile","secret","inspect") + warning("warning"))}
+    ${back}
+    ${heading("contents")}
+    ${beside("contents", paragraphs("compare") +
+      legend(0, ["auth","esim","wifi","travel","personal"], [18,2,2,1,13]) +
+      `<p><strong>${text("included")}</strong></p>${paragraphs("sum")}`)}
+    ${back}
+    ${heading("filters")}
+    ${beside("available", table("filters", ["label","meaning"], [
+      ["showAll","whole"], ["available","possible"], ["chosen","choice"],
+    ]) + paragraphs("independent","later","branchCount"))}
+    ${back}
+    ${heading("arrows")}
+    ${beside("branch", paragraphs("follow","pulse","expand"))}
+    ${back}
+    ${heading("all")}
+    <p><a href="#backup-contents">${title("contents")}</a> · ${text("automatic")}</p>
+    ${steps("inspectAll","request","accept")}
+    ${paragraphs("again","consent")}
+    ${back}
+    ${heading("individual")}
+    ${beside("cleared", steps("clearAll","drill","mark","proceed") +
+      legend(5, ["unchecked","checked","mixed","exists","red"]) + paragraphs("zero"))}
+    ${pair("partial","account")}
+    ${back}
+    ${heading("folders")}
+    ${beside("folders", paragraphs("tree","folderChoice"))}
+    ${beside("card", paragraphs("path","rebuild","fourth"))}
+    ${back}
+    ${heading("linked")}
+    ${beside("parent", paragraphs("relationship","shared","dependency"))}
+    ${back}
+    ${heading("selection")}
+    ${beside("review", paragraphs("sections","sync","context","example"))}
+    ${back}
+    ${heading("confirmation")}
+    ${beside("confirmation", paragraphs("other","confirmOnly","preferences","apply"))}
+    ${back}
+    ${heading("result")}
+    ${beside("result", paragraphs("outcome","breakdown","skipped","finish"))}
+    ${back}
+    ${heading("present")}
+    ${beside("present", `<p><strong>${text("message")}</strong></p>` + paragraphs("normal","hidden","exit"))}
     ${back}
     <a class="explore-back" href="#settings-index">${t("explore.settings.back-settings")}</a>
   </div>`;

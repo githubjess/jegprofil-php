@@ -90,3 +90,28 @@
   .backup-guide tbody tr { margin-bottom: .85rem; }
   .backup-guide table td b { display: block; font-size: .85em; color: var(--muted); }
 }
+
+.backup-guide #backup-confirmation + .settings-topic { --guide-crop-width: 252px; }
+.backup-guide .restore-legend { padding: 0; margin: .75rem 0; }
+.backup-guide .restore-legend li {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--line);
+}
+.restore-legend strong { margin-inline-start: auto; }
+.restore-legend span {
+  flex: 0 0 1.8rem;
+  height: 1.8rem;
+  border-radius: .4rem;
+  background: url("../images/v1.5/settings/restore/symbols.png") calc(var(--symbol) * 100% / 9) center / 1000% 100% no-repeat;
+}
+/* Keep the restore table and legends alongside their screenshots on tablets. */
+@media (min-width: 720px) and (max-width: 1020px) {
+  #backup-restore ~ .settings-topic {
+    display: grid;
+    grid-template-columns: minmax(0, min(40%, var(--guide-phone-width))) minmax(0, 1fr);
+  }
+  #backup-restore ~ .settings-topic .documentation-figure { width: 100%; }
+}
