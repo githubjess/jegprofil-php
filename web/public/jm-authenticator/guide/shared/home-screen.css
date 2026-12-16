@@ -522,10 +522,42 @@
 .settings-options svg { display: block; width: 100%; }
 .settings-colour { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); }
 @media screen {
-  .settings-guide > .settings-detail:not(:target),
+  .settings-guide > .settings-detail:not(:target):not(:has(:target)),
   .settings-details:not(:has(.settings-detail:not([hidden]))) { display: none; }
 }
 .settings-guide .explore-back { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+.organization-guide { overflow-wrap: anywhere; }
+.organization-guide nav ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  column-gap: 2rem;
+  margin-block: 1rem 1.5rem;
+}
+.organization-guide nav a { display: inline-block; padding-block: .65rem; }
+.organization-guide nav li { margin: 0; }
+.organization-guide h6 {
+  font-size: 1.12rem;
+  line-height: 1.4;
+  margin: 1.4rem 0 .65rem;
+  scroll-margin-top: 5rem;
+}
+.organization-guide h6:first-child { margin-top: 0; }
+.organization-guide li { line-height: 1.6; }
+.organization-guide .settings-topic li + li { margin-top: .55rem; }
+.organization-guide .documentation-gallery { margin-inline: auto; }
+.organization-phones { --gallery-image-width: var(--guide-phone-width); }
+.organization-guide .documentation-figure { margin-inline: auto; }
+.organization-types dt { font-weight: 650; }
+.organization-types dd { margin: .2rem 0 .8rem; line-height: 1.55; }
+.organization-counts { max-width: 30rem; }
+.organization-counts div {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--line);
+}
+.organization-counts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 .documentation-heading:focus-visible, .settings-detail h5:focus-visible,
 #explore-index-title:focus-visible, #settings-index-title:focus-visible {
   outline: 2px solid var(--accent);
@@ -702,7 +734,7 @@
   [data-layout="interactive"] .documentation-layout { grid-template-columns: minmax(0, var(--guide-phone-width)) minmax(0, 1fr); }
   .settings-guide .explore-figure { grid-column: 1; grid-row: 1; }
   .settings-guide-side { grid-column: 2; grid-row: 1; }
-  .settings-detail h5, #settings-index-title { scroll-margin-block-start: 3.45rem; }
+  .settings-detail h5, #settings-index-title, #settings-entry-organisation { scroll-margin-block-start: 3.45rem; }
 }
 @media (min-width: 980px) {
   .settings-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .7rem; }
