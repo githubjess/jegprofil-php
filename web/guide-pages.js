@@ -7,6 +7,8 @@ const supportUrl = "/jm-authenticator/support/";
 const source = new URL("./public/jm-authenticator/guide/", import.meta.url);
 const read = (name, root = source) => readFileSync(new URL(name, root), "utf8");
 const homeStylesheet = "shared/home-screen.css";
+const securityStylesheet = "shared/security.css";
+const securityStylesHash = createHash("sha256").update(read(securityStylesheet)).digest("hex").slice(0, 12);
 const homeScript = "shared/home-screen.js";
 const homeScriptHash = createHash("sha256").update(read(homeScript)).digest("hex").slice(0, 12);
 const homeStyles = read(homeStylesheet);
@@ -134,6 +136,7 @@ ${alternates}
 <link rel="stylesheet" href="${guideUrl}shared/guide.css">
 <script type="module" src="/jm-authenticator/navigation.js"></script>
 ${page === "chapter" ? `<script type="module" src="${guideUrl}shared/guide.js"></script>` : ""}${page === "interactive" ? `<link rel="stylesheet" href="${homeStylesUrl}">
+<link rel="stylesheet" href="${guideUrl}${securityStylesheet}?v=${securityStylesHash}">
 <script type="module" src="${guideUrl}${homeScript}?v=${homeScriptHash}"></script>` : ""}
 </head>
 <body id="top" data-guide-page="${page}" data-localized-path="${path}">

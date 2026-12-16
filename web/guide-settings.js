@@ -1,5 +1,6 @@
 import { documentationFigure, documentationImageLink } from "./guide-documentation.js";
 import { organizationDocumentation } from "./guide-organization.js";
+import { securityDocumentation } from "./guide-security.js";
 
 // Inline the V1.5 picker artwork so flags also work without emoji fonts.
 const translateIcon = `<svg viewBox="0 0 32 24" fill="currentColor">
@@ -62,6 +63,7 @@ function settingsTopic(id, text, imageBase, t) {
     `<li><span class="settings-colour" aria-hidden="true" style="background:${colour}"></span>${label(key + i)}</li>`
   ).join("")}</ul>`;
   let content;
+  if (id === "security") return securityDocumentation(t, imageBase);
   if (id === "language") {
     content = `${heading("selector")}${paragraph("select")}
       <ul class="settings-options">${languages.map(([lang, name, flag]) =>
@@ -135,11 +137,11 @@ export function settingsDocumentation(t, guideUrl, badge) {
   return `<div class="documentation-body settings-guide">
     <h4>${text("title")}</h4>
     <p>${text("intro")}</p>
-    ${entries.slice(0, 4).map(detail).join("")}
+    ${entries.slice(0, 5).map(detail).join("")}
     <div class="explore-controls documentation-layout">
       <div class="settings-guide-side">
         <div class="settings-details">
-          ${entries.slice(4).map(detail).join("")}
+          ${entries.slice(5).map(detail).join("")}
           <a class="explore-back" href="#settings-index" hidden>${text("back-settings")}</a>
         </div>
         <nav class="explore-index settings-index" id="settings-index" aria-labelledby="settings-index-title">

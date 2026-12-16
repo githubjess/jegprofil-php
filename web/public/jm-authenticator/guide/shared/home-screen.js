@@ -73,7 +73,7 @@ function reveal(hash) {
 function followLocation() {
   const { target, panel, entry } = reveal(location.hash);
   if (!target || !chapter.contains(target)) return;
-  if (target !== panel && target !== entry && !target.matches(".explore-index, .organization-guide h6")) return;
+  if (target !== panel && target !== entry && !target.matches(".explore-index, .settings-detail h6")) return;
   // Put focus on the title, so a keyboard focus ring does not outline the whole panel.
   const heading = target.querySelector(":scope > :is(h3, h4, h5)") ?? target;
   heading.tabIndex = -1;
