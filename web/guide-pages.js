@@ -6,11 +6,14 @@ const guideUrl = "/jm-authenticator/guide/";
 const supportUrl = "/jm-authenticator/support/";
 const source = new URL("./public/jm-authenticator/guide/", import.meta.url);
 const read = (name, root = source) => readFileSync(new URL(name, root), "utf8");
+function versionedAsset(name) {
+  const bytes = readFileSync(new URL(name, source));
+  const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+  return `${guideUrl}${name}?v=${hash}`;
+}
 const homeStylesheet = "shared/home-screen.css";
-const securityStylesheet = "shared/security.css";
-const securityStylesHash = createHash("sha256").update(read(securityStylesheet)).digest("hex").slice(0, 12);
-const homeScript = "shared/home-screen.js";
-const homeScriptHash = createHash("sha256").update(read(homeScript)).digest("hex").slice(0, 12);
+const securityStylesUrl = versionedAsset("shared/security.css");
+const homeScriptUrl = versionedAsset("shared/home-screen.js");
 const homeStyles = read(homeStylesheet);
 const homeStylesHash = createHash("sha256").update(homeStyles).digest("hex").slice(0, 12);
 export const interactiveGuideStylesheet = {
@@ -41,7 +44,11 @@ const versions = [
   { path: "v1.3", version: "1.3", chapters: v13Chapters },
   { path: "v1.4", version: "1.4" },
   { path: "v1.5", version: "1.5", catalogs: "shared/catalogs/v1.5",
-    interactiveChapters: [exploreHomeScreen] },
+    interactiveChapters: [exploreHomeScreen],
+    reader: {
+      stylesheet: versionedAsset("v1.5/reader/reader.css"),
+      script: versionedAsset("v1.5/reader/reader.js"),
+    } },
 ];
 
 const legacySections = {
@@ -106,7 +113,7 @@ function editionsUrl(path, language) {
   return `${path}${language === "en" ? "" : `${language}/`}`;
 }
 
-function layout({ page, path, language, title, description, body, t, pending, homeStylesUrl }) {
+function layout({ page, path, language, title, description, body, t, pending, homeStylesUrl, reader }) {
   const header = read("shared/header.html")
     .replace(/(<(a|span|label)\b[^>]*\sdata-i18n(-text)?="([^"]+)"[^>]*>)(.*?)(<\/\2>)/gs,
       (_, open, tag, mode, key, label, close) =>
@@ -136,8 +143,8 @@ ${alternates}
 <link rel="stylesheet" href="${guideUrl}shared/guide.css">
 <script type="module" src="/jm-authenticator/navigation.js"></script>
 ${page === "chapter" ? `<script type="module" src="${guideUrl}shared/guide.js"></script>` : ""}${page === "interactive" ? `<link rel="stylesheet" href="${homeStylesUrl}">
-<link rel="stylesheet" href="${guideUrl}${securityStylesheet}?v=${securityStylesHash}">
-<script type="module" src="${guideUrl}${homeScript}?v=${homeScriptHash}"></script>` : ""}
+<link rel="stylesheet" href="${securityStylesUrl}">
+${reader ? `<link rel="stylesheet" href="${reader.stylesheet}">\n` : ""}<script type="module" src="${reader?.script ?? homeScriptUrl}"></script>` : ""}
 </head>
 <body id="top" data-guide-page="${page}" data-localized-path="${path}">
 <a class="skip-link" href="#guide">${t("a11y.skip")}</a>
@@ -282,7 +289,7 @@ function render(path, language, route, homeStylesUrl) {
   if (!template.includes(`<!-- guide:${marker} -->`)) throw new Error(`Invalid guide page template: ${path}`);
   const t = readCatalog(language, route.edition);
   const version = route.edition ? ` · ${t("version")} ${route.edition.version}` : "";
-  return layout({ path, language, t, page: route.page, homeStylesUrl,
+  return layout({ path, language, t, page: route.page, homeStylesUrl, reader: route.edition?.reader,
     pending: route.page === "pending", title: `${t(route.title)}${version}`,
     description: t(route.description), body: route.render(t, language, route.edition) });
 }
