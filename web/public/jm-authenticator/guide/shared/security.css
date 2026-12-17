@@ -250,3 +250,32 @@
   object-fit: cover;
   object-position: center 58.6%;
 }
+
+#settings-entry-whats-new { --guide-phone-width: 224px; }
+[data-whats-new] { padding-block: 1.2rem; border-top: 1px solid var(--line); }
+[data-whats-new] ol { margin: 0; }
+[data-whats-new] li { padding-inline-start: .45rem; break-inside: avoid; }
+[data-whats-new] li::marker { color: var(--accent); font-weight: 700; }
+[data-whats-new] li + li { margin-top: 1.2rem; }
+[data-whats-new] h6 { margin: 0 0 .25rem; font-size: 1.05rem; }
+[data-whats-new] p { margin: 0; }
+[data-whats-new] figcaption { text-align: center; }
+@media (min-width: 720px) {
+  [data-whats-new] ol { display: grid; align-self: stretch; align-content: space-evenly; }
+}
+/* Frame only the complete cards in each capture. Enlargement keeps the full image. */
+[data-whats-new] .documentation-image { object-fit: cover; }
+[data-whats-new="01"] .documentation-image { aspect-ratio: 1290 / 2328; object-position: center 38.46%; }
+[data-whats-new="02"] .documentation-image { aspect-ratio: 1290 / 2136; object-position: center 56.21%; }
+[data-whats-new="03"] .documentation-image { aspect-ratio: 1290 / 1161; object-position: center 88.62%; }
+
+/* Keep the book and external-link symbols in the User Guide row of the About screen. */
+#settings-entry-user-guide .documentation-image {
+  aspect-ratio: 1290 / 252;
+  object-fit: cover;
+  object-position: center 53.18%;
+}
+:is(#settings-entry-whats-new, #settings-entry-user-guide) h5 { flex-wrap: nowrap; }
+@media (min-width: 761px) {
+  #settings-entry-whats-new, #settings-entry-user-guide { scroll-margin-block-start: 2.25rem; }
+}

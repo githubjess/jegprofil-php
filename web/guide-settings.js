@@ -99,6 +99,44 @@ function settingsTopic(id, text, imageBase, t) {
   <a class="explore-back" href="#settings-index" hidden>${text("back-settings")}</a>`;
 }
 
+function whatsNewDocumentation(label, imageBase) {
+  // The captures overlap as the reader scrolls. Describe each card only once.
+  const screens = [
+    ["01", 1, ["home", "cardsTree", "restore"]],
+    ["02", 4, ["transfer", "backupOrganization", "backupHistory"]],
+    ["03", 7, ["myIcons", "completeBackups"]],
+  ];
+  return `<p>${label("description")}</p>
+    ${screens.map(([screen, start, cards]) => {
+      const figure = documentationFigure({
+        url: `${imageBase}whats-new/${screen}.png`, width: 1290, height: 2796,
+        alt: cards.map(key => label(key + ".title")).join(" · "),
+        caption: label(screen + ".caption"),
+      });
+      return `<div class="settings-topic" data-whats-new="${screen}">
+        ${figure}
+        <ol start="${start}">${cards.map(key => `<li>
+          <h6>${label(key + ".title")}</h6>
+          <p>${label(key + ".description")}</p>
+        </li>`).join("")}</ol>
+      </div>`;
+    }).join("")}`;
+}
+
+function userGuideDocumentation(label, imageBase) {
+  // Only the screenshot opens here. The menu entry in the app opens the guide.
+  return `<div class="settings-topic">
+    <div>
+      <p>${label("description")}</p>
+      <p>${label("contents")}</p>
+      <p>${label("connection")}</p>
+    </div>
+    <figure class="documentation-figure">
+      ${documentationImageLink({ url: `${imageBase}about.png`, width: 1290, height: 2796, alt: label("alt") })}
+    </figure>
+  </div>`;
+}
+
 // Coordinates in the published composite, beside the original row icons.
 const groups = [
   ["general", [["language", 517], ["appearance", 767], ["autofill", 1016], ["organisation", 1265]]],
@@ -159,6 +197,12 @@ export function settingsDocumentation(t, guideUrl, badge) {
       <a class="explore-back" href="#${target(other.id)}">${other.number} · ${name(other.id)}</a>
       <a class="explore-back" href="#settings-index">↑ ${text("back-settings")}</a>`);
   };
+  const aboutDetail = (entry, render) => {
+    const label = key => text(`entry.${entry.id}.${key}`);
+    return section(entry, `<p><strong>${text("name")} → ${text("group.about")} → ${label("name")}</strong></p>
+      ${render(label, imageBase)}
+      <a class="explore-back" href="#settings-index">↑ ${text("back-settings")}</a>`);
+  };
   return `<div class="documentation-body settings-guide">
     <h4>${text("title")}</h4>
     <p>${text("intro")}</p>
@@ -168,10 +212,12 @@ export function settingsDocumentation(t, guideUrl, badge) {
       ${documentationFigure({ url: `${imageBase}welcome.png`, width: 1290, height: 2796,
         alt: text("welcome.alt"), caption: text("welcome.caption") })}
     </div>
+    ${aboutDetail(entries[11], whatsNewDocumentation)}
+    ${aboutDetail(entries[12], userGuideDocumentation)}
     <div class="explore-controls documentation-layout">
       <div class="settings-guide-side">
         <div class="settings-details">
-          ${entries.slice(11).map(detail).join("")}
+          ${entries.slice(13).map(detail).join("")}
           <a class="explore-back" href="#settings-index" hidden>${text("back-settings")}</a>
         </div>
         <nav class="explore-index settings-index" id="settings-index" aria-labelledby="settings-index-title">
