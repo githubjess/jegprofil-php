@@ -3,13 +3,17 @@ import { documentationCounts, documentationFigure } from "./guide-documentation.
 const topics = [
   "name", "prepare", "choose", "method", "pair",
   "permission", "compare", "send", "complete", "review",
+  "summary", "selection", "filters", "choose-records", "personal",
+  "counts", "selected", "import", "success", "home",
 ];
 const illustrations = {
   settings: [1218, 978, true], roles: [1290, 606, true],
   everything: [1290, 1485], wifi: [1290, 1485],
   pairing: [1290, 1602], camera: [1029, 1716, true], network: [1029, 1434, true],
   "sender-code": [1290, 1641], "receiver-code": [1125, 1212],
-  sent: [1290, 1350], received: [1125, 1152], review: [1125, 1692],
+  sent: [1290, 1350], received: [1125, 1152], review: [1125, 2208],
+  hierarchy: [1125, 1970], personal: [1125, 1896],
+  success: [1125, 641], home: [1125, 1392],
 };
 
 export function transferDocumentation(t, imageBase) {
@@ -18,6 +22,17 @@ export function transferDocumentation(t, imageBase) {
   const heading = key => `<h6 id="transfer-${key}" tabindex="-1">${title(key)}</h6>`;
   const back = `<a class="explore-back" href="#settings-entry-transfer">↑ ${text("name")}</a>`;
   const paragraphs = (...keys) => keys.map(k => `<p>${text(k)}</p>`).join("");
+  const reference = key => `<a href="#transfer-${key}">${title(key)}</a>`;
+  const definitions = (...keys) => `<dl>${keys.map(k =>
+    `<dt>${text(k)}</dt><dd>${text(k + ".detail")}</dd>`).join("")}</dl>`;
+  const categories = [
+    ["authenticator", 18], ["esim", 2], ["wifi", 2], ["travel", 1], ["personal", 13],
+  ].map(([id, count]) => [t(`explore.${id}.name`), count]);
+  const records = [
+    ...categories.slice(0, 4), [text("accountSum"), 23, "subtotal"],
+    categories[4], [text("linkedSum"), 17], [text("cardSum"), 30, "subtotal"],
+    [text("uniqueSum"), 53, "total"],
+  ];
   const role = key => `<strong class="transfer-role ${key}">${text(key)}</strong>`;
   const picture = key => {
     const [width, height, cropped] = illustrations[key];
@@ -83,6 +98,59 @@ export function transferDocumentation(t, imageBase) {
       ["totalCards", 30, "main"], ["missing", 30], ["newId", 0], ["identical", 0],
     ]))}
     ${paragraphs("check")}
+    ${back}
+    ${heading("summary")}
+    ${role("receiver")}
+    ${paragraphs("receipt", "readCounts")}
+    <p>${reference("review")}</p>
+    <p class="documentation-note">${text("expiry")}</p>
+    ${back}
+    ${heading("selection")}
+    ${beside("hierarchy", paragraphs("scroll") +
+      `<ul>${categories.map(([name]) => `<li>${name}</li>`).join("")}</ul>` +
+      paragraphs("arrows", "expand"))}
+    ${back}
+    ${heading("filters")}
+    ${definitions("showAll", "showAvailable")}
+    ${paragraphs("filterCounts")}
+    ${back}
+    ${heading("choose-records")}
+    ${paragraphs("initial", "partialBranch", "esimExample")}
+    <p>${reference("selection")}</p>
+    ${back}
+    ${heading("personal")}
+    ${beside("personal", paragraphs("folders", "associated", "required", "unlink"))}
+    ${back}
+    ${heading("counts")}
+    <div class="transfer-records">
+      <table aria-labelledby="transfer-counts">
+        <thead><tr><th scope="col">${t("explore.settings.entry.backups.label")}</th>
+          <th scope="col">${t("explore.settings.entry.backups.value")}</th></tr></thead>
+        <tbody>${records.map(([name, count, level = "detail"]) =>
+          `<tr class="count-${level}"><th scope="row">${name}</th><td>${count}</td></tr>`).join("")}</tbody>
+      </table>
+      <div>
+        <p>${t("explore.toggle.breakdown")}</p>
+        ${paragraphs("arithmetic", "custom")}
+        <a href="#home-control-toggle">${t("explore.toggle.name")}</a>
+      </div>
+    </div>
+    ${back}
+    ${heading("selected")}
+    <p class="documentation-note"><strong>${text("ready")}</strong></p>
+    ${paragraphs("jump", "sync", "present")}
+    ${back}
+    ${heading("import")}
+    ${paragraphs("submit", "preserve")}
+    ${back}
+    ${heading("success")}
+    ${beside("success", definitions("sentStage", "receivedStage", "importedStage") + paragraphs("finish"))}
+    ${back}
+    ${heading("home")}
+    ${beside("home", paragraphs("look") +
+      `<ul>${categories.map(([name, count]) => `<li>${name} · <strong>${count}</strong></li>`).join("")}</ul>
+      <p>${t("explore.toggle.difference")}</p>`)}
+    <p class="documentation-note">${text("verifyHome")}</p>
     ${back}
     <a class="explore-back" href="#settings-index">${t("explore.settings.back-settings")}</a>
   </div>`;

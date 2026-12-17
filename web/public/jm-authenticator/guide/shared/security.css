@@ -176,7 +176,19 @@
 }
 .transfer-totals > div { display: flex; flex-direction: column; padding: .8rem; background: var(--wash); border-radius: .45rem; }
 .transfer-guide .transfer-totals dd { font-size: 1.4rem; margin: auto 0 0; padding-top: .25rem; }
+.transfer-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--documentation-gap);
+}
+.transfer-records th:first-child { width: auto; }
+.transfer-records tr > :last-child { width: 25%; text-align: end; }
+.transfer-records .count-detail th { font-weight: normal; }
+.transfer-records .count-subtotal { background: var(--wash); font-weight: 650; }
+.transfer-records .count-total { color: var(--accent); font-weight: 700; }
 @media (max-width: 719px) {
   .transfer-pair { grid-template-columns: minmax(0, 1fr); }
   .transfer-guide .transfer-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .transfer-records { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
