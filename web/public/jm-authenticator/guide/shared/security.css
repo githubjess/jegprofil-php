@@ -269,15 +269,17 @@
 [data-whats-new="02"] .documentation-image { aspect-ratio: 1290 / 2136; object-position: center 56.21%; }
 [data-whats-new="03"] .documentation-image { aspect-ratio: 1290 / 1161; object-position: center 88.62%; }
 
-/* Keep the book and external-link symbols in the User Guide row of the About screen. */
-#settings-entry-user-guide .documentation-image {
+/* Frame each About row with both the app icon and the external-link symbol. */
+:is(#settings-entry-user-guide, #settings-entry-rate, #settings-entry-privacy) .documentation-image {
   aspect-ratio: 1290 / 252;
   object-fit: cover;
-  object-position: center 53.18%;
 }
-:is(#settings-entry-whats-new, #settings-entry-user-guide) h5 { flex-wrap: nowrap; }
+#settings-entry-user-guide .documentation-image { object-position: center 53.18%; }
+#settings-entry-rate .documentation-image { object-position: center 73%; }
+#settings-entry-privacy .documentation-image { object-position: center 82.9%; }
+:is(#settings-entry-whats-new, #settings-entry-user-guide, #settings-entry-rate, #settings-entry-privacy) h5 { flex-wrap: nowrap; }
 @media (min-width: 761px) {
-  #settings-entry-whats-new, #settings-entry-user-guide { scroll-margin-block-start: 2.25rem; }
+  :is(#settings-entry-whats-new, #settings-entry-user-guide, #settings-entry-rate, #settings-entry-privacy) { scroll-margin-block-start: 2.25rem; }
 }
 
 #settings-entry-share { --guide-phone-width: 280px; }
@@ -318,4 +320,21 @@
 }
 @media (min-width: 761px) {
   #settings-entry-share { scroll-margin-block-start: 2.25rem; }
+}
+
+#settings-entry-about { --guide-phone-width: 260px; }
+#settings-entry-about h5 { flex-wrap: nowrap; }
+#settings-entry-about h6 { scroll-margin-block-start: 5rem; }
+#settings-entry-about .settings-topic + .settings-topic {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+/* Show the menu row, then the two non-overlapping parts of the About screen. */
+[data-about] .documentation-image { object-fit: cover; }
+[data-about="menu"] .documentation-image { aspect-ratio: 1290 / 252; object-position: center 92.81%; }
+[data-about="overview"] .documentation-image { aspect-ratio: 1290 / 2196; object-position: center 65%; }
+[data-about="footer"] .documentation-image { aspect-ratio: 1290 / 1026; object-position: bottom; }
+@media (min-width: 761px) {
+  #settings-entry-about { scroll-margin-block-start: 2.25rem; }
 }

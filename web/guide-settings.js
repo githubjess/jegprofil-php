@@ -123,13 +123,11 @@ function whatsNewDocumentation(label, imageBase) {
     }).join("")}`;
 }
 
-function userGuideDocumentation(label, imageBase) {
-  // Only the screenshot opens here. The menu entry in the app opens the guide.
-  return `<div class="settings-topic">
+// The guide enlarges the Settings screenshot. The app handles external destinations.
+function aboutRow(...paragraphs) {
+  return (label, imageBase) => `<div class="settings-topic">
     <div>
-      <p>${label("description")}</p>
-      <p>${label("contents")}</p>
-      <p>${label("connection")}</p>
+      ${paragraphs.map(key => `<p>${label(key)}</p>`).join("\n      ")}
     </div>
     <figure class="documentation-figure">
       ${documentationImageLink({ url: `${imageBase}about.png`, width: 1290, height: 2796, alt: label("alt") })}
@@ -170,6 +168,43 @@ function shareDocumentation(text, imageBase) {
         alt: label("ios.alt"), caption: label("ios.caption") })}
     </div>
     <a class="explore-back" href="#settings-index">↑ ${text("back-settings")}</a>`;
+}
+
+function aboutDocumentation(label, imageBase) {
+  const heading = (number, key) =>
+    `<h6 id="about-${key}" tabindex="-1">17.${number} · ${label(key + ".title")}</h6>`;
+  const figure = (file, alt) => `<figure class="documentation-figure">
+    ${documentationImageLink({ url: `${imageBase}${file}.png`, width: 1290, height: 2796, alt: label(alt) })}
+  </figure>`;
+  return `<div class="settings-topic" data-about="menu">
+    <div>
+      ${heading(1, "app")}
+      <p>${label("description")}</p>
+    </div>
+    ${figure("about", "menu.alt")}
+  </div>
+  <div class="settings-topic" data-about="overview">
+    <div>
+      <p>${label("purpose")}</p>
+      ${heading(2, "security")}
+      <p>${label("offline")}</p>
+      <p>${label("network")}</p>
+      ${heading(3, "accounts")}
+      <p>${label("control")}</p>
+    </div>
+    ${figure("about-app", "app.alt")}
+  </div>
+  <div class="settings-topic" data-about="footer">
+    <div>
+      ${heading(4, "recommendations")}
+      <p class="documentation-note">${label("clock")}</p>
+      <p class="documentation-note documentation-warning">${label("recovery")}</p>
+      ${heading(5, "licences")}
+      <p>${label("thirdParty")}</p>
+      <p>${label("registration")}</p>
+    </div>
+    ${figure("about-licences", "licences.alt")}
+  </div>`;
 }
 
 // Coordinates in the published composite, beside the original row icons.
@@ -248,14 +283,13 @@ export function settingsDocumentation(t, guideUrl, badge) {
         alt: text("welcome.alt"), caption: text("welcome.caption") })}
     </div>
     ${aboutDetail(entries[11], whatsNewDocumentation)}
-    ${aboutDetail(entries[12], userGuideDocumentation)}
+    ${aboutDetail(entries[12], aboutRow("description", "contents", "connection"))}
     ${section(entries[13], shareDocumentation(text, imageBase))}
+    ${aboutDetail(entries[14], aboutRow("description", "stores", "apple", "feedback", "availability"))}
+    ${aboutDetail(entries[15], aboutRow("description", "contents", "access"))}
+    ${aboutDetail(entries[16], aboutDocumentation)}
     <div class="explore-controls documentation-layout">
       <div class="settings-guide-side">
-        <div class="settings-details">
-          ${entries.slice(14).map(detail).join("")}
-          <a class="explore-back" href="#settings-index" hidden>${text("back-settings")}</a>
-        </div>
         <nav class="explore-index settings-index" id="settings-index" aria-labelledby="settings-index-title">
           <h4 id="settings-index-title" tabindex="-1">${text("index")}</h4>
           ${index}
