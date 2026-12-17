@@ -132,6 +132,21 @@
 .import-sources { padding-inline-start: 1.25rem; }
 .import-sources li { margin-block: .2rem; }
 .import-guide .settings-topic .documentation-crop { max-width: min(100%, var(--guide-phone-width)); }
+/* Keep the 2FAS example compact. Both list positions share the same scale. */
+#import-authenticator ~ .settings-topic { --guide-phone-width: 224px; }
+.import-guide .settings-topic div .documentation-figure { grid-area: auto; float: none; }
+.import-selection > div:first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  max-width: calc(2 * var(--guide-phone-width) + .75rem);
+  margin-inline: auto;
+}
+@media (min-width: 720px) {
+  #import-accounts + .settings-topic.import-selection {
+    grid-template-columns: minmax(0, min(52%, 440px)) minmax(0, 1fr);
+  }
+}
 .security-guide .guide-counts th:first-child { width: 35%; }
 .guide-counts :is(th, td):nth-child(2) { width: 15%; text-align: center; font-variant-numeric: tabular-nums; }
 .guide-counts .count-total { background: var(--wash); }
