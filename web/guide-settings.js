@@ -131,24 +131,47 @@ export function settingsDocumentation(t, guideUrl, badge) {
         </a></li>`).join("")}</ol>
     </div>`;
   }).join("");
-  const detail = ({ id, number }) => `<section class="settings-detail" id="${target(id)}"
+  const section = ({ id, number }, body) => `<section class="settings-detail" id="${target(id)}"
     aria-labelledby="${target(id)}-title">
     <h5 id="${target(id)}-title" tabindex="-1">${badge(number - 1)}
       <span><span class="explore-sr-only">${number}. </span>${name(id)}</span>
       <img src="${imageBase}icons/${id}.png" alt="" width="34" height="34">
     </h5>
-    <p>${text(`entry.${id}.description`)}</p>
-    ${id === "organisation" ? organizationDocumentation(t, guideUrl) : settingsTopic(id, text, imageBase, t)}
-    ${id === "erase" ? eraseDocumentation(t, imageBase) : ""}
+    ${body}
   </section>`;
+  const detail = (entry) => {
+    const { id } = entry;
+    return section(entry, `<p>${text(`entry.${id}.description`)}</p>
+    ${id === "organisation" ? organizationDocumentation(t, guideUrl) : settingsTopic(id, text, imageBase, t)}
+    ${id === "erase" ? eraseDocumentation(t, imageBase) : ""}`);
+  };
+  const welcomeEntries = entries.slice(9, 11);
+  const welcome = (entry, i) => {
+    const { id } = entry;
+    const other = welcomeEntries[1 - i];
+    const label = key => text(`entry.${id}.${key}`);
+    const explanation = id === "animated-welcome"
+      ? `<p><strong>${label("on")}</strong> · ${label("description")}</p>
+         <p><strong>${label("off")}</strong> · ${label("skip")}</p>`
+      : `<p>${label("description")}</p><p>${label("switch")}</p>`;
+    return section(entry, `<p><strong>${text("name")} → ${text("group.about")} → ${name(id)}</strong></p>
+      ${explanation}
+      <a class="explore-back" href="#${target(other.id)}">${other.number} · ${name(other.id)}</a>
+      <a class="explore-back" href="#settings-index">↑ ${text("back-settings")}</a>`);
+  };
   return `<div class="documentation-body settings-guide">
     <h4>${text("title")}</h4>
     <p>${text("intro")}</p>
     ${entries.slice(0, 9).map(detail).join("")}
+    <div class="settings-topic settings-welcome">
+      ${welcomeEntries.map(welcome).join("")}
+      ${documentationFigure({ url: `${imageBase}welcome.png`, width: 1290, height: 2796,
+        alt: text("welcome.alt"), caption: text("welcome.caption") })}
+    </div>
     <div class="explore-controls documentation-layout">
       <div class="settings-guide-side">
         <div class="settings-details">
-          ${entries.slice(9).map(detail).join("")}
+          ${entries.slice(11).map(detail).join("")}
           <a class="explore-back" href="#settings-index" hidden>${text("back-settings")}</a>
         </div>
         <nav class="explore-index settings-index" id="settings-index" aria-labelledby="settings-index-title">

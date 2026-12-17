@@ -233,3 +233,20 @@
 [data-erase-step="save"] .documentation-image,
 [data-erase-step="saved"] .documentation-image { aspect-ratio: 1125 / 1800; object-fit: cover; }
 [data-erase-step="success"] .documentation-image { aspect-ratio: 1125 / 1070; object-fit: cover; object-position: top; }
+
+/* One About illustration serves both independently addressable welcome entries. */
+@media screen {
+  .settings-welcome:not(:has(.settings-detail:target)),
+  .settings-welcome .settings-detail:not(:target) { display: none; }
+}
+.settings-welcome .settings-detail h5 { flex-wrap: nowrap; }
+.settings-welcome .explore-back { margin-inline-end: 1rem; }
+@media (min-width: 761px) {
+  .settings-welcome .settings-detail { scroll-margin-block-start: 2.25rem; }
+}
+.settings-welcome .documentation-image {
+  /* Show About and the two welcome rows, with the full capture available by link. */
+  aspect-ratio: 1290 / 850;
+  object-fit: cover;
+  object-position: center 58.6%;
+}
