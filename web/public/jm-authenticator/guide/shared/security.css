@@ -58,8 +58,8 @@
   .security-guide .settings-topic table { clear: both; }
 }
 
-:is(.backup-guide, .import-guide, .transfer-guide) nav ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); list-style: none; padding: 0; gap: .25rem 1rem; }
-:is(.backup-guide, .import-guide, .transfer-guide) nav a { display: block; height: 100%; box-sizing: border-box; padding: .7rem; background: var(--wash); border-radius: .45rem; }
+:is(.backup-guide, .import-guide, .transfer-guide, .erase-guide) nav ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); list-style: none; padding: 0; gap: .25rem 1rem; }
+:is(.backup-guide, .import-guide, .transfer-guide, .erase-guide) nav a { display: block; height: 100%; box-sizing: border-box; padding: .7rem; background: var(--wash); border-radius: .45rem; }
 .backup-guide dt i {
   display: inline-block;
   vertical-align: middle;
@@ -68,15 +68,15 @@
   margin-right: .5rem;
   background: url("../images/v1.5/settings/backups/icons.png") calc(var(--action) * 100% / 3) center / 400% 100% no-repeat;
 }
-:is(.backup-guide, .import-guide, .transfer-guide) dt + dd { margin-block: .4rem 1rem; }
+:is(.backup-guide, .import-guide, .transfer-guide, .erase-guide) dt + dd { margin-block: .4rem 1rem; }
 .backup-guide .documentation-gallery, .backup-guide .documentation-figure { margin-inline: auto; }
 /* Match the scale of a 1050 px dialog within a 1290 px phone screenshot. */
 .backup-guide .documentation-gallery { --guide-crop-width: 260px; }
 .backup-guide .documentation-gallery:has(.documentation-figure:not(.documentation-crop)) {
   --gallery-image-width: var(--guide-phone-width);
 }
-:is(.backup-guide, .import-guide, .transfer-guide) .settings-topic { margin-block: 1rem; }
-:is(.backup-guide, .import-guide, .transfer-guide) .settings-topic ol { margin-top: 0; }
+:is(.backup-guide, .import-guide, .transfer-guide, .erase-guide) .settings-topic { margin-block: 1rem; }
+:is(.backup-guide, .import-guide, .transfer-guide, .erase-guide) .settings-topic ol { margin-top: 0; }
 .backup-guide table th:first-child { width: auto; }
 .backup-guide table td b { display: none; }
 @media (min-width: 720px) and (max-width: 1020px) {
@@ -122,11 +122,11 @@
 }
 /* Keep the restoration and import examples beside their instructions on tablets. */
 @media (min-width: 720px) and (max-width: 1020px) {
-  :is(#backup-restore ~ .settings-topic, .import-guide .settings-topic, .transfer-guide .settings-topic) {
+  :is(#backup-restore ~ .settings-topic, :is(.import-guide, .transfer-guide, .erase-guide) .settings-topic) {
     display: grid;
     grid-template-columns: minmax(0, min(40%, var(--guide-phone-width))) minmax(0, 1fr);
   }
-  :is(#backup-restore ~ .settings-topic, .import-guide .settings-topic, .transfer-guide .settings-topic) .documentation-figure { width: 100%; }
+  :is(#backup-restore ~ .settings-topic, :is(.import-guide, .transfer-guide, .erase-guide) .settings-topic) .documentation-figure { width: 100%; }
 }
 
 .import-sources { padding-inline-start: 1.25rem; }
@@ -165,7 +165,7 @@
   .guide-counts .count-detail td:last-child { padding-inline-start: 1.25rem; }
 }
 
-#settings-entry-transfer { scroll-margin-block-start: 3.45rem; }
+#settings-entry-transfer, #settings-entry-erase { scroll-margin-block-start: 3.45rem; }
 .transfer-role {
   display: block;
   color: var(--marker-blue);
@@ -207,3 +207,29 @@
   .transfer-guide .transfer-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .transfer-records { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
+
+.erase-guide { --guide-phone-width: 224px; }
+.erase-guide .documentation-warning { border-inline-start: .25rem solid #b42c24; }
+.erase-guide :is(#erase-confirm, a[href="#erase-confirm"]) { color: #96231c; }
+.erase-guide #erase-confirm {
+  padding: .65rem .85rem;
+  background: #fcebea;
+  border-radius: .45rem;
+}
+.erase-guide [data-erase-step="confirm"] dt:last-of-type { color: #96231c; }
+.erase-guide .erase-receipt { margin-bottom: 1rem; }
+.erase-receipt > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: .75rem;
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--line);
+}
+.erase-guide .erase-receipt dt + dd { margin: 0; }
+/* Focus short previews on the relevant controls. The link opens the entire capture. */
+.erase-guide .documentation-figure > a { overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+[data-erase-step="access"] .documentation-image { aspect-ratio: 1290 / 1950; object-fit: cover; object-position: top; }
+[data-erase-step="save"] .documentation-image,
+[data-erase-step="saved"] .documentation-image { aspect-ratio: 1125 / 1800; object-fit: cover; }
+[data-erase-step="success"] .documentation-image { aspect-ratio: 1125 / 1070; object-fit: cover; object-position: top; }
