@@ -92,6 +92,19 @@
 }
 
 .backup-guide #backup-confirmation + .settings-topic { --guide-crop-width: 252px; }
+.backup-guide #backup-log ~ .settings-topic { --guide-crop-width: 260px; }
+.backup-guide #backup-single + .settings-topic { --guide-crop-width: 180px; }
+/* Show the two header controls at a quarter of the original capture size. */
+.backup-guide :is(#backup-manage, #backup-safety)::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 28px;
+  height: 28px;
+  margin-inline-end: .4rem;
+  background: url("../images/v1.5/settings/history/collapsed.png") -224px -7px / 298.5px auto no-repeat;
+}
+.backup-guide #backup-safety::before { background-position-x: -259px; }
 .backup-guide .restore-legend { padding: 0; margin: .75rem 0; }
 .backup-guide .restore-legend li {
   display: flex;

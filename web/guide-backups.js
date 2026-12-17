@@ -4,7 +4,14 @@ const topics = [
   "overview", "full", "storage", "password", "accounts", "file", "qr", "notes",
   "restore", "unlock", "contents", "filters", "arrows", "all", "individual",
   "folders", "linked", "selection", "confirmation", "result", "present",
+  "log", "filtering", "single", "bulk", "manage", "safety",
 ];
+const historyImages = {
+  collapsed: [1194, 594], expanded: [1194, 972], "entry-menu": [600, 342, true],
+  "internal-only": [1194, 551], "external-only": [1194, 1350],
+  "select-none": [1194, 1224], "select-both": [1194, 1224],
+  "remove-entries": [1050, 1037, true], manage: [1050, 1367, true], safety: [1050, 925, true],
+};
 const restoreImages = {
   picker: [1125, 1040], unlock: [1125, 2150], contents: [1125, 2190],
   available: [1125, 2190], branch: [1125, 2056], cleared: [1125, 2160],
@@ -27,9 +34,11 @@ export function backupDocumentation(t, imageBase) {
   const paragraphs = (...keys) => keys.map(k => `<p>${text(k)}</p>`).join("");
   const warning = k => `<p class="documentation-note documentation-warning"><strong>${text(k)}</strong></p>`;
   const steps = (...keys) => `<ol>${keys.map(k => `<li>${text(k)}</li>`).join("")}</ol>`;
+  const options = (...keys) => `<dl>${keys.map(k =>
+    `<dt>${text(k)}</dt><dd>${text(k + ".detail")}</dd>`).join("")}</dl>`;
   const figure = key => {
-    const [width, height, cropped] = restoreImages[key] ?? illustrations[key];
-    const directory = restoreImages[key] ? "restore" : "backups";
+    const [width, height, cropped] = historyImages[key] ?? restoreImages[key] ?? illustrations[key];
+    const directory = historyImages[key] ? "history" : restoreImages[key] ? "restore" : "backups";
     return documentationFigure({
       url: `${imageBase}${directory}/${key}.png`, width, height, cropped,
       alt: text(`${key}.alt`), caption: text(`${key}.caption`),
@@ -148,6 +157,31 @@ export function backupDocumentation(t, imageBase) {
     ${back}
     ${heading("present")}
     ${beside("present", `<p><strong>${text("message")}</strong></p>` + paragraphs("normal","hidden","exit"))}
+    ${back}
+    ${heading("log")}
+    ${paragraphs("toggleLog","entryDetails")}
+    ${pair("collapsed","expanded")}
+    ${back}
+    ${heading("filtering")}
+    ${paragraphs("storageFilter","filterCount")}
+    ${pair("internal-only","external-only")}
+    ${back}
+    ${heading("single")}
+    ${beside("entry-menu", paragraphs("entryActions") +
+      `<p>${text("restoreEntry")} <a href="#backup-restore">${title("restore")}</a></p>` +
+      paragraphs("deleteEntry"))}
+    ${back}
+    ${heading("bulk")}
+    ${steps("selectEntries","selectionCount")}
+    ${pair("select-none","select-both")}
+    ${beside("remove-entries", options("historyOnly","removeFiles") +
+      warning("fileWarning") + paragraphs("confirmRemoval"))}
+    ${back}
+    ${heading("manage")}
+    ${beside("manage", paragraphs("gear") + options("setFolder","findBackups","addFiles"))}
+    ${back}
+    ${heading("safety")}
+    ${beside("safety", paragraphs("shield") + warning("safetyNotice"))}
     ${back}
     <a class="explore-back" href="#settings-index">${t("explore.settings.back-settings")}</a>
   </div>`;
