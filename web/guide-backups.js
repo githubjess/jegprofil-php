@@ -1,4 +1,4 @@
-import { documentationFigure } from "./guide-documentation.js";
+import { documentationCounts, documentationFigure } from "./guide-documentation.js";
 
 const topics = [
   "overview", "full", "storage", "password", "accounts", "file", "qr", "notes",
@@ -13,11 +13,11 @@ const historyImages = {
   "remove-entries": [1050, 1037, true], manage: [1050, 1367, true], safety: [1050, 925, true],
 };
 const restoreImages = {
-  picker: [1125, 1040], unlock: [1125, 2150], contents: [1125, 2190],
-  available: [1125, 2190], branch: [1125, 2056], cleared: [1125, 2160],
-  partial: [1125, 2190], account: [1125, 1915], card: [1125, 1957],
+  picker: [1125, 1040], unlock: [1125, 2150], contents: [1125, 1884],
+  available: [1125, 1905], branch: [1125, 1750], cleared: [1125, 1881],
+  partial: [1125, 1884], account: [1125, 1915], card: [1125, 1957],
   folders: [860, 711], parent: [780, 500], review: [1125, 1934],
-  confirmation: [885, 996, true], result: [1125, 2150], present: [945, 2047],
+  confirmation: [885, 996, true], result: [1125, 2150], present: [1290, 3156],
 };
 const illustrations = {
   overview: [1290, 3382], full: [1290, 2280], confirm: [1050, 1585, true],
@@ -117,6 +117,7 @@ export function backupDocumentation(t, imageBase) {
     ${beside("unlock", steps("checkFile","secret","inspect") + warning("warning"))}
     ${back}
     ${heading("contents")}
+    <p>${text("summary")} <a href="#backup-present">${title("present")}</a></p>
     ${beside("contents", paragraphs("compare") +
       legend(0, ["auth","esim","wifi","travel","personal"], [18,2,2,1,13]) +
       `<p><strong>${text("included")}</strong></p>${paragraphs("sum")}`)}
@@ -156,7 +157,12 @@ export function backupDocumentation(t, imageBase) {
     ${beside("result", paragraphs("outcome","breakdown","skipped","finish"))}
     ${back}
     ${heading("present")}
-    ${beside("present", `<p><strong>${text("message")}</strong></p>` + paragraphs("normal","hidden","exit"))}
+    ${beside("present", `<p><strong>${text("message")}</strong></p>` +
+      documentationCounts("backup-present", t, text, [
+        ["summaryAccounts", 23, "total"], ["summaryRepeated", 0], ["summaryExisting", 23], ["summaryNew", 0],
+        ["summaryCards", 30, "total"], ["summaryIdentical", 30], ["summaryMissing", 0], ["summaryNewIds", 0],
+        ["summaryEligible", 0, "total"],
+      ]) + paragraphs("normal","hidden","exit"))}
     ${back}
     ${heading("log")}
     ${paragraphs("toggleLog","entryDetails")}

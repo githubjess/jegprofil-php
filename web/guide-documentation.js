@@ -45,6 +45,17 @@ export function documentationFigure({ caption, cropped = false, ...image }) {
   </figure>`;
 }
 
+// Keep the app's nested counters distinct from totals in both summary tables.
+export function documentationCounts(id, t, text, rows) {
+  const header = key => t(`explore.settings.entry.backups.${key}`);
+  return `<table class="guide-counts" aria-labelledby="${id}">
+    <thead><tr>${["label", "value", "meaning"].map(k => `<th scope="col">${header(k)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([key, count, level = "detail"]) => `<tr class="count-${level}">
+      <th scope="row">${text(key)}</th><td>${count}</td><td>${text(key + ".detail")}</td>
+    </tr>`).join("")}</tbody>
+  </table>`;
+}
+
 // Show each icon at half size around its centre on a 1290 px phone capture.
 export function documentationCardActions(source, icons, text) {
   return `<dl class="perspective-actions">
