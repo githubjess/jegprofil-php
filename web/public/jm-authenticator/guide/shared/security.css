@@ -58,8 +58,8 @@
   .security-guide .settings-topic table { clear: both; }
 }
 
-:is(.backup-guide, .import-guide) nav ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); list-style: none; padding: 0; gap: .25rem 1rem; }
-:is(.backup-guide, .import-guide) nav a { display: block; height: 100%; box-sizing: border-box; padding: .7rem; background: var(--wash); border-radius: .45rem; }
+:is(.backup-guide, .import-guide, .transfer-guide) nav ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); list-style: none; padding: 0; gap: .25rem 1rem; }
+:is(.backup-guide, .import-guide, .transfer-guide) nav a { display: block; height: 100%; box-sizing: border-box; padding: .7rem; background: var(--wash); border-radius: .45rem; }
 .backup-guide dt i {
   display: inline-block;
   vertical-align: middle;
@@ -68,15 +68,15 @@
   margin-right: .5rem;
   background: url("../images/v1.5/settings/backups/icons.png") calc(var(--action) * 100% / 3) center / 400% 100% no-repeat;
 }
-:is(.backup-guide, .import-guide) dt + dd { margin-block: .4rem 1rem; }
+:is(.backup-guide, .import-guide, .transfer-guide) dt + dd { margin-block: .4rem 1rem; }
 .backup-guide .documentation-gallery, .backup-guide .documentation-figure { margin-inline: auto; }
 /* Match the scale of a 1050 px dialog within a 1290 px phone screenshot. */
 .backup-guide .documentation-gallery { --guide-crop-width: 260px; }
 .backup-guide .documentation-gallery:has(.documentation-figure:not(.documentation-crop)) {
   --gallery-image-width: var(--guide-phone-width);
 }
-:is(.backup-guide, .import-guide) .settings-topic { margin-block: 1rem; }
-:is(.backup-guide, .import-guide) .settings-topic ol { margin-top: 0; }
+:is(.backup-guide, .import-guide, .transfer-guide) .settings-topic { margin-block: 1rem; }
+:is(.backup-guide, .import-guide, .transfer-guide) .settings-topic ol { margin-top: 0; }
 .backup-guide table th:first-child { width: auto; }
 .backup-guide table td b { display: none; }
 @media (min-width: 720px) and (max-width: 1020px) {
@@ -122,11 +122,11 @@
 }
 /* Keep the restoration and import examples beside their instructions on tablets. */
 @media (min-width: 720px) and (max-width: 1020px) {
-  :is(#backup-restore ~ .settings-topic, .import-guide .settings-topic) {
+  :is(#backup-restore ~ .settings-topic, .import-guide .settings-topic, .transfer-guide .settings-topic) {
     display: grid;
     grid-template-columns: minmax(0, min(40%, var(--guide-phone-width))) minmax(0, 1fr);
   }
-  :is(#backup-restore ~ .settings-topic, .import-guide .settings-topic) .documentation-figure { width: 100%; }
+  :is(#backup-restore ~ .settings-topic, .import-guide .settings-topic, .transfer-guide .settings-topic) .documentation-figure { width: 100%; }
 }
 
 .import-sources { padding-inline-start: 1.25rem; }
@@ -148,4 +148,35 @@
   }
   .guide-counts td:last-child { grid-column: 1 / -1; padding-top: .15rem; }
   .guide-counts .count-detail td:last-child { padding-inline-start: 1.25rem; }
+}
+
+#settings-entry-transfer { scroll-margin-block-start: 3.45rem; }
+.transfer-role {
+  display: block;
+  color: var(--marker-blue);
+  border-inline-start: .22rem solid currentColor;
+  padding-inline-start: .5rem;
+  margin-bottom: .6rem;
+}
+.transfer-role.receiver { color: var(--accent); }
+.transfer-pair {
+  --gallery-image-width: var(--guide-phone-width);
+  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.transfer-pair > div { width: 100%; max-width: var(--guide-phone-width); margin-inline: auto; }
+.transfer-pair .documentation-figure { float: none; width: 100%; margin: 0; }
+.transfer-pair figcaption { font-size: 1rem; color: var(--ink); line-height: 1.55; }
+.transfer-pair .documentation-crop > a { width: 75%; margin-inline: auto; }
+.transfer-guide .transfer-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-block: 1rem;
+}
+.transfer-totals > div { display: flex; flex-direction: column; padding: .8rem; background: var(--wash); border-radius: .45rem; }
+.transfer-guide .transfer-totals dd { font-size: 1.4rem; margin: auto 0 0; padding-top: .25rem; }
+@media (max-width: 719px) {
+  .transfer-pair { grid-template-columns: minmax(0, 1fr); }
+  .transfer-guide .transfer-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
