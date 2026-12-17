@@ -137,6 +137,41 @@ function userGuideDocumentation(label, imageBase) {
   </div>`;
 }
 
+function shareDocumentation(text, imageBase) {
+  const label = key => text(`entry.share.${key}`);
+  return `<h6 id="share-access" tabindex="-1">14.1 · ${label("access")}</h6>
+    <div class="settings-topic">
+      <div>
+        <p><strong>${text("name")} → ${text("group.about")} → ${label("name")}</strong></p>
+        <p>${label("open")}</p>
+      </div>
+      <figure class="documentation-figure">
+        ${documentationImageLink({ url: `${imageBase}about.png`, width: 1290, height: 2796, alt: label("alt") })}
+      </figure>
+    </div>
+    <h6 id="share-app" tabindex="-1">14.2 · ${label("recommend")}</h6>
+    <div class="settings-topic">
+      <div>
+        <p>${label("description")}</p>
+        <p>${label("options")}</p>
+        <p>${label("destination")}</p>
+        <dl>
+          <dt>iOS</dt><dd>${text("entry.user-guide.name")}</dd>
+          <dt>Android</dt><dd>Google Play</dd>
+          <dt>Huawei</dt><dd>AppGallery</dd>
+        </dl>
+        <details>
+          <summary>${label("preview")}</summary>
+          <blockquote>${label("message")}</blockquote>
+        </details>
+        <p class="documentation-note">${label("privacy")}</p>
+      </div>
+      ${documentationFigure({ url: `${imageBase}share-ios.png`, width: 1290, height: 2796,
+        alt: label("ios.alt"), caption: label("ios.caption") })}
+    </div>
+    <a class="explore-back" href="#settings-index">↑ ${text("back-settings")}</a>`;
+}
+
 // Coordinates in the published composite, beside the original row icons.
 const groups = [
   ["general", [["language", 517], ["appearance", 767], ["autofill", 1016], ["organisation", 1265]]],
@@ -214,10 +249,11 @@ export function settingsDocumentation(t, guideUrl, badge) {
     </div>
     ${aboutDetail(entries[11], whatsNewDocumentation)}
     ${aboutDetail(entries[12], userGuideDocumentation)}
+    ${section(entries[13], shareDocumentation(text, imageBase))}
     <div class="explore-controls documentation-layout">
       <div class="settings-guide-side">
         <div class="settings-details">
-          ${entries.slice(13).map(detail).join("")}
+          ${entries.slice(14).map(detail).join("")}
           <a class="explore-back" href="#settings-index" hidden>${text("back-settings")}</a>
         </div>
         <nav class="explore-index settings-index" id="settings-index" aria-labelledby="settings-index-title">

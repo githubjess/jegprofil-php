@@ -279,3 +279,43 @@
 @media (min-width: 761px) {
   #settings-entry-whats-new, #settings-entry-user-guide { scroll-margin-block-start: 2.25rem; }
 }
+
+#settings-entry-share { --guide-phone-width: 280px; }
+#settings-entry-share h5 { flex-wrap: nowrap; }
+#settings-entry-share h6 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin: 1.25rem 0 .75rem;
+  scroll-margin-block-start: 5rem;
+}
+#settings-entry-share dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .25rem 1rem;
+  margin: 0;
+}
+#settings-entry-share dt { font-weight: 650; }
+#settings-entry-share dd { margin: 0; }
+#settings-entry-share details { margin: .35rem 0 .7rem; }
+#settings-entry-share summary { cursor: pointer; color: var(--accent); padding-block: .65rem; }
+#settings-entry-share blockquote {
+  white-space: pre-line;
+  margin: .3rem 0 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--line);
+}
+#settings-entry-share figcaption { text-align: center; }
+/* Frame the Share App row and the native sheet. Both links open the same safe images. */
+#share-access + .settings-topic .documentation-image {
+  aspect-ratio: 1290 / 252;
+  object-fit: cover;
+  object-position: center 63.09%;
+}
+#share-app + .settings-topic .documentation-image {
+  aspect-ratio: 1290 / 1821;
+  object-fit: cover;
+  object-position: bottom;
+}
+@media (min-width: 761px) {
+  #settings-entry-share { scroll-margin-block-start: 2.25rem; }
+}
