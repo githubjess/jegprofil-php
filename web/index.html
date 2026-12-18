@@ -59,16 +59,10 @@
             <a class="jm-guide-action" href="/jm-authenticator/guide/" data-i18n="nav.guide">User Guide</a>
           </div>
 
-          <figure class="jm-preview" data-i18n-aria-label="a11y.preview" aria-label="JM Authenticator on iPhone, with anonymized demo account labels.">
-            <div class="jm-preview-orbit" aria-hidden="true"></div>
-            <div class="jm-preview-stage">
-              <div class="jm-phone jm-phone-gallery">
-                <img class="jm-screen" src="/jm-authenticator/guide/images/codes-grid.png" data-i18n-alt="a11y.gallery" alt="JM Authenticator Gallery view, showing a grid of account icons with demo account labels." width="720" height="1560" />
-              </div>
-              <div class="jm-phone jm-phone-list">
-                <img class="jm-screen" src="/jm-authenticator/guide/images/codes-list.png" data-i18n-alt="a11y.list" alt="JM Authenticator List view, showing account cards, hidden codes and countdown timers with demo account labels." width="720" height="1560" />
-              </div>
-            </div>
+          <figure class="jm-preview">
+            <img class="jm-preview-image" src="/jm-authenticator/screenshots/JM-Home.png"
+              width="2896" height="2172" fetchpriority="high"
+              data-i18n-alt="a11y.preview" alt="Three overlapping iPhones show the Personal Cards folder tree on the left, the JM Authenticator welcome screen in the center and the Icon Studio library on the right." />
             <figcaption data-i18n="preview.caption">JM Authenticator on iPhone · Demo account labels</figcaption>
           </figure>
         </div>
@@ -83,37 +77,62 @@
           <article class="jm-feature">
             <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 10 4v8c0 7-10 14-10 14S6 22 6 15V7z"/><path d="m11 15 3.5 3.5L21 12"/></svg></div>
             <h3 data-i18n="features.offline.title">Five offline code methods</h3>
-            <p data-i18n="features.offline.description">Use TOTP, HOTP, Steam Guard, Yandex OTP and mOTP. Add accounts by camera, image, file or manual setup key.</p>
-          </article>
-          <article class="jm-feature">
-            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10 14V9a6 6 0 0 1 12 0v5M16 20v3"/></svg></div>
-            <h3 data-i18n="features.backup.title">Encrypted recovery</h3>
-            <p data-i18n="features.backup.description">Create encrypted account, Notebook or vault backups and review their history. Restore V1.3 backups in V1.3.</p>
-          </article>
-          <article class="jm-feature">
-            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h22m-6-6 6 6-6 6M27 22H5m6-6-6 6 6 6"/></svg></div>
-            <h3 data-i18n="features.transfer.title">Import and transfer</h3>
-            <p data-i18n="features.transfer.description">Automatic and dedicated imports support Google Authenticator, 2FAS, Ente, Aegis, Bitwarden, Keya, OTP Auth, Proton Authenticator and Stratum formats. Export accounts by QR or encrypted file.</p>
+            <p data-i18n="features.offline.description">Generate TOTP, HOTP, Steam Guard, Yandex OTP and mOTP codes offline. Scan a QR code, open an image from Photos or Files, or enter a setup key. On iOS 18+ and iPadOS 18+, Discover Websites suggests sites for TOTP AutoFill. You confirm each link.</p>
           </article>
           <article class="jm-feature">
             <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="9" height="9" rx="2.5"/><rect x="19" y="4" width="9" height="9" rx="2.5"/><rect x="4" y="19" width="9" height="9" rx="2.5"/><path d="M23.5 19v9M19 23.5h9"/></svg></div>
-            <h3 data-i18n="features.icons.title">Organize it your way</h3>
-            <p data-i18n="features.icons.description">Use Standard or Grouped organization, Grid or List layouts, categories, tags, favorites, search, sorting and drag-and-drop. Icon Studio includes a large library and personal images.</p>
+            <h3 data-i18n="features.views.title">Five Home views</h3>
+            <p data-i18n="features.views.description">Switch between Perspective View, Classic Stack, Grouped List, Secure Notes and Standard List. Show authenticator and QR codes, personal data, both or neither. Each supported view remembers your choice separately.</p>
           </article>
           <article class="jm-feature">
-            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H7a3 3 0 0 0-3 3v4M21 4h4a3 3 0 0 1 3 3v4M28 21v4a3 3 0 0 1-3 3h-4M11 28H7a3 3 0 0 1-3-3v-4M11 11v3M21 11v3M16 14v4h-2M11 21c3 3 7 3 10 0"/></svg></div>
-            <h3 data-i18n="features.lock.title">JM Secure Notebook</h3>
-            <p data-i18n="features.lock.description">Keep Personal Cards and account-linked Secure Cards with credential sections, custom fields, formatted descriptions, payment cards, PINs and banking information.</p>
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9"/><path d="m20 20 8 8"/></svg></div>
+            <h3 data-i18n="features.search.title">Find the right record</h3>
+            <p data-i18n="features.search.description">Search by name, email or network. Filter by tags, sort by name or username, pin favorites or drag accounts into order. Create categories, check match counts and tap for help. The total counts every record. Secure Notes has its own search and filters.</p>
           </article>
           <article class="jm-feature">
             <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 8 9 1.3-6.5 6.3L24 28l-8-4.4L8 28l1.5-9.4L3 12.3l9-1.3z"/></svg></div>
-            <h3 data-i18n="features.favorites.title">Lens, eSIM and Wi-Fi</h3>
-            <p data-i18n="features.favorites.description">Recognize payment-card details locally with JM Secure Lens. Preserve eSIM activation and Wi-Fi access credentials as encrypted, organized records with offline QR retrieval.</p>
+            <h3 data-i18n="features.appearance.title">Make it yours</h3>
+            <p data-i18n="features.appearance.description">Choose the app’s appearance and accent color separately. Customize card backgrounds by view with colors or gradients. Pick from the large Icon Studio library or crop, resize and position your own images. My Icons automatically saves them for reuse.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3 3 0 0 1 3-3h7l3 4h10a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM3 14h26"/></svg></div>
+            <h3 data-i18n="features.notebook.title">JM Secure Notebook</h3>
+            <p data-i18n="features.notebook.description">Drag and drop Personal Cards and folders into a tree up to eight levels deep. Link a Secure Card to several accounts and group details in Additional Info Cards. Use credential sections, custom fields and formatted notes for logins, PINs and bank details. JM Secure Lens reads payment card details on your device.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H7a3 3 0 0 0-3 3v4M21 4h4a3 3 0 0 1 3 3v4M28 21v4a3 3 0 0 1-3 3h-4M11 28H7a3 3 0 0 1-3-3v-4M11 11v3M21 11v3M16 14v4h-2M11 21c3 3 7 3 10 0"/></svg></div>
+            <h3 data-i18n="features.travel.title">QR codes for travel</h3>
+            <p data-i18n="features.travel.description">Save eSIM activation details and Wi-Fi credentials in encrypted records. Scan supported Border Entry QR Codes from your travel documents or import a saved image. Organize your codes by category and display them offline, even at a checkpoint.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23v3a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-3M10 4v16m-5-5 5 5 5-5m7 5V4m-5 5 5-5 5 5"/></svg></div>
+            <h3 data-i18n="features.imports.title">Import and export</h3>
+            <p data-i18n="features.imports.description">The app recognizes files from 2FAS, Ente, Aegis, Bitwarden, Keya, OTP Auth, Proton Authenticator and Stratum automatically. You can also pick a source. Scan Google Authenticator migration QR codes. Review and select accounts to import. Export by encrypted file or QR code for supported accounts.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h22m-6-6 6 6-6 6M27 22H5m6-6-6 6 6 6"/></svg></div>
+            <h3 data-i18n="features.transfer.title">JM Secure Transfer</h3>
+            <p data-i18n="features.transfer.description">Pair devices over local Wi-Fi or Bluetooth LE and compare the security codes. Choose what to send over the encrypted connection. On the receiving device, expand folders and categories to select what to import. Existing records stay intact and exact duplicates are skipped.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="8" rx="11" ry="5"/><path d="M5 8v16c0 2.8 5 5 11 5s11-2.2 11-5V8M5 16c0 2.8 5 5 11 5s11-2.2 11-5"/></svg></div>
+            <h3 data-i18n="features.backup.title">Encrypted backups</h3>
+            <p data-i18n="features.backup.description">Back up selected accounts, Secure Notes or the whole vault. Browse the backup tree to restore a category, folder, account or Secure Card. Full JM Secure Vault backups also save supported preferences, including Home views, visibility, backgrounds and accent color.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6v7h7M4 13a12 12 0 1 1 1 9M16 9v8l5 3"/></svg></div>
+            <h3 data-i18n="features.history.title">Backup History</h3>
+            <p data-i18n="features.history.description">Choose a location for JM BACKUPS. Future backups use it automatically. After an import or restore, you can move the file there or copy it if moving is unavailable. Remove history entries separately from files. Deletion reports list removed and missing files.</p>
+          </article>
+          <article class="jm-feature">
+            <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="20" height="14" rx="3"/><path d="M10 14V9a6 6 0 0 1 12 0v5M16 20v3"/></svg></div>
+            <h3 data-i18n="features.security.title">App lock and privacy</h3>
+            <p data-i18n="features.security.description">Unlock with your device passcode or supported biometrics. Set the app to lock after inactivity or on return. Hide codes by default and copy without revealing them. Screen and clipboard protections help keep codes private. Before erasing local data, you can create and verify an encrypted backup.</p>
           </article>
           <article class="jm-feature">
             <div class="jm-feature-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24M7 8.5a20 20 0 0 0 18 0M7 23.5a20 20 0 0 1 18 0"/></svg></div>
-            <h3 data-i18n="features.languages.title">Private by design</h3>
-            <p data-i18n="features.languages.description">Local secure storage, app lock, device authentication, screen privacy and protected clipboard handling—with no JM account, analytics, ads or tracking. Available in nine languages.</p>
+            <h3 data-i18n="features.help.title">Language and help</h3>
+            <p data-i18n="features.help.description">Store data securely on your device without a JM account, ads, analytics, tracking or automatic cloud sync. Choose from nine languages, skip or replay the welcome animation, read What’s New and open the guide or privacy policy. Check the version and licenses, share the app link or rate it where available.</p>
           </article>
         </div>
       </section>
