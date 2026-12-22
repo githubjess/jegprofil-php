@@ -107,6 +107,9 @@ export default defineConfig(({ command }) => ({
               "/jm-authenticator/support/index.html",
             );
           }
+          if (req.url?.split("?")[0] === "/jm-notes/guide/") {
+            req.url = req.url.replace("/jm-notes/guide/", "/jm-notes/guide/index.html");
+          }
           if (req.url?.split("?")[0] === "/privacy/") {
             req.url = req.url.replace("/privacy/", "/privacy/index.html");
           }

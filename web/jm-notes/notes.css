@@ -10,11 +10,11 @@
   background: radial-gradient(ellipse at 83% 75%, #ffdfac 0%, transparent 43%),
     linear-gradient(110deg, #f3f8ff, #f8fbff 42%, #fff8eb 88%);
 }
-.jm-notes .jm-hero-inner { grid-template-columns: 1.08fr 1fr; gap: 24px; padding-block: 42px; }
+.jm-notes .jm-hero-inner { grid-template-columns: 1.08fr 1fr; gap: 24px; padding-block: 42px 80px; }
 .jm-notes .jm-eyebrow > span { background: #f39925; width: 9px; height: 9px; }
 .jm-notes .jm-eyebrow { margin-bottom: 14px; }
 .jm-home.jm-notes h1 { font-size: clamp(52px, 5.6vw, 78px); line-height: 1.08; letter-spacing: -.05em; margin-bottom: 10px; }
-.jm-notes .jm-tagline { color: var(--jm-violet); font-size: clamp(27px, 3vw, 40px); margin-bottom: 20px; }
+.jm-notes .jm-tagline { color: var(--jm-violet); font-size: clamp(27px, 3vw, 40px); margin-bottom: 20px; text-wrap: balance; }
 .jm-notes .jm-description { font-size: 18px; line-height: 1.65; max-width: 485px; margin-bottom: 30px; }
 .notes-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 24px; }
 .jm-notes .notes-actions a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--jm-violet); }
@@ -61,6 +61,8 @@
 .jm-preview .notes-folder { top: 7%; right: 9%; transform: rotate(10deg); }
 .jm-preview .notes-qr { left: 10%; bottom: 8%; transform: rotate(8deg); }
 .jm-preview .notes-bell { right: 5%; bottom: 18%; transform: rotate(-9deg); }
+/* Align the calendar with the other four tiles on the orbit, even on narrow screens. */
+.jm-preview .notes-planner { --icon: #c13d68; left: 50%; bottom: min(-14%, calc(-5% - 20px)); transform: translateX(-50%) rotate(5deg); }
 .jm-notes .jm-features { padding-block: 52px 64px; }
 .jm-notes .jm-feature { background: #fff; border-color: #dee6f0; box-shadow: 0 4px 14px #132e5106; }
 .jm-notes .jm-feature-grid .jm-feature .jm-feature-icon { background: var(--tint); color: var(--icon); }
@@ -81,7 +83,7 @@
 }
 @media (max-width: 760px) {
   .jm-notes .jm-hero-inner, .notes-protection .jm-container { grid-template-columns: minmax(0, 1fr); }
-  .jm-notes .jm-hero-inner { padding-block: 36px 24px; gap: 20px; }
+  .jm-notes .jm-hero-inner { padding-block: 36px 60px; gap: 20px; }
   .jm-notes .jm-hero::before { background: radial-gradient(ellipse at 76% 88%, #ffe1b3, transparent 53%), linear-gradient(#f3f8ff, #fffaf0); }
   .jm-notes .jm-preview { max-width: 360px; }
   .jm-notes .jm-tagline { letter-spacing: -.8px; margin-bottom: 12px; }
@@ -96,6 +98,7 @@
   .jm-notes .jm-header .jm-nav a[aria-current] { padding-inline: 0; }
   .jm-notes .jm-header .jm-nav a[aria-current]::before { inset-inline: -7px; }
   .jm-notes .jm-hero-copy { text-align: center; }
+  .jm-notes .jm-description { text-wrap: balance; }
   .jm-notes .jm-eyebrow, .notes-actions { justify-content: center; }
   .jm-notes .jm-eyebrow { font-size: 10px; letter-spacing: 1.3px; }
   .notes-actions { flex-direction: column; }
