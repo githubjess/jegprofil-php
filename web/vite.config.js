@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { resolve, sep } from "node:path";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { guideFiles, guideMiddleware, interactiveGuideStylesheet } from "./guide-pages.js";
+import { notesGuideFiles, notesGuideMiddleware } from "./jm-notes/guide/pages.js";
 import { deploymentFiles } from "./deployment-files.js";
 
 const publicRoot = new URL("./public/", import.meta.url);
@@ -73,7 +74,7 @@ export default defineConfig(({ command }) => ({
         for (const { path, bytes } of productionAssets()) {
           this.emitFile({ type: "asset", fileName: path, source: bytes });
         }
-        for (const { path, html } of guideFiles()) {
+        for (const { path, html } of [...guideFiles(), ...notesGuideFiles()]) {
           this.emitFile({ type: "asset", fileName: path, source: html });
         }
         this.emitFile({ type: "asset", fileName: interactiveGuideStylesheet.path, source: interactiveGuideStylesheet.css });
@@ -91,6 +92,7 @@ export default defineConfig(({ command }) => ({
       apply: "serve",
       configureServer(server) {
         server.middlewares.use(guideMiddleware);
+        server.middlewares.use(notesGuideMiddleware);
         // Vite's public-file middleware does not resolve directory index pages.
         server.middlewares.use((req, _res, next) => {
           if (req.url?.split("?")[0] === "/jm-authenticator/navigation.js") {

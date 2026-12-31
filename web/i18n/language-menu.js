@@ -33,7 +33,9 @@ const flags = {
 
 const checkIcon = '<svg class="jm-lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
-function flag(code) {
+export { checkIcon };
+
+export function flag(code) {
   return `<span class="jm-lang-flag" aria-hidden="true">${flags[code]?.() ?? ""}</span>`;
 }
 
