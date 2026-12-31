@@ -57,6 +57,13 @@
 .notes-qr { --icon: #087c78; --tint: #ddf7f3; }
 .notes-folder { --icon: #bc6806; --tint: #fff2d6; }
 .notes-bell { --icon: #7954c5; --tint: #f1ebff; }
+.jm-preview .notes-edit {
+  --icon: #e36310;
+  left: 50%;
+  top: -6%;
+  transform: translateX(-50%) rotate(-5deg);
+}
+.jm-notes .jm-preview .notes-edit svg { width: 59%; }
 .jm-preview .notes-wifi { left: 7%; top: 16%; transform: rotate(-10deg); }
 .jm-preview .notes-folder { top: 7%; right: 9%; transform: rotate(10deg); }
 .jm-preview .notes-qr { left: 10%; bottom: 8%; transform: rotate(8deg); }
