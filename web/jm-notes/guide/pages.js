@@ -1,3 +1,4 @@
+import { customization } from "./customization.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { languages } from "../../guide-pages.js";
@@ -23,9 +24,9 @@ const phoneKeys = [
 const tabletKeys = [
   "navigation", "month", "plannerAddTask", "plannerAddTodo", "quickReminderAdd",
   "stackCardBackground", "globalSearchGuideTitle", "homeFocusMode", "selected",
-  "plannerToday", "plannerWeek", "clock", "plannerPastEntries", "linked", "empty",
+  "plannerToday", "plannerWeek", "clock", "plannerPastEntries", "linked", "empty", "settingsTitle",
 ];
-const tabletOrder = [6, 11, 17, 18, 19, 5, 4, 12, 15, 8, 9, 10, 13, 14, 16];
+const tabletOrder = [6, 11, 17, 18, 19, 5, 4, 12, 15, 8, 9, 10, 13, 14, 16, 3];
 
 const chapters = [
   {
@@ -54,7 +55,7 @@ const chapters = [
       ["plannerAnytime", "plannerUnplanned", "globalSearchOpenInPlanner", "plannerFixed"],
     ],
     notes: ["plannerUndatedHint", "plannerFixedHelp"],
-    captions: ["plannerReschedule", "homeCompact", "homeFocusMode", "plannerUndatedTitle"],
+    captions: ["plannerTitle", "homeCompact", "homeFocusMode", "plannerUndatedTitle"],
   },
   {
     paths: [
@@ -72,7 +73,7 @@ const chapters = [
       ["plannerAnytime", "plannerUnplanned"],
     ],
     notes: ["plannerLinkedImpact"],
-    captions: ["homeTodos", "plannerAddTodo", "linked"],
+    captions: ["plannerTitle", "plannerAddTodo", "homeTodos"],
   },
   {
     paths: [
@@ -80,8 +81,8 @@ const chapters = [
       ["plannerEdit", "quickReminderEditorTitle", "organizationApply"],
       ["snoozeLabel", "followUpAlerts"],
     ],
-    notes: ["reminderRepeatGuide", "snoozeGuide"],
-    captions: ["quickReminderAdd", "reminderRepeatTitle", "repeatExtras", "snoozeLabel", "followUpAlerts"],
+    notes: ["reminderRepeatGuide", "snoozeTimes", "snoozeGuide"],
+    captions: ["quickReminderAdd", "reminderRepeatTitle", "repeatExtras", "quickReminderAdd", "quickReminderEditorTitle", "snoozeLabel"],
   },
   {
     paths: [
@@ -90,7 +91,7 @@ const chapters = [
       ["qStartTime", "plannerDuration"],
     ],
     notes: ["qStart", "qScheduleGuide", "qPrivacy", "qFinish"],
-    captions: ["qEntry", "plannerTaskKind", "qAccept", "organizationApply"],
+    captions: ["qEntry", "plannerTaskKind", "plannerAddTask", "plannerTitle"],
   },
   {
     paths: [
@@ -126,17 +127,9 @@ const chapters = [
       ["globalSearchOpenQRCode", "globalSearchOpenTicketPass", "globalSearchOpenAttachment"],
     ],
     notes: ["globalSearchGuide"],
-    captions: ["globalSearchSearch", "globalSearchOpenPersonalCard", "secureNotebookViewCards", "globalSearchOpenInPlanner", "plannerAlarm"],
+    captions: ["globalSearchSearch", "globalSearchOpenPersonalCard", "secureNotebookViewCards", "globalSearchOpenInPlanner", "plannerUndatedTitle"],
   },
-  {
-    paths: [
-      ["settingsTitle", "languageSettingTitle", "appearanceTitle"],
-      ["stackCardBackground", "iconStudioTitle", "plannerTitle", "plannerIntervalTitle"],
-      ["homeCompact", "plannerReschedule", "homeNormalMode", "homeFocusMode"],
-    ],
-    notes: ["plannerIntervalNote"],
-    captions: ["settingsTitle", "appearanceTitle", "plannerIntervalTitle"],
-  },
+  null,
   {
     paths: [
       ["settingsTitle", "securityTitle", "securityAppLockTitle", "accountsLockNow"],
@@ -144,7 +137,7 @@ const chapters = [
       ["securityAppLockTitle"],
     ],
     notes: ["securityAppLockLimitations", "securityDeviceAuthenticationAdvice", "securityClipboardWarning"],
-    captions: ["securityTitle"],
+    captions: ["securityTitle", "securityAppLockTitle"],
   },
   {
     paths: [
@@ -153,25 +146,26 @@ const chapters = [
       ["settingsBackupsRestoresLabel"],
     ],
     notes: ["backupPasswordWarning", "restoreSelectionAdvice", "backupHistoryWarning"],
-    captions: ["settingsBackupsRestoresLabel", "backupCreateNew", "backupRestoreFile"],
+    captions: ["settingsBackupsRestoresLabel", "backupCreateNew", "backupSelectFile"],
   },
   {
     paths: [
       ["settingsTitle", "secureTransferTitle", "secureTransferSend", "secureTransferReceive"],
-      ["secureTransferEverything", "secureTransferGenerate"],
-      ["cancel"],
+      ["secureTransferGenerate", "secureTransferAuthoriseAndSend", "secureTransferImport"],
+      ["cancel", "secureTransferDiscard"],
     ],
-    notes: ["secureTransferCompare", "qTransferScope", "secureTransferOriginalPreserved", "secureTransferInterrupted"],
-    captions: ["secureTransferTitle", "secureTransferSend"],
+    notes: ["secureTransferCompare", "qTransferScope", "secureTransferAppointmentDetails", "secureTransferPairingExpired", "secureTransferOriginalPreserved", "secureTransferInterrupted"],
+    captions: ["secureTransferTitle", "secureTransferSend", "secureTransferScan", "settingsTitle", "secureTransferLimitedScope", "secureTransferWifi", "secureTransferImport", "recordsDeselectAll", "secureTransferDiscard", "secureTransferWifiRetry"],
   },
   {
     paths: [
-      ["settingsTitle", "settingsAboutSection", "aboutTitle", "userGuideTitle"],
+      ["settingsTitle", "settingsAboutSection", "aboutTitle", "userGuideTitle", "whatsNewTitle"],
       ["securityTitle", "plannerTitle", "globalSearchSearchIn"],
       ["contact"],
+      ["settingsRateApp"],
     ],
     notes: ["aboutRecoveryAdvice"],
-    captions: ["aboutTitle", "userGuideTitle"],
+    captions: ["aboutTitle", "userGuideTitle", "ratingUnavailable", "whatsNewTitle", "settingsRateApp"],
   },
 ];
 
@@ -179,7 +173,7 @@ function annotation(image, controls, phone) {
   const { width, height, points } = image;
   const margin = phone ? 30 : 52;
   const lines = points.map(([x, y, tx, ty], index) => {
-    const radius = phone ? 9 : (index === 10 || index === 11 ? 12 : 18);
+    const radius = phone ? 9 : (index === 10 || index === 11 ? 12 : 17);
     const angle = Math.atan2(ty - y, tx - x);
     const length = Math.hypot(tx - x, ty - y);
     const arrow = Math.min(phone ? 4 : 7, length - radius);
@@ -210,11 +204,12 @@ function homePage(locale, group, phone) {
     `<li id="${c.id}" tabindex="-1" value="${c.number}"><h3><span class="number">${c.number}</span>${escape(c.name)}</h3><p>${escape(c.text)}</p></li>`).join("")}</ol>`;
   const image = group.gallery[1].find(item => item.points);
   const title = controls.map(c => c.name).join(" · ");
-  const screenshot = `<div class="annotated ${phone ? "phone" : "tablet"}-annotation">
-    <img width="${image.width}" height="${image.height}" src="${base}images/${image.path}" alt="${escape(locale.devices[image.profile] + " · " + title)}">
+  const screenshot = `<div class="annotation-frame" tabindex="0" role="region" aria-label="${escape(ui.gallery)}">
+    <div class="annotated ${phone ? "phone" : "tablet"}-annotation">
+    <img width="${image.width}" height="${image.height}" src="${imageUrl(image)}" alt="${escape(locale.devices[image.profile] + " · " + title)}">
     ${annotation(image, controls, phone)}
-    <a class="full-size" href="${base}images/${image.path}">${escape(ui.open)}</a>
-  </div>`;
+    <a class="full-size" href="${imageUrl(image)}">${escape(ui.open)}</a>
+  </div></div>`;
   const body = phone
     ? `<div class="example-layout">${screenshot}${legend(controls, "")}</div>`
     : `<div class="tablet-side-layout">${legend(controls.filter(c => c.number < 15 && c.number % 2), "tablet-side-cards")}${screenshot}</div>
@@ -222,22 +217,35 @@ function homePage(locale, group, phone) {
   return `<p class="muted">${escape(ui.follow)}</p>${body}`;
 }
 
+function imageUrl(image) {
+  return `${base}images/${image.path}?v=${image.hash}`;
+}
+
 function gallery(locale, images) {
   if (!images) return "";
   return `<details class="gallery"><summary>${escape(locale.ui.gallery)}</summary>
-    <ul>${images.map(image => `<li><a href="${base}images/${image.path}">
-      ${escape(locale.devices[image.profile])} · ${image.width} × ${image.height}
+    <ul>${images.map(image => `<li><a href="${imageUrl(image)}">
+      ${escape(locale.devices[image.profile])} · ${image.width * image.dpr} × ${image.height * image.dpr}
     </a></li>`).join("")}</ul></details>`;
 }
 
-function stepMarker(image, caption) {
+function stepMarker(image, caption, id = `step-${image.step}`) {
   if (!image.target) return "";
   const [x, y, width, height] = image.target;
-  const left = x + width / 2 < image.width / 2;
-  const centerY = 100 * (y + height / 2) / image.height;
-  const edge = left ? x : image.width - x - width;
-  const end = edge + Math.min(width * .15, 8);
-  return `<a class="marker ${left ? "left" : "right"}" style="--y:${centerY}%;--distance:${100 * end / image.width}cqw" href="#step-${image.step}" aria-label="${image.step}. ${caption}">
+  const display = image.detail ?? image;
+  if (id === "settings-overview" || id === "background-targets") {
+    const center = 100 * (x + width / 2) / display.width;
+    const isBelow = id === "background-targets" && y > display.height / 2;
+    const gap = isBelow ? display.height - y - height : y;
+    return `<a class="marker ${isBelow ? "below" : "above"}" style="--x:${center}%;--distance:${100 * Math.max(0, gap - 5) / display.width}cqw" href="#${id}" aria-label="${caption}">
+      <span class="number">${image.step}</span><span class="leader" aria-hidden="true"></span>
+    </a>`;
+  }
+  const left = x + width / 2 < display.width / 2;
+  const centerY = 100 * (y + height / 2) / display.height;
+  const edge = left ? x : display.width - x - width;
+  const end = Math.max(2, edge - 5);
+  return `<a class="marker ${left ? "left" : "right"}" style="--y:${centerY}%;--distance:${100 * end / display.width}cqw" href="#${id}" aria-label="${image.step}. ${caption}">
     <span class="number">${image.step}</span>
     <span class="leader" aria-hidden="true"></span>
   </a>`;
@@ -249,24 +257,36 @@ function workflow(locale, group, chapter) {
   const [purpose, ...steps] = locale.chapters[chapter - 2];
   const images = group.chapters[chapter];
   const label = key => {
-    const text = labels[key] ?? ui[key];
+    const text = locale.terms[key] ?? labels[key] ?? ui[key];
     if (!text) throw new Error(`Missing guide label ${locale.language}/${key}`);
     return escape(text);
   };
+  if (chapter === 17) steps.push(guidance.rating);
+  const capture = image => {
+    const caption = label(definition.captions[image.state - 1]);
+    const display = image.detail ?? image;
+    const marker = stepMarker(image, caption);
+    return `<figure style="--image-width:${display.width}px">
+      <div class="capture-frame" tabindex="0" role="region" aria-label="${caption}">
+        <div class="capture"><img width="${display.width}" height="${display.height}" src="${imageUrl(display)}" loading="${image === images[0] ? "eager" : "lazy"}" alt="${caption} · ${escape(locale.devices[image.profile])}">${marker}</div>
+      </div>
+      <figcaption><a href="${imageUrl(image)}">${caption} · ${escape(ui.full)}</a></figcaption></figure>`;
+  };
   const procedure = steps.map((step, index) => {
     const path = definition.paths[index].map(label).join(" · ");
+    const extra = chapter === 17 && index === 2 ? `<a href="/contact/?lang=${locale.language}">${label("contact")}</a>` : "";
+    const shots = images.filter(image => image.step === index + 1).map(capture).join("");
+    const context = chapter === 16 && index === 0 ? guidance.transferScope :
+      chapter === 16 && index === 1 ? guidance.reviewSelection :
+      chapter === 16 && index === 2 ? guidance.wifiFailure :
+      chapter === 15 && index === 1 ? locale.terms.copy.error :
+      "";
     return `<li id="step-${index + 1}" tabindex="-1"><h3><span class="number">${index + 1}</span>${path}</h3>
-      <p>${escape(step)}</p>${chapter === 17 && index === 2 ? `<a href="/contact/?lang=${locale.language}">${label("contact")}</a>` : ""}</li>`;
+      <p>${escape(step)}</p>${extra}${context ? `<p>${escape(context)}</p>` : ""}
+      ${shots ? `<div class="captures">${shots}</div>` : ""}</li>`;
   }).join("");
-  const captures = images.map((image, index) => {
-    const caption = label(definition.captions[image.state - 1]);
-    const href = base + "images/" + image.path;
-    const marker = stepMarker(image, caption);
-    return `<figure><div class="capture"><img width="${image.width}" height="${image.height}" src="${href}" loading="${index ? "lazy" : "eager"}" alt="${caption} · ${escape(locale.devices[image.profile])}">${marker}</div>
-      <figcaption><a href="${href}">${caption} · ${escape(ui.full)}</a></figcaption></figure>`;
-  }).join("");
-  return `<p class="muted">${escape(purpose)}</p><div class="workflow"><div class="captures">${captures}</div>
-    <div><ol class="legend">${procedure}</ol>${definition.notes.map(key => `<p class="guidance">${escape(guidance[key])}</p>`).join("")}</div></div>`;
+  return `<p class="muted">${escape(purpose)}</p><div class="workflow">
+    <ol class="legend">${procedure}</ol>${definition.notes.map(key => `<p class="guidance">${escape(guidance[key])}</p>`).join("")}</div>`;
 }
 
 function render(locale, device, chapter) {
@@ -279,7 +299,9 @@ function render(locale, device, chapter) {
   const outline = `<nav class="outline" aria-label="${escape(ui.chapters)}"><h3>${escape(ui.chapters)}</h3><ol>
     ${titles.map((name, i) => `<li><span class="chapter-no">${number(i + 1)}</span><a href="${route(language, device, i + 1)}"${i + 1 === chapter ? ' aria-current="page"' : ""}>${escape(name)}</a></li>`).join("")}
   </ol></nav>`;
-  const body = chapter === 1 ? homePage(locale, group, phone) : workflow(locale, group, chapter);
+  const guide = chapter === 1 ? homePage(locale, group, phone) :
+    chapter === 13 ? "" : workflow(locale, group, chapter);
+  const body = guide + customization(locale, device, chapter, { escape, route, imageUrl, stepMarker });
   const chapterTurn = `<nav class="chapter-turn" aria-label="${escape(ui.chapters)}">
       ${chapter > 1 ? link(chapter - 1, "← " + ui.previous) : ""}
       ${chapter < titles.length ? link(chapter + 1, ui.next + " →") : ""}
@@ -301,7 +323,7 @@ function render(locale, device, chapter) {
 <link rel="stylesheet" href="${base}guide.css?v=${styleVersion}">
 </head><body class="${phone ? "phone" : "tablet"}-guide">
 <header>
-<a class="guide-home" href="/jm-notes/"><img src="/jm-notes/branding/jm-notes-launcher.png" alt="" width="52" height="52">JM Notes</a>
+<a class="guide-home" href="/jm-notes/?lang=${language}"><img src="/jm-notes/branding/jm-notes-launcher.png" alt="" width="52" height="52">JM Notes</a>
 <a class="site-home" href="/?lang=${encodeURIComponent(language)}">
 <img src="/jm-authenticator/branding/jm-shield.png" alt="" width="29" height="29">JM Authenticator
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
@@ -312,7 +334,10 @@ function render(locale, device, chapter) {
 <nav class="devices" aria-label="${escape(locale.labels.userGuideTitle)}">${devices}</nav>
 ${chapterTurn}
 ${phone ? `<div class="layout">${outline}${section}</div>` : section + outline}
-</main></body></html>`;
+<footer><a href="/jm-notes/?lang=${language}">JM Notes</a>
+<a id="notes-policy" hidden>${escape(locale.labels.privacyPolicyTitle)}</a>
+<a href="/contact/?lang=${language}">${escape(ui.contact)}</a></footer>
+</main><script src="${base}guide.js" defer></script></body></html>`;
 }
 
 export function* notesGuideFiles() {

@@ -886,15 +886,14 @@ dialog::backdrop{
   font-size:.85rem;
   color:#465e72;
 }
-.policy-dialog{
-  width:480px;
+#headerPrivacy{
+  font-size:.92rem;
+  font-weight:650;
+  margin-left:auto;
+  min-height:44px;
 }
-.policy-dialog p{
-  padding:22px;
-}
-.policy-dialog>.primary{
-  margin:0 22px 22px;
-  float:right;
+#headerPrivacy:hover{
+  text-decoration:underline;
 }
 @media(min-width:1050px){
   .hero-grid{

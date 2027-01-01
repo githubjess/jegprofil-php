@@ -5,6 +5,7 @@ import { resolve, sep } from "node:path";
 import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { guideFiles, guideMiddleware, interactiveGuideStylesheet } from "./guide-pages.js";
 import { notesGuideFiles, notesGuideMiddleware } from "./jm-notes/guide/pages.js";
+import { reviewPolicy } from "./jm-notes/privacy/review.js";
 import { deploymentFiles } from "./deployment-files.js";
 
 const publicRoot = new URL("./public/", import.meta.url);
@@ -90,7 +91,11 @@ export default defineConfig(({ command }) => ({
     {
       name: "jm-authenticator-privacy-local-preview",
       apply: "serve",
+      configurePreviewServer(server) {
+        server.middlewares.use(reviewPolicy);
+      },
       configureServer(server) {
+        server.middlewares.use(reviewPolicy);
         server.middlewares.use(guideMiddleware);
         server.middlewares.use(notesGuideMiddleware);
         // Vite's public-file middleware does not resolve directory index pages.

@@ -13,9 +13,6 @@ const buttons = [...document.querySelectorAll("[data-shot]")];
 const viewer = document.querySelector("#image-dialog");
 const full = document.querySelector("#image-full");
 const original = document.querySelector("#original-file");
-const policy = document.querySelector("#policy-dialog");
-// Enable only after the dedicated policy and its localized routes are approved.
-const policyRoutes = {}; // Approved paths under /jm-notes/privacy/ by locale.
 const localReview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 
 initTranslations(catalogs, { queryLanguage: true });
@@ -81,8 +78,9 @@ function updateLinks() {
     link.hreflang = language;
   }
   document.querySelector("#contact").href = `/contact/?lang=${language}`;
-  document.querySelector(".policy-line").hidden = !localReview && !policyRoutes[language];
-  document.querySelector("#footerPrivacy").hidden = !localReview && !policyRoutes[language];
+  document.querySelector(".policy-line").hidden = !localReview;
+  document.querySelector("#footerPrivacy").hidden = !localReview;
+  document.querySelector("#headerPrivacy").hidden = !localReview;
   updateImages();
 }
 
@@ -117,15 +115,14 @@ for (const button of buttons) {
   });
 }
 
-for (const button of document.querySelectorAll("#privacy-link, #footerPrivacy")) {
+for (const button of document.querySelectorAll("#privacy-link, #footerPrivacy, #headerPrivacy")) {
   button.addEventListener("click", () => {
     const language = document.documentElement.lang;
-    if (policyRoutes[language]) location.assign(policyRoutes[language]);
-    else if (localReview) openDialog(policy, button);
+    if (localReview) location.assign(`/jm-notes/privacy/?lang=${language}`);
   });
 }
 
-for (const dialog of [viewer, policy]) {
+for (const dialog of [viewer]) {
   for (const button of dialog.querySelectorAll("[data-close]")) {
     button.addEventListener("click", () => dialog.close());
   }
