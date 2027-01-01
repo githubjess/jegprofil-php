@@ -1,143 +1,183 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <title>JM Notes — Private notebook and planner</title>
-    <meta name="description" data-i18n-content="hero.description" content="Keep notes, PDFs and QR codes on your device, even offline. Use Planner to schedule appointments, set reminders and check off tasks." />
-    <link rel="canonical" href="https://jegprofil.info/jm-notes/" />
-    <link rel="icon" type="image/png" href="/jm-notes/branding/jm-notes-launcher.png" />
-    <link rel="stylesheet" href="/homepage.css" />
-    <link rel="stylesheet" href="./notes.css" />
-  </head>
-  <body class="jm-home jm-notes">
-    <a class="jm-skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
-    <header class="jm-header jm-container">
-      <div class="jm-products">
-        <a class="jm-brand" href="/jm-notes/" data-i18n-aria-label="a11y.home" aria-label="JM Notes home">
-          <img class="jm-notes-launcher" src="/jm-notes/branding/jm-notes-launcher.png" alt="" width="52" height="52" />
-          JM Notes
-        </a>
-        <a class="jm-product-link" href="/">
-          <img src="/jm-authenticator/branding/jm-shield.png" alt="" width="30" height="30" />
-          JM Authenticator <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      <nav class="jm-nav" data-i18n-aria-label="a11y.mainNav" aria-label="Main navigation">
-        <a href="/jm-notes/" aria-current="page" data-i18n-text="nav.overview"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M10 20v-6h4v6"/></svg>Overview</a>
-        <a href="#features" data-i18n-text="nav.features"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Features</a>
-        <a href="#security" data-i18n-text="nav.security"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.2 1.5 4.6 2.3 7 2.5v5.6c0 4.6-2.9 8-7 9.5-4.1-1.5-7-4.9-7-9.5V5.5C7.4 5.3 9.8 4.5 12 3Z"/><path d="m9 12 2 2 4-4"/></svg>Security &amp; Privacy</a>
-        <a href="#backups" data-i18n-text="nav.backups"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.7 7.5M3 5.5V11h5.5M12 7v5l3 2"/></svg>Backups &amp; Restores</a>
-        <a href="/jm-notes/guide/v2.1/smartphone/"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 5.5c3-.8 6-.3 9 2 3-2.3 6-2.8 9-2v13c-3-.8-6-.3-9 2-3-2.3-6-2.8-9-2z"/></svg>User Guide V2.1</a>
-        <span class="notes-language" lang="en"><svg class="jm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>English</span>
-      </nav>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <section class="jm-hero" aria-labelledby="hero-title">
-        <div class="jm-hero-inner jm-container">
-          <div class="jm-hero-copy">
-            <p class="jm-eyebrow" data-i18n-text="hero.platform"><span aria-hidden="true"></span> For iPhone, iPad and Android</p>
-            <h1 id="hero-title">JM Notes</h1>
-            <p class="jm-tagline" data-i18n="hero.tagline">Your private notebook and planner.</p>
-            <p class="jm-description" data-i18n="hero.description">Keep notes, PDFs and QR codes on your device, even offline. Use Planner to schedule appointments, set reminders and check off tasks.</p>
-            <div class="notes-actions">
-              <a class="jm-guide-action" href="#features" data-i18n-text="hero.action">Explore features<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-              <a href="#backups" data-i18n-text="hero.migration">Moving from JM Authenticator?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </div>
-          </div>
-          <div class="jm-preview" aria-hidden="true">
-            <div class="jm-preview-orbit"></div>
-            <img src="/jm-notes/branding/jm-notes-symbol.png" width="1024" height="1024" alt="" />
-            <span class="notes-edit">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3.5H4.5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V15"/>
-                <path d="m8 16 1.1-4.3L19 1.8a1.8 1.8 0 0 1 2.55 0l.65.65a1.8 1.8 0 0 1 0 2.55l-9.9 9.9Z"/>
-                <path d="M9.1 11.7l3.2 3.2M17.5 3.3l3.2 3.2"/>
-              </svg>
-            </span>
-            <span class="notes-wifi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0m-9.5 4a4.7 4.7 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".7"/></svg></span>
-            <span class="notes-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1.5 1.5 0 0 1 1.5-1.5h5L11 6h9.5A1.5 1.5 0 0 1 22 7.5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 2.5h20"/></svg></span>
-            <span class="notes-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v3H14v4m7-7v3m-3 4h3"/></svg></span>
-            <span class="notes-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2.5 5.5-2.5 8h17C20.5 14.5 18 14 18 9ZM10 20a2.5 2.5 0 0 0 4 0M12 3V2"/></svg></span>
-            <span class="notes-planner">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2.5" y="4" width="19" height="18" rx="3"/>
-                <path d="M2.5 10h19"/>
-                <rect x="6.5" y="1.5" width="2" height="5" rx="1" fill="white"/>
-                <rect x="15.5" y="1.5" width="2" height="5" rx="1" fill="white"/>
-                <path stroke-dasharray="0 4" d="M6 13h13M6 16h13M6 19h13"/>
-              </svg>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section class="jm-features jm-container" id="features" aria-labelledby="features-title">
-        <div class="jm-section-heading">
-          <p class="jm-eyebrow" data-i18n="nav.features">Features</p>
-          <h2 id="features-title" data-i18n="features.heading">Cards, codes and reminders</h2>
-        </div>
-        <div class="jm-feature-grid">
-          <article class="jm-feature">
-            <div class="jm-feature-icon notes-cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="11" r="2"/><path d="M4.8 16a3.6 3.6 0 0 1 6.4 0M14 10h5m-5 4h3"/></svg></div>
-            <h3 data-i18n="cards.title">Personal Cards</h3>
-            <p data-i18n="cards.copy">Write a note, add contact details and attach a PDF. Keep a hotel confirmation with the address and check-in instructions.</p>
-          </article>
-          <article class="jm-feature">
-            <div class="jm-feature-icon notes-qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v3H14v4m7-7v3m-3 4h3"/></svg></div>
-            <h3 data-i18n="qr.title">QR codes</h3>
-            <p data-i18n="qr.copy">Save Wi-Fi, eSIM and Border Entry QR codes. Open the code you need without searching through screenshots.</p>
-          </article>
-          <article class="jm-feature">
-            <div class="jm-feature-icon notes-folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a1.5 1.5 0 0 1 1.5-1.5h5L11 6h9.5A1.5 1.5 0 0 1 22 7.5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Zm0 2.5h20"/></svg></div>
-            <h3 data-i18n="folder.title">Folders and views</h3>
-            <p data-i18n="folder.copy">Organize cards in folders and subfolders. Switch between five Home views — Carousel, Stack, Grouped List, Secure Notebook and Standard List.</p>
-          </article>
-          <article class="jm-feature">
-            <div class="jm-feature-icon notes-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2.5 5.5-2.5 8h17C20.5 14.5 18 14 18 9ZM10 20a2.5 2.5 0 0 0 4 0M12 3V2"/></svg></div>
-            <h3 data-i18n="bell.title">Quick Reminders</h3>
-            <p data-i18n="bell.copy">Set a date and time, then schedule earlier alerts. For a morning appointment, get alerts the night before and an hour in advance.</p>
-          </article>
-        </div>
-      </section>
-
-      <div class="notes-protection">
-        <div class="jm-container">
-          <section id="security" aria-labelledby="security-title">
-            <h2 id="security-title" data-i18n-text="nav.security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.2 1.5 4.6 2.3 7 2.5v5.6c0 4.6-2.9 8-7 9.5-4.1-1.5-7-4.9-7-9.5V5.5C7.4 5.3 9.8 4.5 12 3Z"/><path d="m9 12 2 2 4-4"/></svg>Security &amp; Privacy</h2>
-            <p data-i18n="security.copy">JM Notes stores your information locally. Turn on App Lock to require device authentication when you open the app. You can use JM Notes without creating an account.</p>
-          </section>
-          <section id="backups" aria-labelledby="backups-title">
-            <h2 id="backups-title" data-i18n-text="nav.backups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.7 7.5M3 5.5V11h5.5M12 7v5l3 2"/></svg>Backups &amp; Restores</h2>
-            <p data-i18n="backups.copy">Create a password-protected, encrypted backup and restore it in JM Notes. Choose a full vault backup to include Personal Cards, PDF attachments and folders alongside your QR records.</p>
-          </section>
-          <section class="notes-migration" aria-labelledby="migration-title">
-            <img src="/jm-authenticator/branding/jm-shield.png" alt="" width="56" height="56" />
-            <div>
-              <h2 id="migration-title" data-i18n="migration.title">Moving from JM Authenticator V1.5?</h2>
-              <p data-i18n="migration.copy">Restore a compatible .jmvault backup to bring your cards and supported QR records into JM Notes. JM Notes doesn’t import authentication codes or their secrets.</p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </main>
-    <footer class="jm-footer">
-      <div class="jm-footer-inner jm-container">
-        <a class="jm-brand jm-footer-brand" href="/jm-notes/">
-          <img class="jm-notes-launcher" src="/jm-notes/branding/jm-notes-launcher.png" alt="" width="36" height="36" />
-          JM Notes
-        </a>
-        <nav class="jm-nav" data-i18n-aria-label="a11y.footerNav" aria-label="Footer navigation">
-          <a href="/">JM Authenticator</a>
-          <a href="/jm-notes/guide/v2.1/smartphone/">User Guide V2.1</a>
-          <a href="/privacy/" data-i18n="nav.websitePrivacy">Website Privacy</a>
-          <a href="/impressum/?lang=en" data-legal-page="impressum" data-i18n="nav.impressum">Impressum</a>
-          <a href="/share-monitor/" data-i18n="nav.shareMonitor">Share Monitor</a>
-        </nav>
-      </div>
-    </footer>
-    <script type="module" src="/i18n/jm-notes.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" data-i18n-content="heroIntro" content="Plan your day, organise activities and keep notes, documents and codes close at hand. Your information stays on your device, even offline.">
+  <title>JM Notes V2.1 — Your private notebook and planner.</title>
+  <link rel="canonical" href="https://jegprofil.info/jm-notes/">
+  <link rel="icon" href="/jm-notes/branding/jm-notes-launcher.png">
+  <link rel="stylesheet" href="/homepage.css">
+  <link rel="stylesheet" href="./notes.css">
+</head>
+<body class="jm-notes">
+<a class="skip" data-i18n="a11y.skip" href="#main">Skip to content</a>
+<header id="top" class="jm-header">
+ <div class="wrap header-top"><a class="brand" href="#top"><img src="/jm-notes/branding/jm-notes-launcher.png" width="180" height="180" alt="" class="brand-img" decoding="async"><strong>JM Notes</strong></a>
+  <a class="related" href="/"><img src="/jm-authenticator/branding/jm-shield.png" width="1254" height="1254" alt="" class="shield-img" decoding="async"><span data-i18n="authenticator">JM Authenticator</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+ <div class="nav-wrap"><div class="wrap nav-row"><nav class="jm-nav" data-i18n-aria-label="a11y.mainNav" aria-label="Main navigation">
+  <a href="#main" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9v12h14V9M10 21v-7h4v7"/></svg><span data-i18n="overview">Overview</span></a>
+  <a href="#planner"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"/></svg><span data-i18n="planner">Planner</span></a>
+  <a href="#features"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="features">Features</span></a>
+  <a href="#security"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg><span data-i18n="security">Security &amp; Privacy</span></a>
+  <a href="#backups"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7M12 7v5l3 2"/></svg><span data-i18n="backups">Backups &amp; Restores</span></a>
+  <a href="#guide"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-3-7-3-10-2v16c4-1 7-1 10 2 3-3 6-3 10-2V3c-3-1-7-1-10 2v16"/></svg><span data-i18n="guide">User Guide V2.1</span></a>
+ </nav><div class="jm-language locale" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><label class="jm-sr-only" for="jm-language" data-i18n="language">Language</label><select id="jm-language" data-i18n-aria-label="language" aria-label="Language">
+  <option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="pt" lang="pt">Português</option><option value="ru" lang="ru">Русский</option><option value="vi" lang="vi">Tiếng Việt</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+ </select></div></div></div>
+</header>
+<main id="main" tabindex="-1">
+ <section class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy"><p class="platform"><i></i><span data-i18n="platform">For iPhone, iPad and Android</span></p><h1>JM Notes <span>V2.1</span></h1><h2 data-i18n="heroTitle">Your private notebook and planner.</h2><p data-i18n="heroIntro" class="lead">Plan your day, organise activities and keep notes, documents and codes close at hand. Your information stays on your device, even offline.</p>
+   <div class="actions"><a class="primary" href="#planner"><span data-i18n="explore">Explore Planner</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  <a class="secondary" href="#guide"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-3-7-3-10-2v16c4-1 7-1 10 2 3-3 6-3 10-2V3c-3-1-7-1-10 2v16"/></svg><span data-i18n="guide">User Guide V2.1</span></a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="halo"></div><img src="/jm-notes/branding/jm-notes-symbol.png" width="1024" height="1024" alt="" class="main-symbol" decoding="async">
+   <div class="orb o1 blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1"/></svg></div><div class="orb o2 gold"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v14h14v-5M8 16l2-5L18 3l3 3-8 8-5 2Z"/></svg></div><div class="orb o3 gold"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11H3V7Z"/></svg></div><div class="orb o4 purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 11a2 2 0 0 0 4 0"/></svg></div><div class="orb o5 teal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4m-7 4h3m4-7v1m-4 5h4"/></svg></div><div class="orb o6 rose"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"/></svg></div>
+  </div>
+ </div></section>
+ <section class="section" id="planner"><div class="wrap">
+  <div class="section-heading centered"><h2 data-i18n="plannerTitle">Plan your day. See the week.</h2><p data-i18n="plannerIntro">From a single appointment to a busy week, manage your schedule with a timeline that adapts to your device.</p></div>
+  <div class="planner-panel">
+    <div role="tablist" data-i18n-aria-label="planner" aria-label="Planner" class="tabs">
+     <button type="button" role="tab" id="tab-day" aria-controls="planner-view" aria-selected="false" tabindex="-1" data-mode="day"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"/></svg><span data-i18n="day">Day timeline</span></button>
+     <button type="button" role="tab" id="tab-week" aria-controls="planner-view" aria-selected="true" tabindex="0" data-mode="week"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="week">Week view</span></button>
+     <button type="button" role="tab" id="tab-focus" aria-controls="planner-view" aria-selected="false" tabindex="-1" data-mode="focus"><span data-i18n="focus">Focus Mode</span></button>
+    </div>
+    <p class="mode-description" id="mode-description" data-i18n="weekText">Compare seven consecutive days on tablets and three on compact phones. Scroll across dates and through the day.</p>
+    <div class="device-row" id="planner-view" role="tabpanel" aria-labelledby="tab-week">
+     <figure class="phone-figure"><div class="phone-shell" id="phone-shell"><button class="shot-open" id="phone-display" type="button" data-shot="phone-week" data-shot-title="week" aria-haspopup="dialog"><img src="/jm-notes/showcase/en/phone-week.png" width="1170" height="2532" alt="JM Notes three-day Week view" id="phone-image" decoding="async"><span class="magnify"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg></span></button></div><figcaption><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg><span data-i18n="phone">Smartphones</span></figcaption></figure>
+     <figure class="tablet-figure"><div class="tablet-shell"><button class="shot-open" id="tablet-display" type="button" data-shot="tablet-week" data-shot-title="week" aria-haspopup="dialog"><img src="/jm-notes/showcase/en/tablet-week.png" width="2732" height="2048" alt="JM Notes seven-day Week view" id="tablet-image" decoding="async"><span class="magnify"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg></span></button></div><figcaption><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 17h4"/></svg><span data-i18n="tablet">Tablets</span></figcaption></figure>
+    </div>
+    <p class="capture-note"><span data-i18n="original">View original screenshot</span></p>
+    <div class="drag-strip">
+     <div class="tile-icon teal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"/></svg></div><div><h3 data-i18n="dragTitle">Move entries with confidence</h3>
+     <p data-i18n="dragText">Drag eligible entries to a new date or time. The destination frame shows the full duration before you release. Review overlaps and undo permitted changes.</p></div><button type="button" class="text-button" aria-haspopup="dialog" data-shot="tablet-drag" data-shot-title="dragTitle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="dragImage">See the duration preview</span></button></div>
+  </div>
+ </div></section>
+ <section class="section tinted" id="features"><div class="wrap">
+  <div class="section-heading centered"><h2 data-i18n="featureTitle">Make everyday planning easier</h2><p data-i18n="featureIntro">Create an activity, finish a checklist or set an alert — in the same Planner.</p></div>
+  <div class="visual-grid">
+   <article class="visual-card"><div class="visual-copy">
+     <div class="tile-icon blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v3l3 2"/></svg></div>
+     <h3 data-i18n="activity">Activities</h3>
+     <p data-i18n="activityText">Schedule one-time or recurring activities. Add duration, reminders, linked To-dos and Personal Cards.</p></div>
+    <div class="phone-stage blue"><div class="phone-shell small"><button type="button" class="shot-open " data-shot="activity" data-shot-title="activity" aria-haspopup="dialog"><img src="/jm-notes/showcase/en/activity.png" width="1170" height="2532" alt="Activities" loading="lazy" decoding="async"><span class="magnify"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg></span></button></div></div>
+    <div class="visual-actions"><button type="button" class="text-button" aria-haspopup="dialog" data-shot="recurrence" data-shot-title="seeRecurrence"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="seeRecurrence">See repeat options</span></button></div></article>
+   <article class="visual-card"><div class="visual-copy">
+     <div class="tile-icon purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 2 2 4-4m3 3h9M3 12l2 2 4-4m3 3h9M3 19l2 2 4-4m3 3h9"/></svg></div>
+     <h3 data-i18n="todos">To-dos &amp; checklists</h3>
+     <p data-i18n="todosText">Create independent To-dos or link checklists to an activity. See completion progress directly in Planner.</p></div>
+    <div class="phone-stage purple"><div class="phone-shell small"><button type="button" class="shot-open " data-shot="todos" data-shot-title="todos" aria-haspopup="dialog"><img src="/jm-notes/showcase/en/todos.png" width="1170" height="2532" alt="To-dos &amp; checklists" loading="lazy" decoding="async"><span class="magnify"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg></span></button></div></div>
+    <div class="visual-actions"></div></article>
+   <article class="visual-card"><div class="visual-copy">
+     <div class="tile-icon rose"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 11a2 2 0 0 0 4 0"/></svg></div>
+     <h3 data-i18n="reminders">Reminders &amp; Snooze</h3>
+     <p data-i18n="remindersText">Set one-time or recurring reminders, schedule additional alerts, and snooze eligible notifications.</p></div>
+    <div class="phone-stage rose"><div class="phone-shell small"><button type="button" class="shot-open " data-shot="reminders" data-shot-title="reminders" aria-haspopup="dialog"><img src="/jm-notes/showcase/en/reminders.png" width="1170" height="2532" alt="Reminders &amp; Snooze" loading="lazy" decoding="async"><span class="magnify"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg></span></button></div></div>
+    <div class="visual-actions"><button type="button" class="text-button" aria-haspopup="dialog" data-shot="snooze" data-shot-title="seeSnooze"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="seeSnooze">See Snooze</span></button></div></article>
+  </div>
+  <div class="section-heading more"><h2 data-i18n="moreTitle">Your notes, codes and daily essentials</h2></div>
+  <div class="feature-grid">
+   <article class="feature-card">
+     <div class="tile-icon blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16v-1a3 3 0 0 1 6 0v1m3-7h4m-4 4h4"/></svg></div>
+     <h3 data-i18n="cards">Personal Cards</h3>
+     <p data-i18n="cardsText">Keep notes, contact information, documents and PDF attachments together. Link cards to your activities.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="secure-card" data-shot-title="cards"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+   <article class="feature-card">
+     <div class="tile-icon teal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></div>
+     <h3 data-i18n="secureNotes">Secure Notes</h3>
+     <p data-i18n="secureNotesText">Manage protected personal information in encrypted cards.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="secure-notes" data-shot-title="secureNotes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+   <article class="feature-card">
+     <div class="tile-icon teal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h4m-7 4h3m4-7v1m-4 5h4"/></svg></div>
+     <h3 data-i18n="qr">QR Codes, Tickets &amp; Passes</h3>
+     <p data-i18n="qrText">Save Wi-Fi, eSIM, Border Entry QR codes and supported tickets or passes. Link saved codes to activities.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="qr-codes" data-shot-title="qr"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+   <article class="feature-card">
+     <div class="tile-icon gold"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11H3V7Z"/></svg></div>
+     <h3 data-i18n="folders">Folders &amp; views</h3>
+     <p data-i18n="foldersText">Organise cards in folders and subfolders. Choose from five Home views.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="cards" data-shot-title="folders"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+   <article class="feature-card">
+     <div class="tile-icon teal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/></svg></div>
+     <h3 data-i18n="quick">Quick Entry</h3>
+     <p data-i18n="quickText">Draft an entry, review the details and apply it to Planner.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="quick-entry" data-shot-title="quick"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+   <article class="feature-card">
+     <div class="tile-icon blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"/></svg></div>
+     <h3 data-i18n="calendars">External calendars</h3>
+     <p data-i18n="calendarsText">Choose which device calendar appointments to display and review supported calendar exports.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="calendars" data-shot-title="calendars"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+   <article class="feature-card">
+     <div class="tile-icon purple"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c2 0 2-2 1-3s0-3 2-3h3c3 0 4-4 2-7a9 9 0 0 0-8-5Z"/><circle cx="7" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="17" cy="10" r="1"/></svg></div>
+     <h3 data-i18n="settings">Appearance &amp; customisation</h3>
+     <p data-i18n="settingsText">Choose light or dark appearance, card backgrounds, Planner colours and time intervals.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="appearance" data-shot-title="settings"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+  </div>
+ </div></section>
+ <section class="section" id="security"><div class="wrap">
+   <div class="section-heading centered"><h2 data-i18n="privacyTitle">Your information, under your control</h2></div>
+   <div class="security-grid">
+     <article class="feature-card">
+     <div class="tile-icon blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></div>
+     <h3 data-i18n="security">Security &amp; Privacy</h3>
+     <p data-i18n="privacyText">Use JM Notes without creating an account. Information is stored locally; optional App Lock uses device authentication.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="app-lock" data-shot-title="security"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article>
+     <div id="backups"><article class="feature-card">
+     <div class="tile-icon blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7M12 7v5l3 2"/></svg></div>
+     <h3 data-i18n="backups">Backups &amp; Restores</h3>
+     <p data-i18n="backupText">Create and restore password-protected encrypted .jmvault backups, including supported cards, PDFs, folders and local Planner records.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="backup" data-shot-title="backups"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="viewShot">View screenshot</span></button>
+   </article></div>
+     <article class="feature-card">
+     <div class="tile-icon teal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="7" height="14" rx="1"/><rect x="15" y="5" width="7" height="14" rx="1"/><path d="M9 10h6m-2-2 2 2-2 2M15 14H9m2-2-2 2 2 2"/></svg></div>
+     <h3 data-i18n="transfer">JM Secure Transfer</h3>
+     <p data-i18n="transferText">Copy supported records once between compatible devices. Compare the security codes before confirming; later edits do not sync. Use an encrypted backup for PDF attachments.</p>
+     <button type="button" class="text-button" aria-haspopup="dialog" data-shot="transfer" data-shot-title="transfer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m14 14 6 6M7 10h6m-3-3v6"/></svg><span data-i18n="transferOptions">See transfer options</span></button>
+   </article>
+   </div>
+   <p class="policy-line" hidden><button class="text-button" type="button" id="privacy-link"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg><span data-i18n="appPrivacy">App Privacy Policy</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></p>
+ </div></section>
+ <section class="guide-section" id="guide"><div class="wrap guide-grid">
+   <div><h2 data-i18n="guideTitle">Get to know JM Notes V2.1</h2><p data-i18n="guideText">Choose the User Guide for your device. Learn the controls and workflows step by step in your preferred language.</p></div>
+   <div class="guide-buttons">
+      <a class="guide-card" id="guidePhone" href="/jm-notes/guide/v2.1/smartphone/" target="_blank" rel="noopener"><span class="tile-icon blue"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg></span><span><strong data-i18n="phoneGuide">Smartphone User Guide</strong><small data-i18n="guideDevicePhone">iPhone, iPhone mini and Android</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a class="guide-card" id="guideTablet" href="/jm-notes/guide/v2.1/tablet/" target="_blank" rel="noopener"><span class="tile-icon teal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 17h4"/></svg></span><span><strong data-i18n="tabletGuide">Tablet User Guide</strong><small data-i18n="guideDeviceTablet">iPad, iPad mini and Android</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+   </div>
+ </div></section>
+ <section class="section compact"><div class="wrap end-grid">
+  <article class="migration"><img src="/jm-authenticator/branding/jm-shield.png" width="1254" height="1254" alt="" class="migration-symbol" decoding="async"><div><h3 data-i18n="migrationTitle">Moving from JM Authenticator V1.5?</h3>
+     <p data-i18n="migrationText">Restore a compatible .jmvault backup to import supported cards and QR records. Authentication codes and their secrets are not imported.</p></div></article>
+  <article class="support"><h3 data-i18n="support">Support</h3>
+     <p data-i18n="supportText">For help, use the publisher’s contact form and include JM Notes in the subject.</p><a class="text-button" href="/contact/?lang=en" id="contact" target="_blank" rel="noopener"><span data-i18n="contact">Contact</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></article>
+ </div></section>
+</main>
+<footer><div class="wrap footer-row">
+ <a href="#top" class="brand"><img src="/jm-notes/branding/jm-notes-launcher.png" width="180" height="180" alt="" class="footer-logo" decoding="async"><strong>JM Notes</strong></a>
+ <nav data-i18n-aria-label="a11y.footerNav" aria-label="Footer"><button class="footer-btn" type="button" id="footerPrivacy" hidden><span data-i18n="appPrivacy">App Privacy Policy</span></button><a href="/privacy/" target="_blank" rel="noopener"><span data-i18n="websitePrivacy">Website Privacy</span></a>
+  <a href="/impressum/?lang=en" id="impressum" data-legal-page="impressum" target="_blank" rel="noopener"><span data-i18n="impressum">Impressum</span></a>
+  <a href="#top"><span data-i18n="backToTop">Back to top</span></a></nav>
+ </div></footer>
+<dialog id="image-dialog" class="image-dialog" aria-labelledby="image-title">
+  <div class="dialog-top"><h2 id="image-title"></h2><button class="close" type="button" data-close="image-dialog" data-i18n-aria-label="close" aria-label="Close">×</button></div>
+  <div class="image-content" tabindex="0" role="region" aria-labelledby="image-title"><img id="image-full" alt=""></div>
+  <div class="dialog-meta"><span id="image-meta"></span><a id="original-file" target="_blank" rel="noopener" data-i18n="fullView">Open full image</a></div>
+</dialog>
+<dialog id="policy-dialog" class="policy-dialog" aria-labelledby="policy-title">
+  <div class="dialog-top"><h2 id="policy-title"><span data-i18n="appPrivacy">App Privacy Policy</span></h2><button class="close" type="button" data-close="policy-dialog" data-i18n-aria-label="close" aria-label="Close">×</button></div><p data-i18n="policyPending"></p>
+     <button class="primary" data-close="policy-dialog" type="button"><span data-i18n="close">Close</span></button>
+</dialog>
+<script type="module" src="/i18n/jm-notes.js"></script>
+</body>
 </html>
