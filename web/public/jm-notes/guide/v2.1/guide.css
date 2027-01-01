@@ -33,7 +33,18 @@ header {
   white-space: nowrap;
 }
 .guide-home img { width: 52px; border-radius: 22%; box-shadow: 0 0 0 1px #172f5012; }
-.site-home { padding-block: 10px; }
+.site-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #143452;
+  font-size: .92rem;
+  font-weight: 650;
+}
+.site-home img { flex: none; width: 29px; height: 29px; object-fit: contain; }
+.site-home svg { flex: none; width: 17px; height: 17px; color: #527697; }
+.site-home:hover { color: #165dae; }
 summary { color: #006b79; font-weight: 650; cursor: pointer; }
 .languages { position: relative; font-size: 14px; line-height: 1.4; }
 .languages summary, .languages a {
@@ -221,7 +232,9 @@ figcaption { font-size: 14px; margin-top: 6px; }
 .gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px 16px; margin-top: 10px; }
 .gallery a { display: block; padding: 6px 0; }
 .chapter-turn { justify-content: space-between; }
-.chapter-turn a:last-child { margin-left: auto; }
+.chapter-turn a { display: inline-flex; align-items: center; min-height: 44px; }
+.chapter-turn a[rel="next"] { margin-left: auto; }
+.devices + .chapter-turn { margin: -12px 0 10px; padding: 0; border: 0; }
 @media (max-width: 1100px) and (min-width: 901px) {
   .tablet-side-layout { grid-template-columns: minmax(205px, 27%) minmax(0, 1fr); gap: 12px; }
 }
@@ -238,14 +251,23 @@ figcaption { font-size: 14px; margin-top: 6px; }
   .tablet-guide .workflow { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 650px) {
-  header { padding: 12px 14px; }
+  header { padding: 12px 14px; column-gap: 4px; }
   .guide-home { width: 100%; }
+  .site-home { font-size: .82rem; gap: 5px; }
+  .site-home img { width: 24px; height: 24px; }
   .languages { margin-left: auto; }
+  .languages summary { gap: 6px; padding-inline: 4px 18px; }
+  .languages summary::after { right: 4px; }
   main { padding: 20px 12px 32px; }
   .section, .outline { padding: 12px; }
   .device { padding: 8px 10px; font-size: 14px; }
   .example-layout, .workflow, .tablet-side-cards, .tablet-below, .outline ol, .tablet-guide .outline ol { grid-template-columns: minmax(0, 1fr); }
   .phone-annotation { max-width: 100%; padding: 6.666667%; }
+}
+@media (max-width: 360px) {
+  .site-home { gap: 3px; font-size: .78rem; }
+  .site-home svg { width: 14px; height: 14px; }
+  .languages summary { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

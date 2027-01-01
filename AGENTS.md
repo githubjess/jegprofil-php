@@ -33,6 +33,13 @@ Authenticator, JM Notes and future products.
 
 ## Production build and direct ONE.COM uploads
 
+- After every JM Notes website change, prepare and verify the incremental
+  files in this checkout's `web/dist/` before handing the work back. Do this
+  even when personal acceptance is pending. Check the directory again at
+  handoff and explicitly say whether it contains the current revision, which
+  files are pending and whether publication is authorized. If preparation is
+  blocked, identify the blocker and any stale files that would replace newer
+  server content. Preparation does not grant publication approval.
 - Use `web/dist/` as the only ONE.COM upload directory. Never generate ZIP
   files, create additional publication packages or duplicate deployment
   directories.

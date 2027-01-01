@@ -275,17 +275,18 @@ function render(locale, device, chapter) {
   const group = screens[language][device];
   const title = phone ? ui.phoneTitle : ui.tabletTitle;
   const heading = number(chapter) + " · " + titles[chapter - 1];
-  const link = (n, text) => `<a href="${route(language, device, n)}">${escape(text)}</a>`;
+  const link = (n, text) => `<a rel="${n < chapter ? "prev" : "next"}" href="${route(language, device, n)}">${escape(text)}</a>`;
   const outline = `<nav class="outline" aria-label="${escape(ui.chapters)}"><h3>${escape(ui.chapters)}</h3><ol>
     ${titles.map((name, i) => `<li><span class="chapter-no">${number(i + 1)}</span><a href="${route(language, device, i + 1)}"${i + 1 === chapter ? ' aria-current="page"' : ""}>${escape(name)}</a></li>`).join("")}
   </ol></nav>`;
   const body = chapter === 1 ? homePage(locale, group, phone) : workflow(locale, group, chapter);
+  const chapterTurn = `<nav class="chapter-turn" aria-label="${escape(ui.chapters)}">
+      ${chapter > 1 ? link(chapter - 1, "← " + ui.previous) : ""}
+      ${chapter < titles.length ? link(chapter + 1, ui.next + " →") : ""}
+    </nav>`;
   const section = `<section class="section" id="chapter-${number(chapter)}"><h2>${escape(heading)}</h2>${body}
     ${gallery(locale, group.gallery[chapter])}
-    <nav class="chapter-turn" aria-label="${escape(ui.chapters)}">
-      ${chapter > 1 ? link(chapter - 1, "← " + ui.previous) : ""}
-      ${chapter < 17 ? link(chapter + 1, ui.next + " →") : ""}
-    </nav></section>`;
+    ${chapterTurn}</section>`;
   const langLinks = Object.entries(languages).map(([code, name]) =>
     `<a lang="${code}" href="${route(code, device, chapter)}"${code === language ? ' aria-current="page"' : ""}>${flag(code)}${name}${checkIcon}</a>`).join("");
   const devices = ["smartphone", "tablet"].map((kind, i) =>
@@ -301,12 +302,15 @@ function render(locale, device, chapter) {
 </head><body class="${phone ? "phone" : "tablet"}-guide">
 <header>
 <a class="guide-home" href="/jm-notes/"><img src="/jm-notes/branding/jm-notes-launcher.png" alt="" width="52" height="52">JM Notes</a>
-<a class="site-home" href="/">jegprofil.info</a>
+<a class="site-home" href="/?lang=${encodeURIComponent(language)}">
+<img src="/jm-authenticator/branding/jm-shield.png" alt="" width="29" height="29">JM Authenticator
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
 <details class="languages"><summary aria-label="${escape(ui.language)} · ${languages[language]}">${flag(language)}${languages[language]}</summary>
 <nav aria-label="${escape(ui.language)}">${langLinks}</nav></details></header>
 <main><p class="eyebrow">JM Notes V2.1 · ${escape(locale.labels.userGuideTitle)}</p><h1>${escape(title)}</h1>
 <p class="muted">${phone ? "iPhone · iPhone mini · Android" : "iPad · iPad mini · Android"}</p>
 <nav class="devices" aria-label="${escape(locale.labels.userGuideTitle)}">${devices}</nav>
+${chapterTurn}
 ${phone ? `<div class="layout">${outline}${section}</div>` : section + outline}
 </main></body></html>`;
 }
