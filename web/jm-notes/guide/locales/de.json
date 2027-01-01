@@ -681,7 +681,7 @@
       "replay": "Der Schalter steuert die automatische Wiedergabe. Starte die Begrüßung jederzeit mit {welcomeReplay}. Folge den Hinweisen zurück zur App.",
       "guide": "Die App öffnet die Webanleitung für deine Sprache und dein Gerät. Wechsle oben die Geräteart oder die Sprache.",
       "share": "Wähle unter iOS und Android im Teilen-Dialog ein Ziel. Die Nachricht enthält den Link zur JM Notes-Website. Schließe den Dialog zum Abbrechen.",
-      "privacy": "Die Zeile öffnet die Datenschutzadresse in deiner Sprache. Die sachliche Prüfung und die Freigabe zur Veröffentlichung stehen aus.",
+      "privacy": "Die Zeile öffnet die Datenschutzadresse in deiner Sprache.",
       "about": "Die Version steht unter der Zeile. Öffne sie für Entwicklerangaben, Registrierung, Datenschutz, Wiederherstellung und Open-Source-Lizenzen.",
       "references": "Öffne {stackCardBackground} auf dem Startbildschirm. Öffne {iconStudioTitle} in einem unterstützten Editor oder Eintragsmenü.",
       "targets": "Tippe auf dem Startbildschirm auf das farbige Symbol neben der Suche. Wähle {secureNotebookViewCards} oder {plannerTitle}. Bei nur einem Ziel öffnet sich dessen Editor direkt.",

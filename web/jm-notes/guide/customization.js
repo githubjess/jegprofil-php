@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), "utf8"));
 const screens = read("./customization-screens.json");
-const policies = read("../privacy/review.json");
 
 const library = [
   "iconLibraryAll", "iconLibraryFavorites", "iconLibraryMyIcons", "iconLibraryFlags",
@@ -206,7 +205,7 @@ export function customization(locale, device, chapter, { escape, route, imageUrl
     ${row(14, "guide", ["existing-guide", "userGuideTitle"], link(1))}
     ${row(15, "share", paragraph("shareAppMessage"), ["settings-share", "settingsShareApp"])}
     ${row(16, "rating", ["existing-rating", "ratingUnavailable"])}
-    ${row(17, "privacy", `<p class="guidance">${escape(policies[language].notice)}</p>`, ["policy", "privacyPolicyTitle"])}
+    ${row(17, "privacy", `<p class="guidance"><a href="/jm-notes/privacy/?lang=${language}">${label("privacyPolicyTitle")}</a></p>`, ["policy", "privacyPolicyTitle"])}
     ${row(18, "about", options("versionLabel", "aboutDeveloperCredit", "aboutOpenSourceLicences"), ["existing-about", "aboutTitle"], link(17))}
     ${references}</div>`;
 }

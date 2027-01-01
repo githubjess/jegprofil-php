@@ -681,7 +681,7 @@
       "replay": "開關控制自動播放。點一下{welcomeReplay}可隨時播放歡迎畫面。依提示返回 App。",
       "guide": "App 會開啟符合語言和裝置的網頁版指南。使用頁面頂端的裝置和語言選項切換版本。",
       "share": "在 iOS 和 Android 上，從系統分享面板選擇傳送對象。訊息包含 JM Notes 網站連結。關閉面板即可取消。",
-      "privacy": "此項會開啟相應語言的隱私權政策網址。政策仍待核實內容並獲准發布。",
+      "privacy": "此項會開啟相應語言的隱私權政策網址。",
       "about": "版本號碼顯示在此項下方。開啟後可查看開發者、註冊資訊、隱私與復原說明及開放原始碼授權。",
       "references": "在主畫面開啟{stackCardBackground}。在支援的編輯器或記錄選單中開啟{iconStudioTitle}。",
       "targets": "在主畫面點一下搜尋旁的彩色圖示。選擇{secureNotebookViewCards}或{plannerTitle}。只有一個目標時會直接開啟編輯器。",

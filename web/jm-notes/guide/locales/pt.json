@@ -681,7 +681,7 @@
       "replay": "O interruptor controla a reprodução automática. Toque em {welcomeReplay} para iniciar as boas-vindas quando quiser. Siga as indicações para voltar.",
       "guide": "A aplicação abre o guia web para o idioma e o dispositivo. Use os seletores no topo para mudar de edição.",
       "share": "Em iOS e Android, escolha um destino no painel de partilha. A mensagem inclui a ligação ao site JM Notes. Feche o painel para cancelar.",
-      "privacy": "A linha abre o endereço da política no seu idioma. A verificação dos factos e a aprovação para publicação estão pendentes.",
+      "privacy": "A linha abre o endereço da política no seu idioma.",
       "about": "A versão aparece sob a linha. Abra-a para consultar o criador, o registo, a privacidade, a recuperação e as licenças de código aberto.",
       "references": "Abra {stackCardBackground} no ecrã inicial. Abra {iconStudioTitle} num editor compatível ou no menu de um registo.",
       "targets": "Toque no ícone colorido junto à pesquisa no ecrã inicial. Escolha {secureNotebookViewCards} ou {plannerTitle}. Se existir apenas um destino, o editor abre diretamente.",

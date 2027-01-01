@@ -13,7 +13,6 @@ const buttons = [...document.querySelectorAll("[data-shot]")];
 const viewer = document.querySelector("#image-dialog");
 const full = document.querySelector("#image-full");
 const original = document.querySelector("#original-file");
-const localReview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 
 initTranslations(catalogs, { queryLanguage: true });
 initSectionNavigation();
@@ -78,9 +77,9 @@ function updateLinks() {
     link.hreflang = language;
   }
   document.querySelector("#contact").href = `/contact/?lang=${language}`;
-  document.querySelector(".policy-line").hidden = !localReview;
-  document.querySelector("#footerPrivacy").hidden = !localReview;
-  document.querySelector("#headerPrivacy").hidden = !localReview;
+  for (const link of document.querySelectorAll("#privacy-link, #footerPrivacy, #headerPrivacy")) {
+    link.href = `/jm-notes/privacy/?lang=${language}`;
+  }
   updateImages();
 }
 
@@ -112,13 +111,6 @@ for (const button of buttons) {
     openDialog(viewer, button);
     const content = viewer.querySelector(".image-content");
     content.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  });
-}
-
-for (const button of document.querySelectorAll("#privacy-link, #footerPrivacy, #headerPrivacy")) {
-  button.addEventListener("click", () => {
-    const language = document.documentElement.lang;
-    if (localReview) location.assign(`/jm-notes/privacy/?lang=${language}`);
   });
 }
 

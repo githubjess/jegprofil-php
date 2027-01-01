@@ -681,7 +681,7 @@
       "replay": "Công tắc điều khiển phát tự động. Chạm {welcomeReplay} để xem lại lời chào. Làm theo hướng dẫn để quay lại ứng dụng.",
       "guide": "Ứng dụng mở hướng dẫn trên web theo ngôn ngữ và thiết bị. Dùng bộ chọn ở đầu trang để đổi phiên bản.",
       "share": "Trên iOS và Android, chọn nơi gửi trong bảng chia sẻ của hệ thống. Tin nhắn có liên kết đến trang JM Notes. Đóng bảng để hủy.",
-      "privacy": "Dòng này mở địa chỉ chính sách theo ngôn ngữ của bạn. Việc xác minh thông tin và phê duyệt công bố đang chờ xử lý.",
+      "privacy": "Dòng này mở địa chỉ chính sách theo ngôn ngữ của bạn.",
       "about": "Phiên bản hiển thị dưới dòng này. Mở để xem nhà phát triển, đăng ký, quyền riêng tư, phục hồi và giấy phép mã nguồn mở.",
       "references": "Mở {stackCardBackground} từ màn hình chính. Mở {iconStudioTitle} từ trình sửa hoặc menu bản ghi được hỗ trợ.",
       "targets": "Chạm biểu tượng màu cạnh nút tìm kiếm trên màn hình chính. Chọn {secureNotebookViewCards} hoặc {plannerTitle}. Nếu chỉ có một lựa chọn, trình sửa sẽ mở ngay.",

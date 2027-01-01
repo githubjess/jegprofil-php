@@ -681,7 +681,7 @@
       "replay": "Use the switch to control automatic playback. Tap {welcomeReplay} to start the welcome sequence on demand. Follow the prompts to return to the app.",
       "guide": "The app opens the website guide for your language and device. Use the device and language selectors at the top to switch editions.",
       "share": "On iOS and Android, choose a destination in the system share sheet. The message includes the JM Notes website link. Close the sheet to cancel.",
-      "privacy": "This row opens the policy address in your language. The policy is awaiting factual verification and approval for publication.",
+      "privacy": "This row opens the policy address in your language.",
       "about": "Read the version under the row. Open it for the developer credit, registration, privacy and recovery information and open-source licences.",
       "references": "Open {stackCardBackground} from Home. Open {iconStudioTitle} from a supported editor or record menu.",
       "targets": "On Home, tap the coloured background icon beside Search. Choose {secureNotebookViewCards} or {plannerTitle}. If only one target is available, its editor opens directly.",
