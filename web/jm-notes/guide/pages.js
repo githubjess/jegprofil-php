@@ -278,6 +278,9 @@ function workflow(locale, group, chapter, device) {
     const appleLink = chapter === 11 && index === 0
       ? `<p><a href="#apple-calendar">${escape(locale.appleCalendar.title.replace("{device}", imageDevice))}</a></p>`
       : "";
+    const androidLink = chapter === 11 && index === 0
+      ? `<p><a href="#android-calendar">${escape(locale.androidCalendar.title)}</a></p>`
+      : "";
     const extra = chapter === 17 && index === 2 ? `<a href="/contact/?lang=${locale.language}">${label("contact")}</a>` : "";
     const shots = images.filter(image => image.step === index + 1).map(capture).join("");
     const context = chapter === 16 && index === 0 ? guidance.transferScope :
@@ -286,11 +289,52 @@ function workflow(locale, group, chapter, device) {
       chapter === 15 && index === 1 ? locale.terms.copy.error :
       "";
     return `<li id="step-${index + 1}" tabindex="-1"><h3><span class="number">${index + 1}</span>${path}</h3>
-      <p>${escape(step)}</p>${appleLink}${extra}${context ? `<p>${escape(context)}</p>` : ""}
+      <p>${escape(step)}</p>${appleLink}${androidLink}${extra}${context ? `<p>${escape(context)}</p>` : ""}
       ${shots ? `<div class="captures">${shots}</div>` : ""}</li>`;
   }).join("");
   return `<p class="muted">${escape(purpose)}</p><div class="workflow">
     <ol class="legend">${procedure}</ol>${definition.notes.map(key => `<p class="guidance">${escape(guidance[key])}</p>`).join("")}</div>`;
+}
+
+function calendarPicture(name, width, height, caption, maxWidth, ui, credit = "") {
+  const src = base + "images/" + name + ".png";
+  return `<figure style="--image-width:min(100%, ${maxWidth}px)">
+      <div class="capture"><img src="${src}" width="${width}" height="${height}"
+        loading="lazy" alt="${caption}"></div>
+      <figcaption><a href="${src}">${caption} \u00b7 ${escape(ui.full)}</a>${credit}</figcaption>
+    </figure>`;
+}
+
+function androidCalendarPicture(locale, device, name, caption, fold = false) {
+  const phone = device === "smartphone";
+  const profile = fold ? "fold" : phone ? "phone" : "tablet";
+  const [width, height] = fold ? [1768, 1472] : phone ? [1080, 2340] : [1600, 2560];
+  const { language, androidCalendar: a, ui } = locale;
+  const title = caption + " \u00b7 " + (fold ? escape(a.fold) + " \u00b7 " : "") + escape(a.preview);
+  return calendarPicture("android-calendar/" + language + "/" + profile + "-" + name,
+    width, height, title, fold ? 884 : phone ? 360 : 790, ui);
+}
+
+function androidCalendarSettings(locale, device, settingsOnly) {
+  const { androidCalendar: a, terms } = locale;
+  const values = {
+    show: terms[device === "smartphone" ? "deviceShowphone" : "deviceShowtablet"],
+    foldShow: a.foldShow,
+    choose: terms.deviceChoose,
+    apply: terms.organizationApply,
+  };
+  const text = key => escape(a[key].replace(/\{(\w+)\}/g, (_, name) => values[name]));
+  const selected = androidCalendarPicture(locale, device, "settings", escape(values.choose + " \u00b7 " + values.apply));
+  const instructions = `<p>${text("settings")}</p><p>${text("apply")}</p>`;
+  if (settingsOnly) {
+    return `<h4>Android</h4>${instructions}<div class="captures">${selected}</div>`;
+  }
+  return `${instructions}
+    <div class="captures">
+      ${androidCalendarPicture(locale, device, "switch", escape(values.show))}
+      ${selected}
+    </div>
+    <div class="captures">${androidCalendarPicture(locale, device, "settings", escape(values.foldShow), true)}</div>`;
 }
 
 const appleImages = {
@@ -324,12 +368,7 @@ function appleCalendarGuide(locale, device) {
   const paragraph = key => `<p>${text(key)}</p>`;
   const picture = (name, caption, maxWidth, credit = "") => {
     const [width, height] = appleImages[name] ?? (phone ? [1170, 2532] : [2048, 2732]);
-    const src = base + "images/apple-calendar/" + name + ".png";
-    return `<figure style="--image-width:min(100%, ${maxWidth}px)">
-      <div class="capture"><img src="${src}" width="${width}" height="${height}"
-        loading="lazy" alt="${caption}"></div>
-      <figcaption><a href="${src}">${caption} \u00b7 ${escape(ui.full)}</a>${credit}</figcaption>
-    </figure>`;
+    return calendarPicture("apple-calendar/" + name, width, height, caption, maxWidth, ui, credit);
   };
   const apple = (name, caption, width) => picture(name, text(caption) + " \u00b7 " + text("appleShot"), width);
   const example = (name, caption, width, source, url) =>
@@ -398,6 +437,80 @@ function appleCalendarGuide(locale, device) {
   </section>`;
 }
 
+function androidCalendarGuide(locale, device) {
+  const { language, androidCalendar: a, terms, labels, ui } = locale;
+  const values = {
+    apply: terms.organizationApply,
+    review: labels.plannerReviewMove,
+    readOnly: terms.deviceReadOnly,
+    keep: labels.calendarKeepBoth,
+    later: labels.calendarLater,
+    details: labels.calendarMyDetails,
+    add: locale.appleCalendar.addDetails,
+  };
+  const text = key => escape(a[key].replace(/\{(\w+)\}/g, (_, name) => values[name]));
+  const paragraph = key => `<p>${text(key)}</p>`;
+  const samsung = (name, caption) =>
+    calendarPicture("android-calendar/" + name, 624, 802, caption + " \u00b7 " + text("samsungShot"), 380, ui);
+  const preview = (name, caption, fold = false) =>
+    androidCalendarPicture(locale, device, name, caption, fold);
+  const settings = route(language, device, 13) + "#settings-plannerTitle";
+  return `<section class="customization workflow" id="android-calendar">
+    <h2>${text("title")}</h2>
+    ${paragraph("intro")}
+    ${paragraph("accounts")}
+    <section class="guide-step">
+      <h3>${text("samsung")}</h3>
+      ${paragraph("create")}
+      <div class="captures">${samsung("month", text("month"))}</div>
+      ${paragraph("enter")}
+      <div class="captures">${calendarPicture("android-calendar/time", 206, 91,
+        text("time") + " · " + text("samsungShot"), 310, ui,
+        ' · <a href="https://www.samsung.com/za/support/mobile-devices/how-can-i-use-the-calendar-app-on-my-samsung-smartphone/">Samsung</a>')}</div>
+      ${paragraph("choose")}
+      <div class="captures">
+        ${samsung("editor", text("fields"))}
+        ${samsung("calendars", text("select"))}
+      </div>
+      ${paragraph("google")}
+      ${paragraph("local")}
+      ${paragraph("save")}
+      <div class="captures">
+        ${samsung("save", text("saveButton"))}
+        ${samsung("saved", text("saved"))}
+      </div>
+      <p class="guidance"><a href="https://www.samsung.com/uk/support/mobile-devices/how-to-sync-your-google-calendar-on-your-samsung-galaxy-device/">Samsung \u00b7 Google Calendar</a>
+        \u00b7 <a href="https://www.samsung.com/ae/support/mobile-devices/how-to-use-the-samsung-calendar-app/">${text("samsung")}</a></p>
+    </section>
+    <section class="guide-step">
+      <h3>${text("display")}</h3>
+      <p class="choices"><a href="${settings}">JM Notes \u2192 ${escape(terms.settingsTitle)} \u2192 ${escape(terms.plannerTitle)}</a>
+        \u2192 ${escape(terms.plannerCalendarHeading)}</p>
+      ${androidCalendarSettings(locale, device, false)}
+      ${paragraph("planner")}
+      <h4>${text("conflict")}</h4>
+      ${paragraph("comparison")}
+      <div class="captures">${preview("planner", text("source") + " \u00b7 Android test")}</div>
+      ${paragraph("review")}
+      <div class="captures">
+        ${preview("review", escape(labels.calendarConflict + " \u00b7 " + values.review))}
+      </div>
+      <div class="captures">${preview("planner", escape(labels.calendarConflict + " \u00b7 " + values.review), true)}</div>
+      <h4>${escape(values.details)}</h4>
+      ${paragraph("private")}
+    </section>
+    <section class="guide-step">
+      <h3>${text("missing")}</h3>
+      ${paragraph("missingCheck")}
+      ${paragraph("trouble")}
+      <p class="guidance"><a href="https://support.google.com/android/answer/9431959">${text("permission")}</a>
+        \u00b7 <a href="https://support.google.com/calendar/answer/6261951">Google Calendar</a></p>
+      <h4>${text("physical")}</h4>
+      ${paragraph("evidence")}
+    </section>
+  </section>`;
+}
+
 function widgetChapter(locale, device) {
   const { widgets: w, ui, language, titles } = locale;
   const phone = device === "smartphone";
@@ -451,9 +564,9 @@ function render(locale, device, chapter) {
   const guide = chapter === 1 ? homePage(locale, group, phone) :
     chapter === 18 ? widgetChapter(locale, device) :
     chapter === 13 ? "" : workflow(locale, group, chapter, device);
-  const body = chapter === 11 ? guide + appleCalendarGuide(locale, device) :
+  const body = chapter === 11 ? guide + appleCalendarGuide(locale, device) + androidCalendarGuide(locale, device) :
     chapter === 18 ? guide :
-    guide + customization(locale, device, chapter, { escape, route, imageUrl, stepMarker });
+    guide + customization(locale, device, chapter, { escape, route, imageUrl, stepMarker, androidCalendarSettings });
   const chapterTurn = `<nav class="chapter-turn" aria-label="${escape(ui.chapters)}">
       ${chapter > 1 ? link(chapter - 1, "← " + ui.previous) : ""}
       ${chapter < titles.length ? link(chapter + 1, ui.next + " →") : ""}

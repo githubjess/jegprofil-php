@@ -19,7 +19,7 @@ const groups = [
     "settingsShareApp", "settingsRateApp", "privacyPolicyTitle", "aboutTitle"],
 ];
 
-export function customization(locale, device, chapter, { escape, route, imageUrl, stepMarker }) {
+export function customization(locale, device, chapter, { escape, route, imageUrl, stepMarker, androidCalendarSettings }) {
   const { language, ui, terms, guidance } = locale;
   const phone = device === "smartphone";
   const images = screens[language][device];
@@ -172,7 +172,9 @@ export function customization(locale, device, chapter, { escape, route, imageUrl
       options("deviceShow" + platform, "deviceShow" + android), paragraph("deviceIntro", "devicePrivacy", "deviceReadOnly"),
       paragraph("devicePermission" + platform, "deviceRequired"), options("deviceDenied", "deviceRestricted", "deviceEmpty", "deviceSettings", "repeatRetry", "calendarRetained"),
       ["settings-calendars", "deviceChoose"], link(11),
-      `<p class="guidance"><a href="${route(language, device, 11)}#apple-calendar">${escape(locale.appleCalendar.title.replace("{device}", phone ? "iPhone" : "iPad"))}</a></p>`)}
+      `<p class="guidance"><a href="${route(language, device, 11)}#apple-calendar">${escape(locale.appleCalendar.title.replace("{device}", phone ? "iPhone" : "iPad"))}</a></p>`,
+      androidCalendarSettings(locale, device, true),
+      `<p class="guidance"><a href="${route(language, device, 11)}#android-calendar">${escape(locale.androidCalendar.title)}</a></p>`)}
     ${row(6, "voice", sub("voiceConfig"), options("voiceLanguage", "voiceSettings", "voiceTest", "qGuide"),
       shots(["settings-voice", "voiceConfig"], ["settings-voice-language", "voiceLanguage"]),
       options("recognitionLanguages"), paragraph("voiceGuideStart", "voiceNativeOnly", "voiceUnavailable"), ["settings-voice-uk", "voiceLanguage"],
