@@ -41,7 +41,8 @@
     "安全與隱私",
     "備份與還原",
     "JM Secure Transfer",
-    "說明與支援"
+    "說明與支援",
+    "主畫面小工具"
   ],
   "home": [
     "計數包含 QR 碼記錄和獨立的個人卡片。連結至 QR 碼的卡片、資料夾和行事曆項目不列入計算。",
@@ -158,6 +159,9 @@
       "在設定中開啟關於 JM Notes 查看版本和註冊號碼。使用指南會開啟網站。",
       "提醒缺少時檢查權限、日期和聲音。約會缺少時檢查行事曆權限及選取項目。記錄缺少時檢查資料夾和搜尋範圍。",
       "在聯絡表單中註明裝置、版本和操作步驟。請勿提供密碼、復原碼、QR 碼內容或個人資料。"
+    ],
+    [
+      "在主畫面上查看今天的活動、即將到來的提醒和未完成的待辦事項，離線時也能使用。請先開啟一次 JM Notes 以準備小工具。"
     ]
   ],
   "labels": {
@@ -716,5 +720,94 @@
     "vaultFormatLabel": "備份格式",
     "vaultStandardDescription": "Wi-Fi、eSIM 和邊境入境記錄的加密備份。",
     "vaultFormatDescription": "完整加密備份記錄、卡片、PDF 附件、類別、資料夾、標籤和可移轉的偏好設定。"
+  },
+  "widgets": {
+    "settings": "設定",
+    "apply": "套用",
+    "notice": "即使 App 已鎖定，小工具仍會在 JM Notes 外顯示。裝置可能會保留之前的畫面，直到重新整理。",
+    "modes": [
+      "僅摘要 — 僅日期和數量",
+      "隱藏標題 — 項目類型、時間和數量",
+      "完整詳細資料 — 標題、時間和數量"
+    ],
+    "apple": "長按主畫面空白處。點一下「編輯」，再點一下「加入小工具」，舊版本可點「+」。搜尋 JM Notes，滑動選擇大小，然後點一下「加入小工具」。長按小工具即可選擇其他可用大小。若無此選項，請移除後重新加入。若要移除，請長按小工具並選擇「移除小工具」。",
+    "android": "長按主畫面空白處，選擇「小工具」，找到 JM Notes 並拖曳到所需位置。在華為裝置上，若未顯示選單，可在主畫面上以兩指捏合來尋找「小工具」。長按小工具並拖曳大小調整控點（如有）。若要移除，請選擇「移除」或將小工具拖曳至「移除」。選項依啟動器而異。",
+    "sizes": [
+      "小型顯示日期、目前或下一項活動，以及提醒和待辦事項的數量。",
+      "中型顯示接下來的活動、最近的提醒和待辦事項數量。",
+      "大型依時間順序列出今天的活動、即將到來的提醒和未完成的待辦事項。",
+      "支援特大型的 iPad 和大型 Android 平板電腦會在左側顯示今日行程，右側顯示提醒、待辦事項和明日活動簡表。"
+    ],
+    "usage": "點一下小工具背景、標題列、小型小工具或摘要，即可在平常使用的計畫表中查看今天。點一下項目即可在對應日期查看該項目。如果編輯器已開啟，請先儲存或捨棄草稿。依提示解鎖 JM Notes。若項目已無法查看，計畫表會開啟今天的日期。 在支援的裝置上，點一下某一列即可開啟對應項目。點一下小型小工具或摘要可開啟今天的計畫表。依提示解鎖 JM Notes。若項目已刪除，則開啟計畫表。請在 JM Notes 中編輯或完成項目。移除小工具會保留所有項目。",
+    "refresh": "JM Notes 會預先準備包括今天在內的七天資料。無需開啟應用程式，小工具即可切換到新的一天。重新整理的時間由裝置決定。摘要中的數量可每小時更新一次。空白畫面表示沒有符合條件的項目。顯示「+2 項」表示空間不足，未能顯示兩項。如果小工具無法使用或日期超出已準備的範圍，請開啟並解鎖 JM Notes 以重新整理。",
+    "preview": "SwiftUI 原生預覽",
+    "settingsView": "JM Notes 設定",
+    "images": {
+      "phone-small": {
+        "name": "phone-widget-small.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-medium": {
+        "name": "phone-widget-medium.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-large": {
+        "name": "phone-widget-large.png",
+        "width": 1014,
+        "height": 1062
+      },
+      "phone-hidden": {
+        "name": "phone-widget-hidden.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-summary": {
+        "name": "phone-widget-summary.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-settings": {
+        "name": "phone-widget-settings.png",
+        "width": 1170,
+        "height": 1476
+      },
+      "tablet-small": {
+        "name": "tablet-widget-small.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-medium": {
+        "name": "tablet-widget-medium.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-large": {
+        "name": "tablet-widget-large.png",
+        "width": 756,
+        "height": 756
+      },
+      "tablet-extra": {
+        "name": "tablet-widget-extra.png",
+        "width": 1590,
+        "height": 756
+      },
+      "tablet-hidden": {
+        "name": "tablet-widget-hidden.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-summary": {
+        "name": "tablet-widget-summary.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-settings": {
+        "name": "tablet-widget-settings.png",
+        "width": 1404,
+        "height": 896
+      }
+    }
   }
 }

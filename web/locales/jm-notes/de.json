@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — Ihr privates Notizbuch und Ihr Planer.",
   "a11y.skip": "Zum Inhalt springen",
   "a11y.mainNav": "Hauptnavigation",
-  "a11y.footerNav": "Fußzeilennavigation"
+  "a11y.footerNav": "Fußzeilennavigation",
+  "widgets": "Startbildschirm-Widgets",
+  "widgetsText": "Heutige Aktivitäten, anstehende Erinnerungen und offene Aufgaben auf einen Blick, auch offline. Wählen Sie Klein, Mittel, Groß oder auf unterstützten Tablets Extragroß. Zur Auswahl stehen Alle Details, Titel ausblenden und Nur Zusammenfassung. Widgets bleiben außerhalb der App sichtbar.",
+  "widgetsPreview": "Native SwiftUI-Vorschau",
+  "widgetsGuide": "Kapitel 18 lesen"
 }

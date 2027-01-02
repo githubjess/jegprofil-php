@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — 您的私人筆記本和行事曆。",
   "a11y.skip": "跳至主要內容",
   "a11y.mainNav": "主要導覽",
-  "a11y.footerNav": "頁尾導覽"
+  "a11y.footerNav": "頁尾導覽",
+  "widgets": "主畫面小工具",
+  "widgetsText": "離線查看今日活動、即將到來的提醒和未完成的待辦事項。可選小型、中型、大型，支援的平板電腦還可選特大型。選擇「完整詳細資料」、「隱藏標題」或「僅摘要」。小工具在 App 外可見。",
+  "widgetsPreview": "SwiftUI 原生預覽",
+  "widgetsGuide": "閱讀第 18 章"
 }

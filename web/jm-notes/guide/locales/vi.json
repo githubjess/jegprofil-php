@@ -41,7 +41,8 @@
     "Bảo mật và quyền riêng tư",
     "Sao lưu và khôi phục",
     "JM Secure Transfer",
-    "Trợ giúp và hỗ trợ"
+    "Trợ giúp và hỗ trợ",
+    "Tiện ích màn hình chính"
   ],
   "home": [
     "Bộ đếm gồm bản ghi QR và thẻ cá nhân độc lập. Thẻ liên kết với QR, thư mục và mục kế hoạch không được tính.",
@@ -158,6 +159,9 @@
       "Trong Cài đặt, mở phần giới thiệu JM Notes để xem phiên bản và số đăng ký. Hướng dẫn sử dụng mở trang web.",
       "Nếu thiếu báo, kiểm tra quyền, ngày và âm thanh. Với cuộc hẹn, kiểm tra quyền và lịch đã chọn. Với bản ghi, kiểm tra thư mục và phạm vi tìm kiếm.",
       "Trong biểu mẫu liên hệ, nêu thiết bị, phiên bản và các bước. Không gửi mật khẩu, mã khôi phục, nội dung QR hoặc dữ liệu cá nhân."
+    ],
+    [
+      "Xem hoạt động hôm nay, lời nhắc sắp tới và việc chưa hoàn thành trên màn hình chính, ngay cả khi ngoại tuyến. Mở JM Notes một lần để chuẩn bị tiện ích."
     ]
   ],
   "labels": {
@@ -716,5 +720,94 @@
     "vaultFormatLabel": "Định dạng sao lưu",
     "vaultStandardDescription": "Bản sao lưu mã hóa của các bản ghi Wi-Fi, eSIM và nhập cảnh biên giới.",
     "vaultFormatDescription": "Bản sao lưu mã hóa đầy đủ của các mục, thẻ, tệp PDF đính kèm, danh mục, thư mục, nhãn và tùy chọn có thể chuyển."
+  },
+  "widgets": {
+    "settings": "Cài đặt",
+    "apply": "Áp dụng",
+    "notice": "Tiện ích hiển thị bên ngoài JM Notes ngay cả khi ứng dụng bị khóa. Thiết bị có thể giữ giao diện cũ cho đến khi cập nhật.",
+    "modes": [
+      "Chỉ tóm tắt — Chỉ ngày và số lượng",
+      "Ẩn tiêu đề — Loại mục, giờ và số lượng",
+      "Đầy đủ chi tiết — Tiêu đề, giờ và số lượng"
+    ],
+    "apple": "Chạm và giữ vùng trống trên màn hình chính. Chạm Sửa rồi Thêm tiện ích, hoặc chạm + trên phiên bản cũ. Tìm JM Notes, vuốt để chọn kích thước rồi chạm Thêm tiện ích. Chạm và giữ tiện ích để chọn kích thước khác nếu có. Nếu không, hãy gỡ rồi thêm lại. Để gỡ, chạm và giữ tiện ích rồi chọn Xóa tiện ích.",
+    "android": "Chạm và giữ vùng trống trên màn hình chính. Chọn Tiện ích, tìm JM Notes và kéo tiện ích vào vị trí mong muốn. Trên Huawei, chụm hai ngón tay trên màn hình chính để tìm Tiện ích nếu cần. Chạm và giữ tiện ích rồi kéo điểm điều chỉnh kích thước nếu có. Để gỡ, chọn Xóa hoặc kéo tiện ích đến Xóa. Các tùy chọn tùy thuộc vào trình khởi chạy.",
+    "sizes": [
+      "Nhỏ hiển thị ngày, hoạt động hiện tại hoặc tiếp theo và số lời nhắc, việc cần làm.",
+      "Vừa hiển thị các hoạt động tiếp theo, lời nhắc gần nhất và số việc cần làm.",
+      "Lớn liệt kê hoạt động hôm nay theo thời gian, lời nhắc sắp tới và việc chưa hoàn thành.",
+      "Rất lớn trên iPad và máy tính bảng Android lớn được hỗ trợ hiển thị lịch hôm nay bên trái. Bên phải có lời nhắc, việc cần làm và danh sách ngắn các hoạt động ngày mai."
+    ],
+    "usage": "Chạm vào nền, tiêu đề, tiện ích nhỏ hoặc bản tóm tắt để mở ngày hôm nay trong lịch thông thường. Chạm vào một mục để xem mục đó vào đúng ngày. Nếu đang chỉnh sửa, hãy lưu hoặc hủy bản nháp trước. Mở khóa JM Notes khi được yêu cầu. Nếu mục không còn khả dụng, lịch sẽ mở ở ngày hôm nay. Chỉnh sửa hoặc hoàn thành mục trong JM Notes. Gỡ tiện ích vẫn giữ nguyên các mục.",
+    "refresh": "JM Notes chuẩn bị dữ liệu cho bảy ngày, kể cả hôm nay. Tiện ích có thể chuyển sang ngày mới mà không cần mở ứng dụng. Thiết bị quyết định thời điểm làm mới. Số lượng trong bản tóm tắt có thể được cập nhật mỗi giờ. Màn hình trống nghĩa là không có mục nào để hiển thị. Dòng +2 mục nữa nghĩa là hai mục không đủ chỗ hiển thị. Nếu tiện ích không khả dụng hoặc ngày nằm ngoài khoảng thời gian đã chuẩn bị, hãy mở và mở khóa JM Notes để làm mới.",
+    "preview": "Bản xem trước SwiftUI gốc",
+    "settingsView": "Cài đặt trong JM Notes",
+    "images": {
+      "phone-small": {
+        "name": "phone-widget-small.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-medium": {
+        "name": "phone-widget-medium.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-large": {
+        "name": "phone-widget-large.png",
+        "width": 1014,
+        "height": 1062
+      },
+      "phone-hidden": {
+        "name": "phone-widget-hidden.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-summary": {
+        "name": "phone-widget-summary.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-settings": {
+        "name": "phone-widget-settings.png",
+        "width": 1170,
+        "height": 1632
+      },
+      "tablet-small": {
+        "name": "tablet-widget-small.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-medium": {
+        "name": "tablet-widget-medium.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-large": {
+        "name": "tablet-widget-large.png",
+        "width": 756,
+        "height": 756
+      },
+      "tablet-extra": {
+        "name": "tablet-widget-extra.png",
+        "width": 1590,
+        "height": 756
+      },
+      "tablet-hidden": {
+        "name": "tablet-widget-hidden.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-summary": {
+        "name": "tablet-widget-summary.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-settings": {
+        "name": "tablet-widget-settings.png",
+        "width": 1809,
+        "height": 896
+      }
+    }
   }
 }

@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — 您的私人笔记本和计划本。",
   "a11y.skip": "跳转到正文",
   "a11y.mainNav": "主导航",
-  "a11y.footerNav": "页脚导航"
+  "a11y.footerNav": "页脚导航",
+  "widgets": "主屏幕小组件",
+  "widgetsText": "离线查看今日活动、即将到来的提醒和未完成的待办事项。可选小号、中号、大号，支持的平板电脑还可选超大号。选择“完整详情”“隐藏标题”或“仅摘要”。小组件在应用外可见。",
+  "widgetsPreview": "SwiftUI 原生预览",
+  "widgetsGuide": "阅读第 18 章"
 }

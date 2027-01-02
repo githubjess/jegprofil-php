@@ -41,7 +41,8 @@
     "Sicherheit und Datenschutz",
     "Sicherungen & Wiederherstellungen",
     "JM Secure Transfer",
-    "Hilfe und Support"
+    "Hilfe und Support",
+    "Startbildschirm-Widgets"
   ],
   "home": [
     "Gezählt werden QR-Einträge und eigenständige persönliche Karten. Verknüpfte Karten, Ordner und Planereinträge zählen nicht mit.",
@@ -158,6 +159,9 @@
       "Öffnen Sie in den Einstellungen den Infobereich. Unter Über JM Notes finden Sie Version und Registrierung. Das Benutzerhandbuch öffnet die Website.",
       "Prüfen Sie bei fehlenden Erinnerungen Berechtigung, Datum und Ton. Prüfen Sie bei Terminen Kalenderzugriff und Auswahl, bei Einträgen Ordner und Suchbereich.",
       "Nennen Sie im Kontaktformular Gerät, Version und Schritte. Lassen Sie Passwörter, Sicherungscodes, QR-Inhalte und private Daten weg."
+    ],
+    [
+      "Sehen Sie heutige Aktivitäten, anstehende Erinnerungen und offene Aufgaben direkt auf dem Startbildschirm, auch offline. Öffnen Sie JM Notes einmal, um das Widget vorzubereiten."
     ]
   ],
   "labels": {
@@ -716,5 +720,94 @@
     "vaultFormatLabel": "Sicherungsformat",
     "vaultStandardDescription": "Verschlüsselte Sicherung Ihrer WLAN-, eSIM- und Grenzübertrittseinträge.",
     "vaultFormatDescription": "Vollständige verschlüsselte Sicherung von Einträgen, Karten, PDF-Anhängen, Kategorien, Ordnern, Tags und übertragbaren Einstellungen."
+  },
+  "widgets": {
+    "settings": "Einstellungen",
+    "apply": "Anwenden",
+    "notice": "Widgets sind auch bei gesperrter App außerhalb von JM Notes sichtbar. Bis zur Aktualisierung kann das Gerät eine frühere Ansicht anzeigen.",
+    "modes": [
+      "Nur Zusammenfassung — Nur Datum und Anzahl",
+      "Titel ausblenden — Eintragstypen, Zeiten und Anzahl",
+      "Alle Details — Titel, Zeiten und Anzahl"
+    ],
+    "apple": "Halten Sie eine freie Stelle auf dem Home-Bildschirm gedrückt. Tippen Sie auf Bearbeiten und dann auf Widget hinzufügen oder bei älteren Versionen auf +. Suchen Sie JM Notes, wählen Sie durch Streichen die Größe und tippen Sie auf Widget hinzufügen. Halten Sie das Widget gedrückt, um eine andere Größe zu wählen, sofern verfügbar. Andernfalls entfernen Sie es und fügen es erneut hinzu. Wählen Sie zum Entfernen nach langem Drücken Widget entfernen.",
+    "android": "Halten Sie eine freie Stelle auf dem Startbildschirm gedrückt. Wählen Sie Widgets, suchen Sie JM Notes und ziehen Sie das Widget an die gewünschte Stelle. Auf Huawei können Sie zwei Finger auf dem Startbildschirm zusammenziehen, um Widgets aufzurufen. Halten Sie das Widget gedrückt und ziehen Sie die verfügbaren Griffe, um die Größe zu ändern. Wählen Sie Entfernen oder ziehen Sie es auf Entfernen. Die Optionen hängen vom Launcher ab.",
+    "sizes": [
+      "Klein zeigt das Datum, die aktuelle oder nächste Aktivität und die Anzahl der Erinnerungen und Aufgaben.",
+      "Mittel zeigt die nächsten Aktivitäten, die nächste Erinnerung und die Anzahl der Aufgaben.",
+      "Groß zeigt die heutigen Aktivitäten in zeitlicher Reihenfolge, anstehende Erinnerungen und offene Aufgaben.",
+      "Extragroß zeigt auf unterstützten iPads und großen Android-Tablets links den Tagesplan. Rechts stehen Erinnerungen, Aufgaben und eine kurze Liste der Aktivitäten für morgen."
+    ],
+    "usage": "Tippen Sie auf den Hintergrund, die Kopfzeile, das kleine Widget oder die Zusammenfassung, um den heutigen Tag im gewohnten Planer zu öffnen. Tippen Sie auf einen Eintrag, um ihn an seinem Datum zu sehen. Wenn der Editor geöffnet ist, speichern oder verwerfen Sie zuerst den Entwurf. Entsperren Sie JM Notes bei Aufforderung. Ist der Eintrag nicht mehr verfügbar, öffnet sich der Planer für heute. Bearbeiten und erledigen Sie Einträge in JM Notes. Beim Entfernen des Widgets bleiben die Einträge erhalten.",
+    "refresh": "JM Notes bereitet sieben Tage einschließlich heute vor. Das Widget kann auch bei geschlossener App zum nächsten Tag wechseln. Ihr Gerät bestimmt den Zeitpunkt der Aktualisierung. Die Zahlen in der Zusammenfassung können stündlich aktualisiert werden. Eine leere Ansicht bedeutet, dass es keine passenden Einträge gibt. +2 weitere bedeutet, dass zwei Einträge keinen Platz hatten. Ist das Widget nicht verfügbar oder liegt das Datum außerhalb des vorbereiteten Zeitraums, öffnen und entsperren Sie JM Notes zur Aktualisierung.",
+    "preview": "Native SwiftUI-Vorschau",
+    "settingsView": "Einstellungen in JM Notes",
+    "images": {
+      "phone-small": {
+        "name": "phone-widget-small.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-medium": {
+        "name": "phone-widget-medium.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-large": {
+        "name": "phone-widget-large.png",
+        "width": 1014,
+        "height": 1062
+      },
+      "phone-hidden": {
+        "name": "phone-widget-hidden.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-summary": {
+        "name": "phone-widget-summary.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-settings": {
+        "name": "phone-widget-settings.png",
+        "width": 1170,
+        "height": 1656
+      },
+      "tablet-small": {
+        "name": "tablet-widget-small.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-medium": {
+        "name": "tablet-widget-medium.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-large": {
+        "name": "tablet-widget-large.png",
+        "width": 756,
+        "height": 756
+      },
+      "tablet-extra": {
+        "name": "tablet-widget-extra.png",
+        "width": 1590,
+        "height": 756
+      },
+      "tablet-hidden": {
+        "name": "tablet-widget-hidden.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-summary": {
+        "name": "tablet-widget-summary.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-settings": {
+        "name": "tablet-widget-settings.png",
+        "width": 2088,
+        "height": 896
+      }
+    }
   }
 }

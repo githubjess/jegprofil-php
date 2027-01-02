@@ -289,6 +289,46 @@ function workflow(locale, group, chapter) {
     <ol class="legend">${procedure}</ol>${definition.notes.map(key => `<p class="guidance">${escape(guidance[key])}</p>`).join("")}</div>`;
 }
 
+function widgetChapter(locale, device) {
+  const { widgets: w, ui, language, titles } = locale;
+  const phone = device === "smartphone";
+  const prefix = phone ? "phone" : "tablet";
+  const picture = (key, caption) => {
+    const { name, width, height } = w.images[prefix + "-" + key];
+    const src = "/jm-notes/showcase/" + language + "/" + name;
+    return `<figure style="--image-width:${width}px">
+      <div class="capture"><img src="${src}" width="${width}" height="${height}"
+        loading="lazy" alt="${escape(caption)}"></div>
+      <figcaption><a href="${src}">${escape(caption)} · ${escape(ui.full)}</a></figcaption>
+    </figure>`;
+  };
+  const sizes = ["small", "medium", "large", "extra"].slice(0, phone ? 3 : 4);
+  return `<div class="customization workflow">
+    <p class="muted">${escape(locale.chapters[16][0])}</p>
+    <div class="legend">
+      <section class="guide-step">
+        <h3>iOS / iPadOS</h3><p>${escape(w.apple)}</p>
+        <h3>Android / Huawei</h3><p>${escape(w.android)}</p>
+      </section>
+      <section class="guide-step">
+        <h3><a href="${route(language, device, 13)}#settings-homeWidgets">${escape(w.settings)}</a>
+          · ${escape(titles[17])} · ${escape(w.apply)}</h3>
+        <p>${escape(w.notice)}</p>
+        <ul>${w.modes.map(mode => `<li>${escape(mode)}</li>`).join("")}</ul>
+        <div class="captures">${picture("settings", w.settingsView)}</div>
+        <h3>${escape(w.preview)} · ${phone ? "iPhone" : "iPad"}</h3>
+        <div class="captures">${picture("summary", w.modes[0])}${picture("hidden", w.modes[1])}</div>
+      </section>
+      <section class="guide-step">
+        ${sizes.map((size, index) => `<p>${escape(w.sizes[index])}</p>
+          <div class="captures">${picture(size, w.preview + " · " + (phone ? "iPhone" : "iPad"))}</div>`).join("")}
+        <p>${escape(w.usage)}</p>
+        <p class="guidance">${escape(w.refresh)}</p>
+      </section>
+    </div>
+  </div>`;
+}
+
 function render(locale, device, chapter) {
   const { language, ui, titles } = locale;
   const phone = device === "smartphone";
@@ -300,8 +340,10 @@ function render(locale, device, chapter) {
     ${titles.map((name, i) => `<li><span class="chapter-no">${number(i + 1)}</span><a href="${route(language, device, i + 1)}"${i + 1 === chapter ? ' aria-current="page"' : ""}>${escape(name)}</a></li>`).join("")}
   </ol></nav>`;
   const guide = chapter === 1 ? homePage(locale, group, phone) :
+    chapter === 18 ? widgetChapter(locale, device) :
     chapter === 13 ? "" : workflow(locale, group, chapter);
-  const body = guide + customization(locale, device, chapter, { escape, route, imageUrl, stepMarker });
+  const body = chapter === 18 ? guide :
+    guide + customization(locale, device, chapter, { escape, route, imageUrl, stepMarker });
   const chapterTurn = `<nav class="chapter-turn" aria-label="${escape(ui.chapters)}">
       ${chapter > 1 ? link(chapter - 1, "← " + ui.previous) : ""}
       ${chapter < titles.length ? link(chapter + 1, ui.next + " →") : ""}
@@ -344,7 +386,7 @@ export function* notesGuideFiles() {
   for (const language of Object.keys(languages)) {
     const locale = { language, ...read(`./locales/${language}.json`) };
     for (const device of ["smartphone", "tablet"]) {
-      for (let chapter = 1; chapter <= 17; chapter++) {
+      for (let chapter = 1; chapter <= locale.titles.length; chapter++) {
         const path = route(language, device, chapter).slice(1);
         yield { path: path.endsWith("/") ? path + "index.html" : path, html: render(locale, device, chapter) };
       }

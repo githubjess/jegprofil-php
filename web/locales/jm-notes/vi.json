@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — Sổ tay và lịch lập kế hoạch riêng tư của bạn.",
   "a11y.skip": "Chuyển đến nội dung",
   "a11y.mainNav": "Điều hướng chính",
-  "a11y.footerNav": "Điều hướng chân trang"
+  "a11y.footerNav": "Điều hướng chân trang",
+  "widgets": "Tiện ích màn hình chính",
+  "widgetsText": "Xem hoạt động hôm nay, lời nhắc sắp tới và việc chưa hoàn thành khi ngoại tuyến. Chọn kích thước nhỏ, vừa, lớn hoặc rất lớn trên máy tính bảng được hỗ trợ. Chọn Đầy đủ chi tiết, Ẩn tiêu đề hoặc Chỉ tóm tắt. Tiện ích hiển thị bên ngoài ứng dụng.",
+  "widgetsPreview": "Bản xem trước SwiftUI gốc",
+  "widgetsGuide": "Đọc chương 18"
 }

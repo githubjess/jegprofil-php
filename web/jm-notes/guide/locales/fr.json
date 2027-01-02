@@ -41,7 +41,8 @@
     "Sécurité et confidentialité",
     "Sauvegardes et restaurations",
     "JM Secure Transfer",
-    "Aide et assistance"
+    "Aide et assistance",
+    "Widgets de l’écran d’accueil"
   ],
   "home": [
     "Le compteur inclut les enregistrements QR et les cartes personnelles indépendantes. Les cartes liées à un QR, les dossiers et le planning sont exclus.",
@@ -158,6 +159,9 @@
       "Dans Réglages, ouvrez À propos de JM Notes pour consulter la version et l’enregistrement. Le guide d’utilisation ouvre le site web.",
       "Pour une alerte absente, vérifiez les autorisations, la date et le son. Pour un rendez-vous, contrôlez l’accès au calendrier et la sélection. Pour un enregistrement, vérifiez le dossier et la recherche.",
       "Dans le formulaire de contact, indiquez l’appareil, la version et les étapes. Excluez les mots de passe, les codes de récupération, le contenu QR et les données privées."
+    ],
+    [
+      "Consultez les activités du jour, les rappels à venir et les tâches inachevées sur l’écran d’accueil, même hors ligne. Ouvrez JM Notes une fois pour préparer le widget."
     ]
   ],
   "labels": {
@@ -716,5 +720,94 @@
     "vaultFormatLabel": "Format de sauvegarde",
     "vaultStandardDescription": "Sauvegarde chiffrée de vos entrées Wi-Fi, eSIM et de passage frontalier.",
     "vaultFormatDescription": "Sauvegarde chiffrée complète des enregistrements, cartes, PDF joints, catégories, dossiers, étiquettes et préférences transférables."
+  },
+  "widgets": {
+    "settings": "Réglages",
+    "apply": "Appliquer",
+    "notice": "Les widgets sont visibles hors de JM Notes même si l’app est verrouillée. L’appareil peut conserver une vue antérieure jusqu’à l’actualisation.",
+    "modes": [
+      "Résumé uniquement — Date et nombres uniquement",
+      "Masquer les titres — Types d’éléments, heures et nombres",
+      "Tous les détails — Titres, heures et nombres"
+    ],
+    "apple": "Maintenez le doigt sur une zone vide de l’écran d’accueil. Touchez Modifier, puis Ajouter un widget, ou + sur les anciennes versions. Recherchez JM Notes, balayez pour choisir la taille et touchez Ajouter un widget. Appuyez longuement sur le widget pour choisir une autre taille si elle est proposée. Sinon, supprimez-le et ajoutez-le à nouveau. Pour le retirer, appuyez longuement dessus et choisissez Supprimer le widget.",
+    "android": "Appuyez longuement sur une zone vide de l’écran d’accueil. Choisissez Widgets, recherchez JM Notes et faites glisser le widget à l’endroit souhaité. Sur Huawei, pincez l’écran d’accueil à deux doigts pour afficher Widgets si nécessaire. Appuyez longuement sur le widget et faites glisser les poignées si elles sont disponibles. Pour le retirer, choisissez Supprimer ou faites-le glisser vers Supprimer. Les options varient selon le lanceur.",
+    "sizes": [
+      "Petit affiche la date, l’activité en cours ou la suivante et le nombre de rappels et de tâches.",
+      "Moyen affiche les prochaines activités, le rappel le plus proche et le nombre de tâches.",
+      "Grand présente les activités du jour dans l’ordre chronologique, les rappels à venir et les tâches inachevées.",
+      "Très grand, sur les iPad et les grandes tablettes Android compatibles, affiche l’agenda du jour à gauche. À droite figurent les rappels, les tâches et une courte liste des activités de demain."
+    ],
+    "usage": "Touchez le fond, l’en-tête, le petit widget ou le résumé pour afficher aujourd’hui dans le planning habituel. Touchez un élément pour le voir à sa date. Si l’éditeur est ouvert, enregistrez ou abandonnez d’abord votre brouillon. Déverrouillez JM Notes si nécessaire. Si l’élément n’est plus disponible, le planning s’ouvre à la date du jour. Modifiez ou terminez les éléments dans JM Notes. La suppression du widget conserve vos éléments.",
+    "refresh": "JM Notes prépare sept jours, aujourd’hui compris. Le widget peut passer au jour suivant sans ouvrir l’application. Votre appareil décide quand actualiser le widget. Les totaux du résumé peuvent être actualisés toutes les heures. Une vue vide indique qu’il n’y a aucun élément à afficher. +2 de plus signifie que deux éléments n’ont pas pu être affichés. Si le widget est indisponible ou si la date est hors de la période préparée, ouvrez et déverrouillez JM Notes pour l’actualiser.",
+    "preview": "Aperçu natif SwiftUI",
+    "settingsView": "Réglages de JM Notes",
+    "images": {
+      "phone-small": {
+        "name": "phone-widget-small.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-medium": {
+        "name": "phone-widget-medium.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-large": {
+        "name": "phone-widget-large.png",
+        "width": 1014,
+        "height": 1062
+      },
+      "phone-hidden": {
+        "name": "phone-widget-hidden.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-summary": {
+        "name": "phone-widget-summary.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-settings": {
+        "name": "phone-widget-settings.png",
+        "width": 1170,
+        "height": 1656
+      },
+      "tablet-small": {
+        "name": "tablet-widget-small.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-medium": {
+        "name": "tablet-widget-medium.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-large": {
+        "name": "tablet-widget-large.png",
+        "width": 756,
+        "height": 756
+      },
+      "tablet-extra": {
+        "name": "tablet-widget-extra.png",
+        "width": 1590,
+        "height": 756
+      },
+      "tablet-hidden": {
+        "name": "tablet-widget-hidden.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-summary": {
+        "name": "tablet-widget-summary.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-settings": {
+        "name": "tablet-widget-settings.png",
+        "width": 2086,
+        "height": 896
+      }
+    }
   }
 }

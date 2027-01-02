@@ -133,9 +133,13 @@ export function customization(locale, device, chapter, { escape, route, imageUrl
   const index = groups.map(([group, ...keys]) =>
     `<div><h3>${label(group)}</h3><ol start="${start}">${keys.map(key =>
       `<li value="${start++}"><a href="#settings-${key}">${label(key)}</a></li>`).join("")}</ol></div>`).join("");
+  const widgetLink = `<p id="settings-homeWidgets" class="guidance">
+    <a href="${route(language, device, 18)}">${escape(locale.titles[17])}</a>
+    · ${escape(locale.widgets.modes[0])}</p>`;
   const opening = `<p>${text("access")} ${text(phone ? "phone" : "tablet")}</p>
     ${figure("access", "settingsTitle", "settings-overview", 1)}
     <nav class="settings-index" aria-label="${label("settingsTitle")}">${index}</nav>
+    ${widgetLink}
     ${phone ? shots(["settings-top", "settingsTitle"], ["settings-middle", "backupRestoreSection"], ["settings-bottom", "settingsAboutSection"])
       : shots(["settings-top", "settingsTitle"])}`;
   const row = (n, copy, ...parts) => {

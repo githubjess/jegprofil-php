@@ -76,6 +76,8 @@ function updateLinks() {
     link.href = `/jm-notes/guide/v2.1/${family}/${suffix}`;
     link.hreflang = language;
   }
+  document.querySelector("#widget-guide").href =
+    `/jm-notes/guide/v2.1/smartphone/${suffix}chapter-18.html`;
   document.querySelector("#contact").href = `/contact/?lang=${language}`;
   for (const link of document.querySelectorAll("#privacy-link, #footerPrivacy, #headerPrivacy")) {
     link.href = `/jm-notes/privacy/?lang=${language}`;
@@ -102,9 +104,10 @@ for (const button of buttons) {
     const url = `/jm-notes/showcase/${language}/${shot}.png`;
     document.querySelector("#image-title").textContent = title;
     full.alt = `JM Notes — ${device} — ${title}`;
-    full.dataset.family = tablet ? "tablet" : "phone";
-    full.width = tablet ? 2732 : 1170;
-    full.height = tablet ? 2048 : 2532;
+    const widget = shot === "phone-widget-medium";
+    full.dataset.family = widget ? "widget" : tablet ? "tablet" : "phone";
+    full.width = widget ? 1014 : tablet ? 2732 : 1170;
+    full.height = widget ? 474 : tablet ? 2048 : 2532;
     full.src = url;
     original.href = url;
     document.querySelector("#image-meta").textContent = `${full.width} × ${full.height} px · PNG`;

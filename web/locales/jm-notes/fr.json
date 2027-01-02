@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — Votre carnet et agenda privés.",
   "a11y.skip": "Aller au contenu",
   "a11y.mainNav": "Navigation principale",
-  "a11y.footerNav": "Navigation du pied de page"
+  "a11y.footerNav": "Navigation du pied de page",
+  "widgets": "Widgets de l’écran d’accueil",
+  "widgetsText": "Consultez hors ligne les activités du jour, les rappels à venir et les tâches inachevées. Choisissez un format petit, moyen, grand ou très grand sur les tablettes compatibles. Sélectionnez Tous les détails, Masquer les titres ou Résumé uniquement. Les widgets restent visibles hors de l’app.",
+  "widgetsPreview": "Aperçu natif SwiftUI",
+  "widgetsGuide": "Lire le chapitre 18"
 }

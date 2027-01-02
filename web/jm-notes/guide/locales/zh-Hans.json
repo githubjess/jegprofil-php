@@ -41,7 +41,8 @@
     "安全与隐私",
     "备份与恢复",
     "JM Secure Transfer",
-    "帮助与支持"
+    "帮助与支持",
+    "主屏幕小组件"
   ],
   "home": [
     "计数包括二维码记录和独立的个人卡片。与二维码关联的卡片、文件夹和计划本条目不计入。",
@@ -158,6 +159,9 @@
       "在设置中打开关于 JM Notes 查看版本和注册号。用户指南会打开网站。",
       "提醒缺失时检查权限、日期和声音。预约缺失时检查日历权限和选择。记录缺失时检查文件夹和搜索范围。",
       "在联系表单中注明设备、版本和操作步骤。不要提供密码、恢复码、二维码内容或个人信息。"
+    ],
+    [
+      "在主屏幕上查看今天的活动、即将到来的提醒和未完成的待办事项，离线时也能使用。请先打开一次 JM Notes 以准备小组件。"
     ]
   ],
   "labels": {
@@ -716,5 +720,94 @@
     "vaultFormatLabel": "备份格式",
     "vaultStandardDescription": "Wi-Fi、eSIM 和边境入境记录的加密备份。",
     "vaultFormatDescription": "完整加密备份记录、卡片、PDF 附件、类别、文件夹、标签和可迁移的偏好设置。"
+  },
+  "widgets": {
+    "settings": "设置",
+    "apply": "应用",
+    "notice": "即使应用已锁定，小组件仍会在 JM Notes 外显示。设备可能会保留之前的画面，直到刷新。",
+    "modes": [
+      "仅摘要 — 仅日期和数量",
+      "隐藏标题 — 项目类型、时间和数量",
+      "完整详情 — 标题、时间和数量"
+    ],
+    "apple": "长按主屏幕空白处。轻点“编辑”，再轻点“添加小组件”，旧版本可轻点“+”。搜索 JM Notes，滑动选择尺寸，然后轻点“添加小组件”。长按小组件即可选择其他可用尺寸。如果没有此选项，请移除后重新添加。若要移除，请长按小组件并选择“移除小组件”。",
+    "android": "长按主屏幕空白处，选择“小组件”，找到 JM Notes 并拖到所需位置。在华为设备上，如果没有显示菜单，可在主屏幕上双指捏合以找到“窗口小工具”。长按小组件并拖动尺寸调节手柄（如有）。若要移除，请选择“移除”或将小组件拖到“移除”处。具体选项取决于启动器。",
+    "sizes": [
+      "小号显示日期、当前或下一项活动，以及提醒和待办事项的数量。",
+      "中号显示接下来的活动、最近的提醒和待办事项数量。",
+      "大号按时间顺序列出今天的活动、即将到来的提醒和未完成的待办事项。",
+      "支持超大号的 iPad 和大型 Android 平板电脑会在左侧显示今日安排，右侧显示提醒、待办事项和明日活动简表。"
+    ],
+    "usage": "轻点小组件背景、标题栏、小号小组件或摘要，即可在常用的计划本中查看今天。轻点项目即可在对应日期查看该项目。如果编辑器已打开，请先保存或放弃草稿。按提示解锁 JM Notes。若项目已无法查看，计划本会打开今天的日期。 在支持的设备上，轻点一行即可打开对应项目。轻点小号小组件或摘要可打开今天的计划本。按提示解锁 JM Notes。若项目已删除，则打开计划本。请在 JM Notes 中编辑或完成项目。移除小组件会保留所有项目。",
+    "refresh": "JM Notes 会预先准备包括今天在内的七天数据。无需打开应用，小组件即可切换到新的一天。刷新时间由设备决定。摘要中的数量可每小时更新一次。空白视图表示没有符合条件的项目。显示“+2 项”表示空间不足，未能显示两项。如果小组件不可用或日期超出已准备的范围，请打开并解锁 JM Notes 以刷新。",
+    "preview": "SwiftUI 原生预览",
+    "settingsView": "JM Notes 设置",
+    "images": {
+      "phone-small": {
+        "name": "phone-widget-small.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-medium": {
+        "name": "phone-widget-medium.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-large": {
+        "name": "phone-widget-large.png",
+        "width": 1014,
+        "height": 1062
+      },
+      "phone-hidden": {
+        "name": "phone-widget-hidden.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-summary": {
+        "name": "phone-widget-summary.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-settings": {
+        "name": "phone-widget-settings.png",
+        "width": 1170,
+        "height": 1476
+      },
+      "tablet-small": {
+        "name": "tablet-widget-small.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-medium": {
+        "name": "tablet-widget-medium.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-large": {
+        "name": "tablet-widget-large.png",
+        "width": 756,
+        "height": 756
+      },
+      "tablet-extra": {
+        "name": "tablet-widget-extra.png",
+        "width": 1590,
+        "height": 756
+      },
+      "tablet-hidden": {
+        "name": "tablet-widget-hidden.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-summary": {
+        "name": "tablet-widget-summary.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-settings": {
+        "name": "tablet-widget-settings.png",
+        "width": 1329,
+        "height": 896
+      }
+    }
   }
 }

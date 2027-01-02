@@ -41,7 +41,8 @@
     "Security & privacy",
     "Backups & Restores",
     "JM Secure Transfer",
-    "Help & support"
+    "Help & support",
+    "Home Screen widgets"
   ],
   "home": [
     "The count includes QR records and independent Personal Cards. Cards linked to a QR record, folders and Planner entries are excluded.",
@@ -158,6 +159,9 @@
       "Open Settings and scroll to About. Open About JM Notes to find the version and registration. The User Guide entry opens the website guide.",
       "For a missing alert, check notification access, the date and the sound. For a missing appointment, check calendar access and selection. For a missing record, check the folder and search scope.",
       "Use the website contact form. Include your device type, app version and steps to reproduce the issue. Leave out passwords, backup codes, QR contents and personal data."
+    ],
+    [
+      "See today’s Activities, upcoming Reminders and unfinished To-dos on your Home Screen, even offline. Open JM Notes once to prepare the widget."
     ]
   ],
   "labels": {
@@ -716,5 +720,94 @@
     "vaultFormatLabel": "Backup format",
     "vaultStandardDescription": "Encrypted backup of your Wi-Fi, eSIM and Border Entry records.",
     "vaultFormatDescription": "Complete encrypted backup of records, cards, PDF attachments, categories, folders, tags, and portable preferences."
+  },
+  "widgets": {
+    "settings": "Settings",
+    "apply": "Apply",
+    "notice": "Widgets are visible outside JM Notes, even when the app is locked. Your device may keep an earlier view until it refreshes.",
+    "modes": [
+      "Summary only — Date and counts only",
+      "Hide titles — Entry types, times and counts",
+      "Full details — Titles, times and counts"
+    ],
+    "apple": "Touch and hold an empty area of the Home Screen. Tap Edit, then Add Widget, or tap + on earlier versions. Find JM Notes, swipe to choose a size and tap Add Widget. To change the size, touch and hold the widget and choose a size if offered. Otherwise, remove it and add it again. To remove it, touch and hold it and choose Remove Widget.",
+    "android": "Touch and hold an empty area of the Home Screen. Choose Widgets, find JM Notes and drag the widget into place. On Huawei, pinch the Home Screen with two fingers to find Widgets if the menu does not appear. Touch and hold the widget and drag the resize handles if available. To remove it, touch and hold it and choose Remove or drag it to Remove. Options vary by launcher.",
+    "sizes": [
+      "Small shows the date, the current or next Activity and counts for Reminders and To-dos.",
+      "Medium adds the next Activities and the nearest Reminder, with a To-do count.",
+      "Large lists today’s Activities in time order, followed by upcoming Reminders and unfinished To-dos.",
+      "Extra large, on supported iPads and large Android tablets, shows today’s agenda on the left. The right column includes Reminders, To-dos and a short list of tomorrow’s Activities."
+    ],
+    "usage": "Tap the widget background, header, small widget or summary to open today in the regular Planner. Tap an entry to see it on its date. If an editor is open, save or cancel your draft first. Unlock JM Notes when asked. If the entry is no longer available, the Planner opens on today. Edit or complete items in JM Notes. Removing a widget leaves your entries intact.",
+    "refresh": "JM Notes prepares seven days including today. The widget can move to the next day without opening the app. Your device controls refresh timing. Summary counts can update hourly. An empty view means there are no eligible items. A count such as +2 more means that two entries did not fit. If the widget is unavailable or the date is outside the prepared period, open and unlock JM Notes to refresh it.",
+    "preview": "Native SwiftUI preview",
+    "settingsView": "Settings in JM Notes",
+    "images": {
+      "phone-small": {
+        "name": "phone-widget-small.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-medium": {
+        "name": "phone-widget-medium.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-large": {
+        "name": "phone-widget-large.png",
+        "width": 1014,
+        "height": 1062
+      },
+      "phone-hidden": {
+        "name": "phone-widget-hidden.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-summary": {
+        "name": "phone-widget-summary.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-settings": {
+        "name": "phone-widget-settings.png",
+        "width": 1170,
+        "height": 1536
+      },
+      "tablet-small": {
+        "name": "tablet-widget-small.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-medium": {
+        "name": "tablet-widget-medium.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-large": {
+        "name": "tablet-widget-large.png",
+        "width": 756,
+        "height": 756
+      },
+      "tablet-extra": {
+        "name": "tablet-widget-extra.png",
+        "width": 1590,
+        "height": 756
+      },
+      "tablet-hidden": {
+        "name": "tablet-widget-hidden.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-summary": {
+        "name": "tablet-widget-summary.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-settings": {
+        "name": "tablet-widget-settings.png",
+        "width": 1832,
+        "height": 896
+      }
+    }
   }
 }

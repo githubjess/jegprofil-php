@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — Tu cuaderno y planificador privados.",
   "a11y.skip": "Saltar al contenido",
   "a11y.mainNav": "Navegación principal",
-  "a11y.footerNav": "Navegación del pie de página"
+  "a11y.footerNav": "Navegación del pie de página",
+  "widgets": "Widgets de la pantalla de inicio",
+  "widgetsText": "Consulta sin conexión las actividades de hoy, los próximos recordatorios y las tareas pendientes. Elige un tamaño pequeño, mediano, grande o extragrande en tablets compatibles. Selecciona Todos los detalles, Ocultar títulos o Solo resumen. Los widgets se ven fuera de la app.",
+  "widgetsPreview": "Vista previa nativa de SwiftUI",
+  "widgetsGuide": "Leer el capítulo 18"
 }

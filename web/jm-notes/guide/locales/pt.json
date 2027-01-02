@@ -41,7 +41,8 @@
     "Segurança e privacidade",
     "Backups e restaurações",
     "JM Secure Transfer",
-    "Ajuda e suporte"
+    "Ajuda e suporte",
+    "Widgets do ecrã inicial"
   ],
   "home": [
     "O contador inclui registros QR e cartões pessoais independentes. Exclui cartões vinculados a um QR, pastas e entradas do planeador.",
@@ -158,6 +159,9 @@
       "Nas configurações, toque na linha com a versão 2.1.0, abaixo da política de privacidade, para ver o registro do JM Notes. O guia do usuário abre o site.",
       "Se faltar um alerta, confira permissão, data e som. Para compromissos, confira acesso e seleção de calendários. Para registros, confira a pasta e a pesquisa.",
       "No formulário de contato, informe o dispositivo, a versão e as etapas. Não inclua senhas, códigos de recuperação, conteúdo QR ou dados pessoais."
+    ],
+    [
+      "Veja as atividades de hoje, os próximos lembretes e as tarefas por concluir no ecrã inicial, mesmo sem ligação. Abra o JM Notes uma vez para preparar o widget."
     ]
   ],
   "labels": {
@@ -716,5 +720,94 @@
     "vaultFormatLabel": "Formato de backup",
     "vaultStandardDescription": "Cópia encriptada dos seus registos de Wi-Fi, eSIM e entrada fronteiriça.",
     "vaultFormatDescription": "Backup criptografado completo de registros, cartões, anexos PDF, categorias, pastas, etiquetas e preferências transferíveis."
+  },
+  "widgets": {
+    "settings": "Configurações",
+    "apply": "Aplicar",
+    "notice": "Os widgets são visíveis fora do JM Notes mesmo com a aplicação bloqueada. O dispositivo pode manter uma vista anterior até à atualização.",
+    "modes": [
+      "Apenas resumo — Apenas data e quantidades",
+      "Ocultar títulos — Tipos de item, horas e quantidades",
+      "Todos os detalhes — Títulos, horas e quantidades"
+    ],
+    "apple": "Toque sem soltar numa área vazia do ecrã inicial. Toque em Editar e em Adicionar widget ou em + nas versões anteriores. Procure JM Notes, passe o dedo para escolher o tamanho e toque em Adicionar widget. Toque sem soltar no widget para escolher outro tamanho, se disponível. Caso contrário, remova-o e volte a adicioná-lo. Para o remover, toque sem soltar e escolha Remover widget.",
+    "android": "Toque sem soltar numa área vazia do ecrã inicial. Escolha Widgets, procure JM Notes e arraste o widget para o local pretendido. Em dispositivos Huawei, junte dois dedos no ecrã inicial para aceder a Widgets se necessário. Toque sem soltar no widget e arraste as alças de redimensionamento, se disponíveis. Escolha Remover ou arraste o widget para Remover. As opções variam consoante o iniciador.",
+    "sizes": [
+      "Pequeno mostra a data, a atividade atual ou seguinte e o número de lembretes e tarefas.",
+      "Médio apresenta as próximas atividades, o lembrete mais próximo e o número de tarefas.",
+      "Grande ordena as atividades de hoje por hora e apresenta os próximos lembretes e as tarefas por concluir.",
+      "Extra grande, em iPads e tablets Android grandes compatíveis, apresenta a agenda de hoje à esquerda. À direita estão os lembretes, as tarefas e uma breve lista das atividades de amanhã."
+    ],
+    "usage": "Toque no fundo, no cabeçalho, no widget pequeno ou no resumo para abrir o dia de hoje na agenda habitual. Toque num item para o ver na respetiva data. Se o editor estiver aberto, guarde ou descarte primeiro o rascunho. Desbloqueie o JM Notes quando solicitado. Se o item já não estiver disponível, a agenda abre no dia de hoje. Edite ou conclua os itens no JM Notes. Ao remover o widget, os itens são mantidos.",
+    "refresh": "O JM Notes prepara sete dias, incluindo hoje. O widget pode passar para o dia seguinte sem abrir a aplicação. O dispositivo decide quando atualizar o widget. As contagens do resumo podem ser atualizadas de hora a hora. Uma vista vazia indica que não há itens a apresentar. +2 mais significa que dois itens não couberam. Se o widget estiver indisponível ou a data estiver fora do período preparado, abra e desbloqueie o JM Notes para o atualizar.",
+    "preview": "Pré-visualização nativa em SwiftUI",
+    "settingsView": "Definições do JM Notes",
+    "images": {
+      "phone-small": {
+        "name": "phone-widget-small.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-medium": {
+        "name": "phone-widget-medium.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-large": {
+        "name": "phone-widget-large.png",
+        "width": 1014,
+        "height": 1062
+      },
+      "phone-hidden": {
+        "name": "phone-widget-hidden.png",
+        "width": 1014,
+        "height": 474
+      },
+      "phone-summary": {
+        "name": "phone-widget-summary.png",
+        "width": 423,
+        "height": 423
+      },
+      "phone-settings": {
+        "name": "phone-widget-settings.png",
+        "width": 1170,
+        "height": 1560
+      },
+      "tablet-small": {
+        "name": "tablet-widget-small.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-medium": {
+        "name": "tablet-widget-medium.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-large": {
+        "name": "tablet-widget-large.png",
+        "width": 756,
+        "height": 756
+      },
+      "tablet-extra": {
+        "name": "tablet-widget-extra.png",
+        "width": 1590,
+        "height": 756
+      },
+      "tablet-hidden": {
+        "name": "tablet-widget-hidden.png",
+        "width": 756,
+        "height": 340
+      },
+      "tablet-summary": {
+        "name": "tablet-widget-summary.png",
+        "width": 340,
+        "height": 340
+      },
+      "tablet-settings": {
+        "name": "tablet-widget-settings.png",
+        "width": 2086,
+        "height": 896
+      }
+    }
   }
 }

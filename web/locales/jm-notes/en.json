@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — Your private notebook and planner.",
   "a11y.skip": "Skip to content",
   "a11y.mainNav": "Main navigation",
-  "a11y.footerNav": "Footer navigation"
+  "a11y.footerNav": "Footer navigation",
+  "widgets": "Home Screen widgets",
+  "widgetsText": "See today’s Activities, upcoming Reminders and unfinished To-dos offline. Choose small, medium or large, or extra large on supported tablets. Select Full details, Hide titles or Summary only. Widgets remain visible outside the app.",
+  "widgetsPreview": "Native SwiftUI preview",
+  "widgetsGuide": "Read Chapter 18"
 }

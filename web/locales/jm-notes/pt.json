@@ -79,5 +79,9 @@
   "page.title": "JM Notes V2.1 — O seu caderno e planeador privados.",
   "a11y.skip": "Saltar para o conteúdo",
   "a11y.mainNav": "Navegação principal",
-  "a11y.footerNav": "Navegação do rodapé"
+  "a11y.footerNav": "Navegação do rodapé",
+  "widgets": "Widgets do ecrã inicial",
+  "widgetsText": "Veja as atividades de hoje, os próximos lembretes e as tarefas por concluir, mesmo offline. Escolha um tamanho pequeno, médio, grande ou extra grande em tablets compatíveis. Selecione Todos os detalhes, Ocultar títulos ou Apenas resumo. Os widgets continuam visíveis fora da aplicação.",
+  "widgetsPreview": "Pré-visualização nativa em SwiftUI",
+  "widgetsGuide": "Ler o capítulo 18"
 }
