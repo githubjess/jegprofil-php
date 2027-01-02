@@ -124,7 +124,7 @@
     [
       "Xem cuộc hẹn bên ngoài và xử lý trùng lịch.",
       "Mở Kế hoạch trong Cài đặt. Bật cuộc hẹn, cấp quyền, chọn lịch và áp dụng. Apple cần quyền truy cập đầy đủ. Trên Android kiểm tra quyền và danh sách lịch.",
-      "Làm mới lịch. Thêm chi tiết cục bộ vào cuộc hẹn chỉ đọc. Khi trùng lịch, chọn trước, sau, giờ khác, giữ cả hai hoặc xem lại sau nếu có. Sửa mục cố định trong trình sửa.",
+      "Thay đổi tự động hiển thị khi lịch trên thiết bị được cập nhật. Thêm chi tiết cục bộ vào cuộc hẹn chỉ đọc. Khi trùng lịch, chọn trước, sau, giờ khác, giữ cả hai hoặc xem lại sau nếu có. Sửa mục cố định trong trình sửa.",
       "Xuất hoạt động có giờ sang lịch cho phép ghi. Chọn có chia sẻ tiêu đề hay không, xem trước và xác nhận. Bản sao tách biệt với bản gốc."
     ],
     [
@@ -809,5 +809,40 @@
         "height": 896
       }
     }
+  },
+  "appleCalendar": {
+    "title": "Lịch Apple từ máy Mac đến {device}",
+    "intro": "Lịch trên máy Mac → iCloud → Lịch trên {device} → Kế hoạch trong JM Notes. Dùng cùng một Tài khoản Apple trên cả hai thiết bị. JM Notes đọc các lịch có trên {device}. Bạn không cần thêm ứng dụng, tài khoản email hay thao tác nhập lịch thủ công.",
+    "macSetup": "Nếu đã thiết lập lịch iCloud trên máy Mac, bạn có thể bỏ qua bước này. Nếu chưa, chọn menu Apple → Cài đặt hệ thống → tên của bạn → iCloud. Trong mục Đã lưu vào iCloud, bấm Xem tất cả rồi bật Lịch iCloud. Trên phiên bản cũ hơn, chọn Ứng dụng sử dụng iCloud → Hiển thị tất cả → Lịch.",
+    "macList": "Mở Lịch. Bấm nút danh sách lịch ở góc trên bên trái hoặc chọn Xem → Hiển thị danh sách lịch. Trong mục iCloud, tìm lịch mà bạn có quyền chỉnh sửa. Các sự kiện trong mục Trên máy Mac của tôi chỉ lưu trên máy Mac đó.",
+    "create": "Tạo cuộc hẹn",
+    "example": "Chọn Tháng rồi bấm hai lần vào Chủ nhật, ngày 3 tháng 1 năm 2027. Nhập “Project meeting” và nhấn Return. Bấm vào ngày trong cửa sổ chỉnh sửa rồi bỏ chọn Cả ngày nếu đang bật. Đặt thời gian bắt đầu là 10:00 ngày 3 tháng 1 và kết thúc lúc 10:30 cùng ngày.",
+    "save": "Mở menu chọn lịch có dấu màu trong cửa sổ chỉnh sửa. Chọn một lịch iCloud có sẵn mà bạn có quyền chỉnh sửa, chẳng hạn “Calendar”. Bấm ra ngoài cửa sổ chỉnh sửa để hoàn tất. Cửa sổ này không có nút Lưu riêng. Trong chế độ xem Tháng, kiểm tra xem “Project meeting” đã xuất hiện vào ngày 3 tháng 1 chưa. Bấm hai lần vào cuộc hẹn để kiểm tra giờ và lịch.",
+    "mobileSetup": "Trên {device}, mở Cài đặt → tên của bạn → iCloud. Trong mục Đã lưu vào iCloud, chạm vào Xem tất cả rồi chọn Lịch iCloud. Bật Sử dụng trên {device} này nếu cần. Trên phiên bản cũ hơn, chạm vào Hiển thị tất cả rồi bật Lịch.",
+    "phoneList": "Mở Lịch và chạm vào biểu tượng lịch ở cuối màn hình. Trong mục iCloud, chọn lịch bạn đã dùng trên máy Mac.",
+    "tabletList": "Mở Lịch và chạm vào biểu tượng lịch ở góc trên bên trái để mở thanh bên. Trong mục iCloud, chọn lịch bạn đã dùng trên máy Mac.",
+    "verify": "Mở ngày 3 tháng 1 ở chế độ xem Ngày. Kiểm tra xem “Project meeting” có hiển thị từ 10:00 đến 10:30 không.",
+    "settings": "Bật “{show}”. Cấp toàn quyền truy cập lịch khi được yêu cầu. Trong mục “{choose}”, chọn cùng lịch iCloud đó. Bạn có thể chọn nhiều lịch. Chạm vào “{apply}”.",
+    "planner": "Quay lại màn hình Kế hoạch chính và chọn Chủ nhật, ngày 3 tháng 1. Tìm “Project meeting” lúc 10:00. Tên lịch gốc hiển thị trên cuộc hẹn.",
+    "sync": "Khi bạn tạo, sửa hoặc xóa cuộc hẹn trên máy Mac, iCloud đồng bộ thay đổi với {device}. Quá trình này có thể mất vài phút. JM Notes tự động hiển thị thay đổi ngay khi lịch trên thiết bị cung cấp dữ liệu. Thời gian đồng bộ do dịch vụ của Apple quyết định.",
+    "physical": "Trong lần thử trên iPhone thật, cuộc hẹn xuất hiện trong JM Notes ngay khi hiển thị trong Lịch của Apple trên iPhone.",
+    "missing": "Không thấy cuộc hẹn",
+    "troubleApple": "Trước tiên, kiểm tra Lịch của Apple trên {device}. Nếu không thấy cuộc hẹn, hãy kiểm tra xem bạn đã lưu vào lịch iCloud trên máy Mac, đã chọn lịch đó trên {device} và đã bật Lịch iCloud trên cả hai thiết bị hay chưa. Kiểm tra kết nối internet và Tài khoản Apple trên từng thiết bị. Nếu cần, kéo danh sách lịch xuống trên thiết bị di động hoặc chọn Xem → Làm mới lịch trên máy Mac.",
+    "troubleJM": "Nếu cuộc hẹn đã có trong Lịch của Apple, kiểm tra công tắc và các lịch đã chọn trong JM Notes → Cài đặt → Kế hoạch. Trong Cài đặt của thiết bị → Quyền riêng tư & Bảo mật → Lịch, xác nhận JM Notes có toàn quyền truy cập.",
+    "details": "Mở cuộc hẹn và chạm vào “{add}”. Trong “{details}”, thêm ghi chú riêng tư, danh sách kiểm tra, lời nhắc hoặc liên kết đến Thẻ cá nhân. Chạm vào “{apply}”. JM Notes lưu riêng các thông tin này. Cuộc hẹn gốc trong Lịch của Apple vẫn giữ nguyên.",
+    "appleShot": "Ví dụ của Apple",
+    "localShot": "Lịch của Apple trên {device} · ví dụ cục bộ trên trình mô phỏng",
+    "appShot": "JM Notes · bản xem trước trên {device} với dữ liệu mẫu",
+    "references": "Bộ phận hỗ trợ của Apple",
+    "timing": "Thay đổi tự động hiển thị khi lịch trên thiết bị được cập nhật.",
+    "future": "Để thử, hãy chọn một ngày trong tương lai. Kế hoạch hiển thị các cuộc hẹn từ lịch bên ngoài kể từ hôm nay.",
+    "toolbar": "Danh sách lịch và các chế độ xem",
+    "editor": "Cuộc hẹn, thời gian và menu chọn lịch",
+    "icloud": "Cài đặt Lịch iCloud",
+    "list": "Danh sách lịch",
+    "appointment": "Lịch và cuộc hẹn",
+    "syncTitle": "Đồng bộ hóa",
+    "privateTitle": "Thông tin riêng tư",
+    "addDetails": "Thêm chi tiết của tôi"
   }
 }

@@ -124,7 +124,7 @@
     [
       "Veja compromissos externos e revise conflitos.",
       "Abra o planeador nas configurações. Ative os compromissos, permita o acesso, escolha os calendários e aplique. A Apple exige acesso total. No Android, confira a permissão e os calendários disponíveis.",
-      "Atualize os calendários. Adicione detalhes locais a um compromisso somente leitura. Escolha antes, depois, outro horário, manter ambos ou revisar depois conforme as opções. Edite entradas fixas no editor.",
+      "As alterações aparecem automaticamente assim que o calendário do dispositivo é atualizado. Adicione detalhes locais a um compromisso somente leitura. Escolha antes, depois, outro horário, manter ambos ou revisar depois conforme as opções. Edite entradas fixas no editor.",
       "Exporte uma atividade local com horário para um calendário gravável. Escolha se o título será compartilhado, confira a prévia e confirme. A cópia fica separada."
     ],
     [
@@ -809,5 +809,40 @@
         "height": 896
       }
     }
+  },
+  "appleCalendar": {
+    "title": "Calendário da Apple do Mac para o {device}",
+    "intro": "Calendário no Mac → iCloud → Calendário no {device} → Planeador do JM Notes. Use a mesma Conta Apple nos dois dispositivos. O JM Notes lê os calendários disponíveis no {device}. Não precisa de outra aplicação, de uma conta de e-mail adicional nem de importar calendários manualmente.",
+    "macSetup": "Se já usa calendários do iCloud no Mac, ignore esta configuração. Caso contrário, escolha o menu Apple → Definições do Sistema → o seu nome → iCloud. Em «Guardado no iCloud», clique em «Ver tudo» e ative «Calendário do iCloud». Nas versões anteriores, procure «Aplicações que usam o iCloud» → «Mostrar tudo» → «Calendários».",
+    "macList": "Abra o Calendário. Clique no botão da lista de calendários no canto superior esquerdo ou escolha Visualização → Mostrar lista de calendários. Na secção iCloud, procure um calendário que possa editar. Os eventos em «No meu Mac» ficam nesse Mac.",
+    "create": "Criar um compromisso",
+    "example": "Escolha «Mês» e faça duplo clique em domingo, 3 de janeiro de 2027. Escreva «Project meeting» e prima Enter. No editor, clique na data e desmarque «Todo o dia» se estiver selecionado. Defina o início para 3 de janeiro às 10:00 e o fim para as 10:30 do mesmo dia.",
+    "save": "Abra o menu colorido de calendários no editor. Escolha um calendário existente do iCloud que possa editar, como «Calendar». Clique fora do editor para terminar. Este editor não tem um botão Guardar separado. Confirme na vista mensal que «Project meeting» aparece a 3 de janeiro. Faça duplo clique no compromisso para verificar a hora e o calendário.",
+    "mobileSetup": "No {device}, abra Definições → o seu nome → iCloud. Em «Guardado no iCloud», toque em «Ver tudo» e depois em «Calendário do iCloud». Ative «Usar neste {device}» se necessário. Nas versões anteriores, toque em «Mostrar tudo» e ative «Calendários».",
+    "phoneList": "Abra o Calendário e toque no ícone do calendário na parte inferior. Na secção iCloud, selecione o calendário que usou no Mac.",
+    "tabletList": "Abra o Calendário e toque no ícone do calendário no canto superior esquerdo para mostrar a barra lateral. Na secção iCloud, selecione o calendário que usou no Mac.",
+    "verify": "Abra o dia 3 de janeiro na vista Dia. Confirme que «Project meeting» aparece das 10:00 às 10:30.",
+    "settings": "Ative «{show}». Quando lhe for solicitado, conceda acesso total aos calendários. Em «{choose}», selecione o mesmo calendário do iCloud. Pode escolher vários. Toque em «{apply}».",
+    "planner": "Regresse ao planeador principal e selecione domingo, 3 de janeiro. Procure «Project meeting» às 10:00. O compromisso indica o calendário de origem.",
+    "sync": "Quando cria, altera ou elimina um compromisso no Mac, o iCloud sincroniza a alteração com o {device}. Isto pode demorar vários minutos. O JM Notes apresenta a alteração automaticamente assim que o calendário do dispositivo a disponibiliza. A Apple controla o tempo de sincronização.",
+    "physical": "Num teste num iPhone físico, o compromisso apareceu no JM Notes assim que ficou visível no Calendário da Apple no iPhone.",
+    "missing": "Falta um compromisso",
+    "troubleApple": "Verifique primeiro o Calendário da Apple no {device}. Se o compromisso não aparecer, confirme que o guardou num calendário do iCloud no Mac, que selecionou esse calendário no {device} e que o Calendário do iCloud está ativo nos dois dispositivos. Verifique a ligação à internet e a Conta Apple de cada um. Se necessário, puxe a lista de calendários para baixo no dispositivo móvel ou escolha Visualização → Atualizar calendários no Mac.",
+    "troubleJM": "Se o compromisso aparecer no Calendário da Apple, verifique o interruptor e os calendários selecionados em JM Notes → Configurações → Planeador. Em Definições do dispositivo → Privacidade e segurança → Calendários, confirme que o JM Notes tem acesso total.",
+    "details": "Abra o compromisso e toque em «{add}». Em «{details}», adicione notas privadas, uma lista de verificação, lembretes ou ligações a cartões pessoais. Toque em «{apply}». O JM Notes guarda estes dados em privado. O compromisso original no Calendário da Apple mantém-se intacto.",
+    "appleShot": "Exemplo da Apple",
+    "localShot": "Calendário da Apple no {device} · exemplo local no simulador",
+    "appShot": "JM Notes · pré-visualização no {device} com dados de exemplo",
+    "references": "Suporte Apple",
+    "timing": "As alterações aparecem automaticamente assim que o calendário do dispositivo é atualizado.",
+    "future": "Para o seu teste, escolha uma data futura. O planeador mostra os compromissos externos a partir de hoje.",
+    "toolbar": "Lista de calendários e vistas",
+    "editor": "Compromisso, hora e menu de calendários",
+    "icloud": "Definições do Calendário do iCloud",
+    "list": "Lista de calendários",
+    "appointment": "Calendário e compromisso",
+    "syncTitle": "Sincronização",
+    "privateTitle": "Dados privados",
+    "addDetails": "Adicionar os meus detalhes"
   }
 }

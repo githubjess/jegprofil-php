@@ -124,7 +124,7 @@
     [
       "Termine aus anderen Kalendern anzeigen und Konflikte prüfen.",
       "Öffnen Sie Einstellungen und Planer. Aktivieren Sie die Anzeige, erlauben Sie den Zugriff und wählen Sie Kalender. Übernehmen Sie die Auswahl. Apple benötigt Vollzugriff. Prüfen Sie unter Android die Kalenderberechtigung und die verfügbaren Kalender.",
-      "Aktualisieren Sie die Kalender. Ergänzen Sie lokale Details zu einem schreibgeschützten Termin. Prüfen Sie Konflikte und wählen Sie je nach Angebot vorher, nachher, einen anderen Zeitpunkt, beide behalten oder später prüfen. Feste Einträge ändern Sie im Editor.",
+      "Änderungen erscheinen automatisch, sobald der Gerätekalender aktualisiert wurde. Ergänzen Sie lokale Details zu einem schreibgeschützten Termin. Prüfen Sie Konflikte und wählen Sie je nach Angebot vorher, nachher, einen anderen Zeitpunkt, beide behalten oder später prüfen. Feste Einträge ändern Sie im Editor.",
       "Exportieren Sie eine lokale Aktivität mit Uhrzeit in einen beschreibbaren Kalender. Wählen Sie die Sichtbarkeit des Titels, prüfen Sie die Vorschau und bestätigen Sie ausdrücklich. Die Kopie bleibt getrennt."
     ],
     [
@@ -809,5 +809,40 @@
         "height": 896
       }
     }
+  },
+  "appleCalendar": {
+    "title": "Apple Kalender vom Mac auf das {device}",
+    "intro": "Kalender auf dem Mac → iCloud → Kalender auf dem {device} → Planer in JM Notes. Verwenden Sie auf beiden Geräten denselben Apple Account. JM Notes liest die Kalender auf Ihrem {device}. Sie brauchen keine weitere App, kein zusätzliches E-Mail-Konto und keinen manuellen Import.",
+    "macSetup": "Wenn Sie auf dem Mac bereits iCloud-Kalender nutzen, überspringen Sie diesen Schritt. Andernfalls wählen Sie Apple-Menü → Systemeinstellungen → Ihr Name → iCloud. Klicken Sie unter „In iCloud gesichert“ auf „Alle anzeigen“ und aktivieren Sie „iCloud-Kalender“. Bei älteren Versionen finden Sie „Kalender“ unter „Apps, die iCloud verwenden“ → „Alle anzeigen“.",
+    "macList": "Öffnen Sie „Kalender“. Klicken Sie links oben auf die Taste für die Kalenderliste oder wählen Sie „Ansicht“ → „Kalenderliste einblenden“. Suchen Sie unter „iCloud“ einen Kalender, den Sie bearbeiten können. Termine unter „Auf meinem Mac“ bleiben auf diesem Mac.",
+    "create": "Einen Termin erstellen",
+    "example": "Wählen Sie „Monat“ und doppelklicken Sie auf Sonntag, den 3. Januar 2027. Geben Sie „Project meeting“ ein und drücken Sie die Eingabetaste. Klicken Sie im Editor auf das Datum und deaktivieren Sie bei Bedarf „Ganztägig“. Stellen Sie den Beginn auf den 3. Januar um 10:00 Uhr und das Ende auf 10:30 Uhr desselben Tages.",
+    "save": "Öffnen Sie im Editor das farbige Kalendermenü. Wählen Sie unter „iCloud“ einen vorhandenen Kalender mit Schreibrechten, etwa „Calendar“. Klicken Sie außerhalb des Editors, um den Termin zu übernehmen. Eine eigene Taste „Sichern“ gibt es hier nicht. Prüfen Sie in der Monatsansicht, ob „Project meeting“ am 3. Januar erscheint. Kontrollieren Sie Uhrzeit und Kalender mit einem Doppelklick.",
+    "mobileSetup": "Öffnen Sie auf dem {device} „Einstellungen“ → Ihr Name → „iCloud“. Tippen Sie unter „In iCloud gesichert“ auf „Alle anzeigen“ und dann auf „iCloud-Kalender“. Aktivieren Sie bei Bedarf „Auf diesem {device} verwenden“. Bei älteren Versionen tippen Sie auf „Alle anzeigen“ und aktivieren „Kalender“.",
+    "phoneList": "Öffnen Sie „Kalender“ und tippen Sie unten auf das Kalendersymbol. Markieren Sie unter „iCloud“ den Kalender, den Sie auf dem Mac verwendet haben.",
+    "tabletList": "Öffnen Sie „Kalender“ und tippen Sie links oben auf das Kalendersymbol, um die Seitenleiste zu öffnen. Markieren Sie unter „iCloud“ den Kalender, den Sie auf dem Mac verwendet haben.",
+    "verify": "Öffnen Sie den 3. Januar in der Tagesansicht. Prüfen Sie, ob „Project meeting“ von 10:00 bis 10:30 Uhr angezeigt wird.",
+    "settings": "Aktivieren Sie „{show}“. Gewähren Sie bei Aufforderung Vollzugriff auf die Kalender. Wählen Sie unter „{choose}“ denselben iCloud-Kalender aus. Sie können mehrere Kalender auswählen. Tippen Sie auf „{apply}“.",
+    "planner": "Kehren Sie zum Planer zurück und wählen Sie Sonntag, den 3. Januar. Suchen Sie „Project meeting“ um 10:00 Uhr. Am Termin sehen Sie, aus welchem Kalender er stammt.",
+    "sync": "Wenn Sie auf dem Mac einen Termin erstellen, ändern oder löschen, synchronisiert iCloud die Änderung mit Ihrem {device}. Das kann einige Minuten dauern. Sobald der Gerätekalender die Änderung bereitstellt, zeigt JM Notes sie automatisch an. Apple bestimmt den Zeitpunkt der Synchronisierung.",
+    "physical": "Bei einem Test auf einem echten iPhone erschien der Termin in JM Notes, sobald er in Apple Kalender auf dem iPhone sichtbar war.",
+    "missing": "Ein Termin fehlt",
+    "troubleApple": "Prüfen Sie zuerst Apple Kalender auf Ihrem {device}. Fehlt der Termin dort, prüfen Sie, ob er auf dem Mac in einem iCloud-Kalender gespeichert ist, dieser Kalender auf dem {device} ausgewählt ist und iCloud-Kalender auf beiden Geräten aktiviert ist. Prüfen Sie auf beiden Geräten die Internetverbindung und den Apple Account. Ziehen Sie bei Bedarf die Kalenderliste auf dem Mobilgerät nach unten oder wählen Sie auf dem Mac „Ansicht“ → „Kalender aktualisieren“.",
+    "troubleJM": "Ist der Termin in Apple Kalender sichtbar, prüfen Sie in JM Notes unter „Einstellungen“ → „Planer“ den Schalter und die Kalenderauswahl. Kontrollieren Sie unter „Einstellungen“ → „Datenschutz & Sicherheit“ → „Kalender“, ob JM Notes Vollzugriff hat.",
+    "details": "Öffnen Sie den Termin und tippen Sie auf „{add}“. Ergänzen Sie unter „{details}“ private Notizen, eine Checkliste, Erinnerungen oder Verknüpfungen zu persönlichen Karten. Tippen Sie auf „{apply}“. JM Notes speichert diese Angaben privat. Der Originaltermin in Apple Kalender bleibt unverändert.",
+    "appleShot": "Beispiel von Apple",
+    "localShot": "Apple Kalender auf dem {device} · lokales Beispiel im Simulator",
+    "appShot": "JM Notes · Vorschau auf dem {device} mit Beispieldaten",
+    "references": "Apple Support",
+    "timing": "Änderungen erscheinen automatisch, sobald der Gerätekalender aktualisiert wurde.",
+    "future": "Wählen Sie für Ihren eigenen Test ein zukünftiges Datum. Der Planer zeigt externe Termine ab heute an.",
+    "toolbar": "Kalenderliste und Ansichten",
+    "editor": "Termin, Uhrzeit und Kalendermenü",
+    "icloud": "Einstellungen für iCloud-Kalender",
+    "list": "Kalenderliste",
+    "appointment": "Kalender und Termin",
+    "syncTitle": "Synchronisierung",
+    "privateTitle": "Private Angaben",
+    "addDetails": "Meine Details hinzufügen"
   }
 }

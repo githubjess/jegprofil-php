@@ -124,7 +124,7 @@
     [
       "Consultez les rendez-vous externes et vérifiez les conflits.",
       "Dans Réglages, ouvrez le planificateur. Activez les rendez-vous, autorisez l’accès, choisissez les calendriers et validez. Apple exige l’accès complet. Sur Android, vérifiez l’autorisation et les calendriers disponibles.",
-      "Actualisez les calendriers. Ajoutez des détails locaux à un rendez-vous en lecture seule. Selon le conflit, choisissez avant, après, un autre horaire, conserver les deux ou revoir plus tard. Modifiez les entrées fixes dans l’éditeur.",
+      "Les modifications apparaissent automatiquement dès que le calendrier de l’appareil est à jour. Ajoutez des détails locaux à un rendez-vous en lecture seule. Selon le conflit, choisissez avant, après, un autre horaire, conserver les deux ou revoir plus tard. Modifiez les entrées fixes dans l’éditeur.",
       "Exportez une activité locale minutée vers un calendrier modifiable. Choisissez si le titre est partagé, vérifiez l’aperçu et confirmez explicitement. La copie reste distincte."
     ],
     [
@@ -809,5 +809,40 @@
         "height": 896
       }
     }
+  },
+  "appleCalendar": {
+    "title": "Calendrier Apple du Mac à l’{device}",
+    "intro": "Calendrier sur Mac → iCloud → Calendrier sur l’{device} → Planificateur de JM Notes. Utilisez le même compte Apple sur les deux appareils. JM Notes lit les calendriers disponibles sur l’{device}. Aucune application supplémentaire, aucun autre compte de messagerie ni importation manuelle ne sont nécessaires.",
+    "macSetup": "Si vos calendriers iCloud sont déjà configurés sur le Mac, passez cette étape. Sinon, choisissez le menu Apple → Réglages Système → votre nom → iCloud. Sous « Enregistré sur iCloud », cliquez sur « Tout voir » et activez « Calendrier iCloud ». Sur les versions antérieures, cherchez « Apps utilisant iCloud » → « Tout afficher » → « Calendriers ».",
+    "macList": "Ouvrez Calendrier. Cliquez sur le bouton de la liste des calendriers en haut à gauche ou choisissez Présentation → Afficher la liste des calendriers. Sous iCloud, repérez un calendrier que vous pouvez modifier. Les événements de la rubrique « Sur mon Mac » restent sur ce Mac.",
+    "create": "Créer un rendez-vous",
+    "example": "Choisissez « Mois » et double-cliquez sur le dimanche 3 janvier 2027. Saisissez « Project meeting » et appuyez sur Retour. Dans l’éditeur, cliquez sur la date et décochez « Toute la journée » si nécessaire. Définissez le début au 3 janvier à 10 h et la fin au même jour à 10 h 30.",
+    "save": "Ouvrez le menu coloré des calendriers dans l’éditeur. Choisissez un calendrier iCloud existant que vous pouvez modifier, par exemple « Calendar ». Cliquez en dehors de l’éditeur pour terminer. Il n’y a pas de bouton Enregistrer distinct. Vérifiez que « Project meeting » apparaît le 3 janvier dans la vue mensuelle. Double-cliquez sur le rendez-vous pour vérifier l’heure et le calendrier.",
+    "mobileSetup": "Sur votre {device}, ouvrez Réglages → votre nom → iCloud. Sous « Enregistré sur iCloud », touchez « Tout voir », puis « Calendrier iCloud ». Activez « Utiliser sur cet {device} » si nécessaire. Sur les versions antérieures, touchez « Tout afficher » et activez « Calendriers ».",
+    "phoneList": "Ouvrez Calendrier et touchez l’icône du calendrier en bas de l’écran. Sous iCloud, cochez le calendrier utilisé sur le Mac.",
+    "tabletList": "Ouvrez Calendrier et touchez l’icône du calendrier en haut à gauche pour afficher la barre latérale. Sous iCloud, cochez le calendrier utilisé sur le Mac.",
+    "verify": "Ouvrez le 3 janvier dans la vue Jour. Vérifiez que « Project meeting » apparaît de 10 h à 10 h 30.",
+    "settings": "Activez « {show} ». Lorsque l’app le demande, accordez-lui l’accès complet aux calendriers. Sous « {choose} », sélectionnez le même calendrier iCloud. Vous pouvez en sélectionner plusieurs. Touchez « {apply} ».",
+    "planner": "Revenez au planificateur principal et sélectionnez le dimanche 3 janvier. Repérez « Project meeting » à 10 h. Le rendez-vous indique son calendrier d’origine.",
+    "sync": "Lorsque vous créez, modifiez ou supprimez un rendez-vous sur le Mac, iCloud synchronise la modification avec votre {device}. Cela peut prendre plusieurs minutes. JM Notes affiche automatiquement la modification dès que le calendrier de l’appareil la rend disponible. Apple gère le délai de synchronisation.",
+    "physical": "Lors d’un essai sur un iPhone physique, le rendez-vous est apparu dans JM Notes dès qu’il a été visible dans Calendrier d’Apple sur l’iPhone.",
+    "missing": "Un rendez-vous manque",
+    "troubleApple": "Vérifiez d’abord Calendrier d’Apple sur votre {device}. Si le rendez-vous est absent, vérifiez qu’il a été enregistré dans un calendrier iCloud sur le Mac, que ce calendrier est sélectionné sur l’{device} et que Calendrier iCloud est activé sur les deux appareils. Vérifiez la connexion Internet et le compte Apple de chacun. Si nécessaire, tirez la liste des calendriers vers le bas sur l’appareil mobile ou choisissez Présentation → Actualiser les calendriers sur le Mac.",
+    "troubleJM": "Si le rendez-vous apparaît dans Calendrier d’Apple, vérifiez l’interrupteur et les calendriers sélectionnés dans JM Notes → Réglages → Planificateur. Dans Réglages de l’appareil → Confidentialité et sécurité → Calendriers, vérifiez que JM Notes dispose d’un accès complet.",
+    "details": "Ouvrez le rendez-vous et touchez « {add} ». Sous « {details} », ajoutez des notes privées, une liste de contrôle, des rappels ou des liens vers des cartes personnelles. Touchez « {apply} ». JM Notes conserve ces informations de façon privée. Le rendez-vous d’origine dans Calendrier d’Apple reste inchangé.",
+    "appleShot": "Exemple d’Apple",
+    "localShot": "Calendrier d’Apple sur {device} · exemple local sur simulateur",
+    "appShot": "JM Notes · aperçu sur {device} avec des données d’exemple",
+    "references": "Assistance Apple",
+    "timing": "Les modifications apparaissent automatiquement dès que le calendrier de l’appareil est à jour.",
+    "future": "Pour votre essai, choisissez une date à venir. Le planificateur affiche les rendez-vous externes à partir d’aujourd’hui.",
+    "toolbar": "Liste des calendriers et modes d’affichage",
+    "editor": "Rendez-vous, horaire et menu des calendriers",
+    "icloud": "Réglages de Calendrier iCloud",
+    "list": "Liste des calendriers",
+    "appointment": "Calendrier et rendez-vous",
+    "syncTitle": "Synchronisation",
+    "privateTitle": "Détails privés",
+    "addDetails": "Ajouter mes détails"
   }
 }

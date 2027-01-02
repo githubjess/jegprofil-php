@@ -251,8 +251,9 @@ function stepMarker(image, caption, id = `step-${image.step}`) {
   </a>`;
 }
 
-function workflow(locale, group, chapter) {
+function workflow(locale, group, chapter, device) {
   const { ui, labels, guidance } = locale;
+  const imageDevice = device === "smartphone" ? "iPhone" : "iPad";
   const definition = chapters[chapter - 2];
   const [purpose, ...steps] = locale.chapters[chapter - 2];
   const images = group.chapters[chapter];
@@ -274,6 +275,9 @@ function workflow(locale, group, chapter) {
   };
   const procedure = steps.map((step, index) => {
     const path = definition.paths[index].map(label).join(" · ");
+    const appleLink = chapter === 11 && index === 0
+      ? `<p><a href="#apple-calendar">${escape(locale.appleCalendar.title.replace("{device}", imageDevice))}</a></p>`
+      : "";
     const extra = chapter === 17 && index === 2 ? `<a href="/contact/?lang=${locale.language}">${label("contact")}</a>` : "";
     const shots = images.filter(image => image.step === index + 1).map(capture).join("");
     const context = chapter === 16 && index === 0 ? guidance.transferScope :
@@ -282,11 +286,116 @@ function workflow(locale, group, chapter) {
       chapter === 15 && index === 1 ? locale.terms.copy.error :
       "";
     return `<li id="step-${index + 1}" tabindex="-1"><h3><span class="number">${index + 1}</span>${path}</h3>
-      <p>${escape(step)}</p>${extra}${context ? `<p>${escape(context)}</p>` : ""}
+      <p>${escape(step)}</p>${appleLink}${extra}${context ? `<p>${escape(context)}</p>` : ""}
       ${shots ? `<div class="captures">${shots}</div>` : ""}</li>`;
   }).join("");
   return `<p class="muted">${escape(purpose)}</p><div class="workflow">
     <ol class="legend">${procedure}</ol>${definition.notes.map(key => `<p class="guidance">${escape(guidance[key])}</p>`).join("")}</div>`;
+}
+
+const appleImages = {
+  "mac-icloud": [872, 305],
+  "mac-toggle": [974, 1030],
+  "mac-list": [165, 85],
+  "ipad-icloud": [638, 181],
+  "mac-calendar": [1144, 826],
+  "mac-editor": [1144, 726],
+  "iphone-icloud": [520, 94],
+  "iphone-list": [760, 780],
+  "iphone-appointment": [1206, 2622],
+  "ipad-list": [1668, 2420],
+  "ipad-appointment": [1668, 2420],
+};
+
+function appleCalendarGuide(locale, device) {
+  const { language, appleCalendar: a, terms, labels, ui } = locale;
+  const phone = device === "smartphone";
+  const model = phone ? "iPhone" : "iPad";
+  const platform = model.toLowerCase();
+  const values = {
+    device: model,
+    show: terms["deviceShow" + platform],
+    choose: terms.deviceChoose,
+    apply: terms.organizationApply,
+    add: a.addDetails,
+    details: labels.calendarMyDetails,
+  };
+  const text = key => escape(a[key].replace(/\{(\w+)\}/g, (_, name) => values[name]));
+  const paragraph = key => `<p>${text(key)}</p>`;
+  const picture = (name, caption, maxWidth, credit = "") => {
+    const [width, height] = appleImages[name] ?? (phone ? [1170, 2532] : [2048, 2732]);
+    const src = base + "images/apple-calendar/" + name + ".png";
+    return `<figure style="--image-width:min(100%, ${maxWidth}px)">
+      <div class="capture"><img src="${src}" width="${width}" height="${height}"
+        loading="lazy" alt="${caption}"></div>
+      <figcaption><a href="${src}">${caption} \u00b7 ${escape(ui.full)}</a>${credit}</figcaption>
+    </figure>`;
+  };
+  const apple = (name, caption, width) => picture(name, text(caption) + " \u00b7 " + text("appleShot"), width);
+  const example = (name, caption, width, source, url) =>
+    picture(name, text(caption), width, ` · <a href="${url}">${source}</a>`);
+  const local = (name, caption) => picture(platform + "-" + name,
+    text(caption) + " \u00b7 " + text("localShot"), phone ? 402 : 720);
+  const preview = (name, caption) => picture(language + "/" + device + "-" + name,
+    escape(caption) + " \u00b7 " + text("appShot"), phone ? 390 : 760);
+  const settings = route(language, device, 13) + "#settings-plannerTitle";
+  return `<section class="customization workflow" id="apple-calendar">
+    <h2>${text("title")}</h2>
+    ${paragraph("intro")}
+    <section class="guide-step">
+      <h3>Mac \u00b7 iCloud</h3>
+      ${paragraph("macSetup")}
+      <div class="captures">
+        ${apple("mac-icloud", "icloud", 680)}
+        ${example("mac-toggle", "icloud", 480, "Zeeg", "https://zeeg.me/en/blog/post/how-to-use-apple-calendar-effectively")}
+      </div>
+      ${paragraph("macList")}
+      <div class="captures">
+        ${apple("mac-calendar", "toolbar", 760)}
+        ${example("mac-list", "list", 165, "Drexel University", "https://support.cci.drexel.edu/remote-conferencing-and-class-capture/import-ical-apple-calendar-microsoft-outlook/")}
+      </div>
+      <h4>${text("create")}</h4>
+      ${paragraph("example")}
+      ${paragraph("save")}
+      <div class="captures">${apple("mac-editor", "editor", 760)}</div>
+      <p class="guidance">${text("future")}</p>
+    </section>
+    <section class="guide-step">
+      <h3>${model} \u00b7 iCloud</h3>
+      ${paragraph("mobileSetup")}
+      <div class="captures">
+        ${phone ? apple("iphone-icloud", "icloud", 520) :
+          example("ipad-icloud", "icloud", 638, "Apeaksoft", "https://www.apeaksoft.com/es/transfer-data/sync-ipad-iphone-calendar/")}
+      </div>
+      ${paragraph(phone ? "phoneList" : "tabletList")}
+      <div class="captures">${phone ? apple("iphone-list", "list", 380) : local("list", "list")}</div>
+      ${paragraph("verify")}
+      <div class="captures">${local("appointment", "appointment")}</div>
+    </section>
+    <section class="guide-step">
+      <h3>JM Notes \u00b7 <a href="${settings}">${escape(terms.settingsTitle)} \u2192 ${escape(terms.plannerTitle)}</a>
+        \u2192 ${escape(terms.plannerCalendarHeading)}</h3>
+      ${paragraph("settings")}
+      <div class="captures">${preview("settings", terms.plannerCalendarHeading)}</div>
+      ${paragraph("planner")}
+      <div class="captures">${preview("planner", terms.plannerTitle + " \u00b7 Project meeting")}</div>
+      <h4>${text("syncTitle")}</h4>
+      ${paragraph("sync")}
+      <p class="guidance">${text("physical")}</p>
+      <h4>${text("privateTitle")}</h4>
+      ${paragraph("details")}
+    </section>
+    <section class="guide-step">
+      <h3>${text("missing")}</h3>
+      ${paragraph("troubleApple")}
+      ${paragraph("troubleJM")}
+      <p class="guidance">${text("references")} \u00b7
+        <a href="https://support.apple.com/en-gb/guide/icloud/mme4d73a8727/icloud">${text("icloud")}</a> \u00b7
+        <a href="https://support.apple.com/en-euro/guide/calendar/icalwr13-events/mac">${text("create")}</a> \u00b7
+        <a href="https://support.apple.com/en-us/102543">${text("syncTitle")}</a>
+      </p>
+    </section>
+  </section>`;
 }
 
 function widgetChapter(locale, device) {
@@ -341,8 +450,9 @@ function render(locale, device, chapter) {
   </ol></nav>`;
   const guide = chapter === 1 ? homePage(locale, group, phone) :
     chapter === 18 ? widgetChapter(locale, device) :
-    chapter === 13 ? "" : workflow(locale, group, chapter);
-  const body = chapter === 18 ? guide :
+    chapter === 13 ? "" : workflow(locale, group, chapter, device);
+  const body = chapter === 11 ? guide + appleCalendarGuide(locale, device) :
+    chapter === 18 ? guide :
     guide + customization(locale, device, chapter, { escape, route, imageUrl, stepMarker });
   const chapterTurn = `<nav class="chapter-turn" aria-label="${escape(ui.chapters)}">
       ${chapter > 1 ? link(chapter - 1, "← " + ui.previous) : ""}

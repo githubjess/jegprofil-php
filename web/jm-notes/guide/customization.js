@@ -171,7 +171,8 @@ export function customization(locale, device, chapter, { escape, route, imageUrl
       sub("plannerCalendarHeading"), `<p>${text("calendar")} ${text("calendarAccess")}</p>`,
       options("deviceShow" + platform, "deviceShow" + android), paragraph("deviceIntro", "devicePrivacy", "deviceReadOnly"),
       paragraph("devicePermission" + platform, "deviceRequired"), options("deviceDenied", "deviceRestricted", "deviceEmpty", "deviceSettings", "repeatRetry", "calendarRetained"),
-      ["settings-calendars", "deviceChoose"], link(11))}
+      ["settings-calendars", "deviceChoose"], link(11),
+      `<p class="guidance"><a href="${route(language, device, 11)}#apple-calendar">${escape(locale.appleCalendar.title.replace("{device}", phone ? "iPhone" : "iPad"))}</a></p>`)}
     ${row(6, "voice", sub("voiceConfig"), options("voiceLanguage", "voiceSettings", "voiceTest", "qGuide"),
       shots(["settings-voice", "voiceConfig"], ["settings-voice-language", "voiceLanguage"]),
       options("recognitionLanguages"), paragraph("voiceGuideStart", "voiceNativeOnly", "voiceUnavailable"), ["settings-voice-uk", "voiceLanguage"],

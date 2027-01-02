@@ -124,7 +124,7 @@
     [
       "Consulta citas externas y revisa conflictos.",
       "En Ajustes, abre el planificador. Activa las citas, concede acceso y elige los calendarios. Aplica la selección. Apple requiere acceso completo. En Android revisa el permiso y la lista de calendarios.",
-      "Actualiza los calendarios. Añade detalles locales a una cita de solo lectura. Revisa el conflicto y elige antes, después, otra hora, conservar ambas o revisar más tarde según proceda. Edita los registros fijos.",
+      "Los cambios aparecen automáticamente cuando se actualiza el calendario del dispositivo. Añade detalles locales a una cita de solo lectura. Revisa el conflicto y elige antes, después, otra hora, conservar ambas o revisar más tarde según proceda. Edita los registros fijos.",
       "Exporta una actividad local con hora a un calendario editable. Elige si compartes el título, comprueba la vista previa y confirma expresamente. La copia es independiente."
     ],
     [
@@ -809,5 +809,40 @@
         "height": 896
       }
     }
+  },
+  "appleCalendar": {
+    "title": "Calendario de Apple del Mac al {device}",
+    "intro": "Calendario del Mac → iCloud → Calendario del {device} → Planificador de JM Notes. Usa la misma cuenta de Apple en ambos dispositivos. JM Notes lee los calendarios disponibles en tu {device}. No necesitas otra aplicación, una cuenta de correo adicional ni importar calendarios a mano.",
+    "macSetup": "Si ya usas calendarios de iCloud en el Mac, omite esta configuración. Si no, elige menú Apple → Ajustes del Sistema → tu nombre → iCloud. En «Guardado en iCloud», haz clic en «Ver todo» y activa «Calendario de iCloud». En versiones anteriores, busca «Apps que usan iCloud» → «Mostrar todas» → «Calendarios».",
+    "macList": "Abre Calendario. Haz clic en el botón de la lista de calendarios, arriba a la izquierda, o elige Ver → Mostrar lista de calendarios. Busca en iCloud un calendario que puedas editar. Los eventos de «En mi Mac» se quedan en ese Mac.",
+    "create": "Crear una cita",
+    "example": "Elige «Mes» y haz doble clic en el domingo 3 de enero de 2027. Escribe «Project meeting» y pulsa Retorno. En el editor, haz clic en la fecha y desmarca «Todo el día» si está marcado. Fija el inicio el 3 de enero a las 10:00 y el final ese mismo día a las 10:30.",
+    "save": "Abre el menú de colores del calendario en el editor. Elige un calendario de iCloud existente en el que puedas escribir, como «Calendar». Haz clic fuera del editor para terminar. Aquí no hay un botón aparte para guardar. Comprueba en la vista mensual que «Project meeting» aparece el 3 de enero. Haz doble clic en la cita para comprobar la hora y el calendario.",
+    "mobileSetup": "En tu {device}, abre Ajustes → tu nombre → iCloud. En «Guardado en iCloud», toca «Ver todo» y luego «Calendario de iCloud». Activa «Usar en este {device}» si hace falta. En versiones anteriores, toca «Mostrar todo» y activa «Calendarios».",
+    "phoneList": "Abre Calendario y toca el icono del calendario en la parte inferior. En iCloud, marca el calendario que usaste en el Mac.",
+    "tabletList": "Abre Calendario y toca el icono del calendario en la esquina superior izquierda para mostrar la barra lateral. En iCloud, marca el calendario que usaste en el Mac.",
+    "verify": "Abre el 3 de enero en la vista Día. Comprueba que «Project meeting» aparece de 10:00 a 10:30.",
+    "settings": "Activa «{show}». Cuando se te solicite, concede acceso completo a los calendarios. En «{choose}», selecciona el mismo calendario de iCloud. Puedes elegir varios. Toca «{apply}».",
+    "planner": "Vuelve al planificador principal y selecciona el domingo 3 de enero. Busca «Project meeting» a las 10:00. La cita indica el calendario de origen.",
+    "sync": "Cuando creas, modificas o eliminas una cita en el Mac, iCloud sincroniza el cambio con tu {device}. Esto puede tardar varios minutos. JM Notes muestra el cambio automáticamente en cuanto está disponible en el calendario del dispositivo. Apple controla el tiempo de sincronización.",
+    "physical": "En una prueba con un iPhone físico, la cita apareció en JM Notes en cuanto estuvo visible en Calendario de Apple en el iPhone.",
+    "missing": "Falta una cita",
+    "troubleApple": "Comprueba primero Calendario de Apple en tu {device}. Si la cita no aparece, comprueba que la guardaste en un calendario de iCloud en el Mac, que seleccionaste ese calendario en tu {device} y que Calendario de iCloud está activo en ambos dispositivos. Revisa la conexión a internet y la cuenta de Apple en cada uno. Si hace falta, desliza hacia abajo la lista de calendarios en el dispositivo móvil o elige Ver → Actualizar calendarios en el Mac.",
+    "troubleJM": "Si la cita aparece en Calendario de Apple, revisa el interruptor y la selección de calendarios en JM Notes → Ajustes → Planificador. En Ajustes del dispositivo → Privacidad y seguridad → Calendarios, comprueba que JM Notes tiene acceso completo.",
+    "details": "Abre la cita y toca «{add}». En «{details}», añade notas privadas, una lista de verificación, recordatorios o enlaces a tarjetas personales. Toca «{apply}». JM Notes guarda estos datos de forma privada. La cita original de Calendario de Apple permanece intacta.",
+    "appleShot": "Ejemplo de Apple",
+    "localShot": "Calendario de Apple en {device} · ejemplo local en un simulador",
+    "appShot": "JM Notes · vista previa en {device} con datos de ejemplo",
+    "references": "Soporte de Apple",
+    "timing": "Los cambios aparecen automáticamente cuando se actualiza el calendario del dispositivo.",
+    "future": "Para tu prueba, elige una fecha futura. El planificador muestra las citas externas a partir de hoy.",
+    "toolbar": "Lista de calendarios y vistas",
+    "editor": "Cita, hora y menú de calendarios",
+    "icloud": "Ajustes de Calendario de iCloud",
+    "list": "Lista de calendarios",
+    "appointment": "Calendario y cita",
+    "syncTitle": "Sincronización",
+    "privateTitle": "Detalles privados",
+    "addDetails": "Añadir mis detalles"
   }
 }

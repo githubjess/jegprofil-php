@@ -124,7 +124,7 @@
     [
       "Show appointments alongside local entries and review conflicts.",
       "Open Settings, then Planner. Turn on appointments, grant access and choose calendars. Apply the selection. Apple requires Full Access to display events. On Android, check calendar permissions and the device’s calendar list.",
-      "Refresh the calendars to see changes. Open an appointment to add local details. The source stays read-only. Review a conflict and choose before, after, a different day or time, Keep both or Review later as available. Fixed entries require editing.",
+      "Changes appear automatically once the device calendar updates. Open an appointment to add local details. The source stays read-only. Review a conflict and choose before, after, a different day or time, Keep both or Review later as available. Fixed entries require editing.",
       "For a timed local Activity, choose Export to calendar. Select a writable destination, choose whether to share the title and check the preview. Confirm explicitly. The exported copy is separate from the local entry."
     ],
     [
@@ -809,5 +809,40 @@
         "height": 896
       }
     }
+  },
+  "appleCalendar": {
+    "title": "Apple Calendar from Mac to {device}",
+    "intro": "Apple Calendar on Mac → iCloud → Apple Calendar on your {device} → JM Notes Planner. Use the same Apple Account on both devices. JM Notes reads the calendars available on your {device}. No extra app, email account or manual import is needed.",
+    "macSetup": "If you already use iCloud calendars on your Mac, skip this setup. Otherwise, choose Apple menu → System Settings → your name → iCloud. Under Saved to iCloud, click See All and turn on iCloud Calendar. On older versions, look under Apps Using iCloud → Show All → Calendars.",
+    "macList": "Open Calendar. Click the calendar list button at the top left or choose View → Show Calendar List. Look under iCloud for a calendar you can edit. Events under On My Mac stay on that Mac.",
+    "create": "Create an appointment",
+    "example": "Choose Month and double-click Sunday, 3 January 2027. Type “Project meeting” and press Return. Click the date in the editor and clear All-day if selected. Set the start to 3 January at 10:00 and the end to 3 January at 10:30.",
+    "save": "Open the coloured calendar menu in the editor. Choose an existing writable calendar under iCloud, such as Calendar. Click outside the editor to finish. There is no separate Save button. Check that Project meeting appears on 3 January in Month view. Double-click it to verify the time and calendar.",
+    "mobileSetup": "On your {device}, open Settings → your name → iCloud. Under Saved to iCloud, tap See All, then iCloud Calendar. Turn on Use on This {device} if needed. On older versions, tap Show All and enable Calendars.",
+    "phoneList": "Open Calendar and tap the calendar icon at the bottom. Under iCloud, tick the calendar you used on the Mac.",
+    "tabletList": "Open Calendar and tap the calendar icon at the top left to show the sidebar. Under iCloud, tick the calendar you used on the Mac.",
+    "verify": "Open 3 January in Day view. Check that Project meeting appears from 10:00 to 10:30.",
+    "settings": "Turn on “{show}”. Allow Full Access to calendars when prompted. Under “{choose}”, select the same iCloud calendar. You can select more than one. Tap “{apply}”.",
+    "planner": "Return to the main Planner and select Sunday, 3 January. Look for Project meeting at 10:00. The appointment shows its calendar source.",
+    "sync": "When you create, change or delete an appointment on the Mac, iCloud syncs the change to your {device}. This can take several minutes. JM Notes displays the change automatically once the device calendar makes it available. Apple controls the timing.",
+    "physical": "In a physical iPhone test, the appointment appeared in JM Notes as soon as it appeared in Apple Calendar on the iPhone.",
+    "missing": "Missing appointment",
+    "troubleApple": "Check Apple Calendar on your {device} first. If the appointment is missing there, check that you saved it in an iCloud calendar on the Mac, selected that calendar on your {device} and enabled iCloud Calendar on both devices. Check the internet connection and Apple Account on each. If necessary, pull down on the mobile calendar list or choose View → Refresh Calendars on the Mac.",
+    "troubleJM": "If Apple Calendar shows the appointment, check the switch and calendar selection in JM Notes → Settings → Planner. In device Settings → Privacy & Security → Calendars, check that JM Notes has Full Access.",
+    "details": "Open the appointment and tap “{add}”. Under “{details}”, add private notes, a checklist, reminders or links to Personal Cards and tap “{apply}”. JM Notes keeps these details privately. The original Apple Calendar appointment stays unchanged.",
+    "appleShot": "Apple example",
+    "localShot": "Apple Calendar on {device} · local example on a simulator",
+    "appShot": "JM Notes · {device} preview with sample data",
+    "references": "Apple Support",
+    "timing": "Changes appear automatically once the device calendar updates.",
+    "future": "For your own test, choose a future date. The Planner displays external appointments from today onwards.",
+    "toolbar": "Calendar list and view buttons",
+    "editor": "Appointment, time and calendar menu",
+    "icloud": "iCloud Calendar settings",
+    "list": "Calendar list",
+    "appointment": "Calendar and appointment",
+    "syncTitle": "Synchronisation",
+    "privateTitle": "Private details",
+    "addDetails": "Add my details"
   }
 }
